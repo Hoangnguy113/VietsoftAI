@@ -1,0 +1,1006 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-vi="NGÂN STUDIO - Phần mềm dựng video AI tiếng Việt | VietSoft AI" data-en="NGAN STUDIO - Automated AI Video Production Suite | VietSoft AI">NGÂN STUDIO - Phần mềm dựng video AI tiếng Việt | VietSoft AI</title>
+<meta name="description" content="NGÂN STUDIO: Tự động hoá toàn bộ quy trình sản xuất video AI 7 bước, 5 luồng xử lý song song, bộ Video AI 5 công cụ, khử dấu vết AI và đăng bài tự động.">
+<script>(function(){var t=localStorage.getItem("vietsoft_theme")||(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);})();</script>
+<style>
+:root, [data-theme="dark"] {
+  --void: #08090B; --surface: #101319; --surface-2: #171B23; --surface-3: #1E232C;
+  --line: #242A34; --line-soft: #1A1F27;
+  --ink: #F1F3F7; --ink-2: #98A2B2; --ink-3: #6B7686;
+  --gold: #E8B54B; --gold-deep: #C9922F; --gold-soft: #2A2213;
+  --cyan: #4FD1D9; --cyan-soft: #12262A;
+  --good: #57C98A; --bad: #F26B62;
+  --sp: #E8B54B; --sp-soft: #2A2213;
+  --nav-bg: rgba(8, 9, 11, 0.88);
+  --r-s: 6px; --r-m: 10px; --r-l: 16px; --r-xl: 24px;
+  --f-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Consolas, monospace;
+  --ease: cubic-bezier(.22, .61, .36, 1);
+}
+[data-theme="light"] {
+  --void: #F8FAFC; --surface: #FFFFFF; --surface-2: #F1F5F9; --surface-3: #E2E8F0;
+  --line: #CBD5E1; --line-soft: #E2E8F0;
+  --ink: #0F172A; --ink-2: #475569; --ink-3: #64748B;
+  --gold: #D97706; --gold-deep: #B45309; --gold-soft: #FEF3C7;
+  --cyan: #0284C7; --cyan-soft: #E0F2FE;
+  --good: #16A34A; --bad: #DC2626;
+  --sp: #D97706; --sp-soft: #FEF3C7;
+  --nav-bg: rgba(255, 255, 255, 0.92);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--void);color:var(--ink);font-family:var(--f-sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--f-mono)}
+.tnum{font-variant-numeric:tabular-nums}
+.eyebrow{font-family:var(--f-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--sp);display:inline-flex;align-items:center;gap:9px;margin:0 0 16px}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--sp);opacity:.6}
+h1,h2,h3,h4,h5{margin:0;letter-spacing:-.035em;font-weight:800;text-wrap:balance;line-height:1.12}
+h1{font-size:clamp(32px,4.8vw,52px);margin-bottom:16px}
+h2{font-size:clamp(26px,3.8vw,42px)}
+h3{font-size:clamp(19px,2.2vw,24px)}
+p{margin:0}
+.lede{color:var(--ink-2);font-size:17px;line-height:1.7;max-width:56ch}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 22px;border-radius:var(--r-s);font-weight:700;font-size:14.5px;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:background .2s var(--ease),border-color .2s var(--ease),transform .18s var(--ease)}
+.btn-gold{background:var(--gold);color:#14100A;box-shadow:0 0 0 1px var(--gold-deep) inset}
+.btn-gold:hover{background:#F3C466;transform:translateY(-1px)}
+.btn-line{border-color:var(--line);color:var(--ink);background:var(--surface)}
+.btn-line:hover{border-color:var(--ink-3);background:var(--surface-2)}
+.btn-lg{min-height:54px;padding:0 28px;font-size:16px}
+.btn:active{transform:translateY(1px)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+
+/* Theme Toggle Button */
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:var(--r-s);border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer;padding:0;transition:all .2s var(--ease)}
+.theme-toggle:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-1px)}
+.theme-toggle svg{width:18px;height:18px;transition:transform .3s var(--ease)}
+.theme-toggle:active svg{transform:rotate(45deg)}
+[data-theme="dark"] .theme-icon-light, :root:not([data-theme="light"]) .theme-icon-light{display:none}
+[data-theme="dark"] .theme-icon-dark, :root:not([data-theme="light"]) .theme-icon-dark{display:inline-block;color:var(--gold)}
+[data-theme="light"] .theme-icon-dark{display:none}
+[data-theme="light"] .theme-icon-light{display:inline-block;color:var(--cyan)}
+
+/* Navigation */
+.nav{position:sticky;top:0;z-index:60;background:var(--nav-bg);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft)}
+.nav-in{display:flex;align-items:center;gap:18px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px}
+.logo-mark{width:26px;height:26px;border-radius:7px;flex:none;background:linear-gradient(145deg,var(--gold),var(--gold-deep));display:grid;place-items:center;color:#14100A;font-family:var(--f-mono);font-size:13px;font-weight:700}
+.crumb{font-size:13px;color:var(--ink-3)}
+.crumb b{color:var(--ink-2);font-weight:500}
+.nav-sp{flex:1}
+.nav-cta{display:flex;gap:10px;align-items:center}
+.lang-switch{display:inline-flex;align-items:center;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-s);padding:2px;gap:2px}
+.lang-btn{padding:4px 9px;font-family:var(--f-mono);font-size:11px;font-weight:700;border-radius:4px;color:var(--ink-3);transition:all .18s var(--ease)}
+
+.lang-btn:hover{color:var(--ink)}
+.lang-btn.active{background:var(--gold);color:#14100A}
+
+/* Sections */
+section{position:relative}
+.sec{padding:84px 0}
+.sec-head{max-width:66ch;margin-bottom:38px}
+.sec-head h2{margin-bottom:12px}
+
+/* Hero & Glass Card */
+.hero{padding:54px 0 76px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(720px 420px at 18% 4%, rgba(232,181,75,.15), transparent 62%),radial-gradient(600px 400px at 85% 25%, rgba(79,209,217,.08), transparent 60%)}
+.hero-in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center}
+.price-line{display:flex;align-items:baseline;gap:8px;margin-bottom:24px}
+.price-line b{font-family:var(--f-mono);font-size:26px;font-weight:600;color:var(--ink)}
+.price-line span{font-size:13px;color:var(--ink-3)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero-visual{position:relative}
+.video-box{position:relative;border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;background:var(--surface);box-shadow:0 30px 70px rgba(0,0,0,.55)}
+.video-box img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.video-box .play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(8,9,11,.32)}
+.video-box .play span{width:60px;height:60px;border-radius:50%;background:rgba(16,19,25,.85);border:1px solid rgba(255,255,255,.16);display:grid;place-items:center;transition:transform .2s var(--ease)}
+.video-box:hover .play span{transform:scale(1.08)}
+.video-box .play svg{width:22px;height:22px;color:var(--gold);margin-left:3px}
+
+/* Glass Card */
+.glass-card{position:absolute;bottom:-24px;left:-24px;padding:16px 20px;border-radius:var(--r-m);background:rgba(16,19,25,.75);backdrop-filter:blur(18px) saturate(140%);border:1px solid rgba(232,181,75,.25);box-shadow:0 20px 50px rgba(0,0,0,.5);z-index:3;max-width:320px}
+.glass-card .head{display:flex;align-items:center;gap:8px;font-family:var(--f-mono);font-size:11px;color:var(--gold);margin-bottom:10px;text-transform:uppercase;letter-spacing:.08em}
+.glass-card .dot{width:7px;height:7px;border-radius:50%;background:var(--good);animation:pulse 2s infinite}
+.glass-streams{display:flex;flex-direction:column;gap:6px}
+.stream-bar{display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--ink-2);font-family:var(--f-mono)}
+.stream-track{width:120px;height:5px;background:var(--surface-3);border-radius:3px;overflow:hidden;margin-left:8px}
+.stream-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--cyan));border-radius:3px}
+@keyframes pulse{0%{opacity:1;box-shadow:0 0 0 0 rgba(87,201,138,.6)}70%{opacity:.6;box-shadow:0 0 0 6px rgba(87,201,138,0)}100%{opacity:1}}
+
+/* 4 Number Strip */
+.strip{border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);background:var(--surface)}
+.strip-in{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line-soft)}
+.stat{background:var(--surface);padding:24px 18px;text-align:center}
+.stat b{display:block;font-family:var(--f-mono);font-size:clamp(22px,3vw,32px);font-weight:600;color:var(--ink);letter-spacing:-.03em}
+.stat span{display:block;margin-top:6px;font-size:12.5px;color:var(--ink-3)}
+
+/* Before / After */
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.ba-col{border:1px solid var(--line);border-radius:var(--r-l);padding:26px;background:var(--surface)}
+.ba-col.after{border-color:rgba(232,181,75,.34);background:linear-gradient(180deg,var(--gold-soft),var(--surface) 62%)}
+.ba-col h4{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:16px}
+.ba-col.after h4{color:var(--gold)}
+.ba-col ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:13px}
+.ba-col li{display:flex;gap:11px;font-size:14.5px;color:var(--ink-2)}
+.ba-col li svg{width:17px;height:17px;flex:none;margin-top:2px;color:var(--bad)}
+.ba-col.after li{color:var(--ink)}
+.ba-col.after li svg{color:var(--good)}
+
+/* Timeline 7 Steps */
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative}
+.timeline.bottom-row{grid-template-columns:repeat(3,1fr);margin-top:16px}
+.t-step{border:1px solid var(--line);border-radius:var(--r-l);background:var(--surface);padding:22px 18px;display:flex;flex-direction:column;gap:10px;position:relative;transition:all .22s var(--ease)}
+.t-step:hover{border-color:var(--gold);transform:translateY(-2px);background:var(--surface-2)}
+.t-step-num{font-family:var(--f-mono);font-size:22px;font-weight:700;color:var(--gold);display:flex;align-items:center;justify-content:space-between}
+.t-step-tag{font-size:10px;font-family:var(--f-mono);letter-spacing:.08em;color:var(--cyan);background:var(--cyan-soft);padding:3px 8px;border-radius:999px}
+.t-step h4{font-size:16px}
+.t-step p{font-size:13px;color:var(--ink-2);line-height:1.55}
+
+/* 5 Parallel Streams Feature Box */
+.streams-box{border:1px solid var(--line);border-radius:var(--r-l);background:var(--surface);padding:28px;display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center}
+.streams-list{display:flex;flex-direction:column;gap:12px;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-m);padding:18px}
+.s-item{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;font-family:var(--f-mono);font-size:12px}
+.s-item span{color:var(--ink-2)}
+.s-track{height:6px;background:var(--surface-3);border-radius:3px;overflow:hidden}
+.s-prog{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--gold),var(--cyan))}
+.s-percent{color:var(--cyan);font-weight:600}
+
+/* Numbered Grid (01-05 Video AI Suite) */
+.num-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.num-card{border:1px solid var(--line);border-radius:var(--r-l);background:var(--surface);padding:26px 22px;display:flex;flex-direction:column;gap:12px;transition:all .22s var(--ease)}
+.num-card:hover{border-color:var(--gold);transform:translateY(-3px)}
+.num-card .num{font-family:var(--f-mono);font-size:32px;font-weight:800;color:var(--gold);opacity:.6;letter-spacing:-.03em}
+.num-card h3{font-size:18px}
+.num-card p{font-size:14px;color:var(--ink-2);line-height:1.6}
+.num-card ul{list-style:none;padding:0;margin:4px 0 0;display:flex;flex-direction:column;gap:8px}
+.num-card li{display:flex;gap:8px;font-size:13px;color:var(--ink-3)}
+.num-card li svg{width:14px;height:14px;color:var(--gold);flex:none;margin-top:2px}
+
+/* Feature Rows */
+.feat-row{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;padding:48px 0;border-top:1px solid var(--line-soft)}
+.feat-row.flip .feat-media{order:-1}
+.feat-media img{width:100%;border-radius:var(--r-l);border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.feat-row h3{font-size:22px;margin-bottom:12px}
+.feat-row p{color:var(--ink-2);font-size:15px;line-height:1.65;margin-bottom:14px}
+.pill-group{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ai-pill{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-mono);font-size:11.5px;padding:5px 12px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink-2)}
+
+/* 4 Spec Cells Grid (Anti-flagging) */
+.specs-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.spec-cell{border:1px solid var(--line);border-radius:var(--r-l);background:var(--surface);padding:22px;display:flex;flex-direction:column;gap:10px}
+.spec-cell .ico{width:36px;height:36px;border-radius:var(--r-s);background:var(--gold-soft);color:var(--gold);display:grid;place-items:center;border:1px solid rgba(232,181,75,.25)}
+.spec-cell h4{font-size:16px}
+.spec-cell p{font-size:13.5px;color:var(--ink-2);line-height:1.55}
+
+/* Pricing */
+.pricing{background:linear-gradient(180deg,var(--void),#0B0D11 40%,var(--void))}
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.plan{border:1px solid var(--line);border-radius:var(--r-l);background:var(--surface);padding:24px 20px;display:flex;flex-direction:column;gap:14px;position:relative;transition:border-color .22s var(--ease),transform .22s var(--ease)}
+.plan:hover{border-color:var(--ink-3);transform:translateY(-3px)}
+.plan.best{border-color:var(--gold);background:linear-gradient(180deg,var(--gold-soft),var(--surface) 46%);box-shadow:0 24px 60px rgba(232,181,75,.09)}
+.plan-tag{position:absolute;top:-11px;left:18px;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;background:var(--gold);color:#14100A;padding:4px 9px;border-radius:999px}
+.plan-name{font-family:var(--f-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.plan.best .plan-name{color:var(--gold)}
+.plan-price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.plan-price b{font-size:24px;font-weight:800;letter-spacing:-.04em}
+.plan-price em{font-style:normal;font-size:12px;color:var(--ink-3)}
+.plan-was{font-size:11.5px;color:var(--ink-3);text-decoration:line-through;display:block}
+.plan-feats{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--ink-2)}
+.plan-feats li{display:flex;gap:8px}
+.plan-feats svg{width:14px;height:14px;color:var(--good);flex:none;margin-top:2px}
+.plan .btn{width:100%;margin-top:auto;min-height:42px;font-size:13.5px}
+
+/* Dealer / Wholesale Box */
+.dealer-box{border:1px solid rgba(232,181,75,.35);border-radius:var(--r-xl);background:linear-gradient(135deg,var(--gold-soft) 0%,var(--surface) 60%);padding:44px 38px;display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
+.dealer-box h3{font-size:24px;margin-bottom:12px}
+.dealer-box p{color:var(--ink-2);font-size:15px;line-height:1.65;margin-bottom:16px}
+.dealer-feats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.d-feat{display:flex;gap:8px;font-size:13.5px;color:var(--ink)}
+.d-feat svg{width:15px;height:15px;color:var(--gold);flex:none;margin-top:2px}
+
+/* Purchase Steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;position:relative}
+.step{padding:0 26px;position:relative}
+.step:not(:first-child)::before{content:"";position:absolute;left:0;top:20px;width:1px;height:calc(100% - 40px);background:var(--line-soft)}
+.step:first-child{padding-left:0}
+.step-n{font-family:var(--f-mono);font-size:26px;color:var(--gold-deep);letter-spacing:-.02em;margin-bottom:12px;display:block;opacity:.6}
+.step h4{font-size:17px;margin-bottom:8px}
+.step p{font-size:14px;color:var(--ink-2);line-height:1.6}
+
+/* Testimonials Rail */
+.rail-wrap{position:relative}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.quote{flex:0 0 340px;scroll-snap-align:start;border:1px solid var(--line);border-radius:var(--r-l);padding:24px;background:var(--surface);display:flex;flex-direction:column;gap:14px}
+.stars{display:flex;gap:3px;color:var(--gold)}
+.stars svg{width:14px;height:14px}
+.quote p{font-size:14px;line-height:1.65;color:var(--ink)}
+.who{display:flex;align-items:center;gap:11px;margin-top:auto}
+.who .av{width:34px;height:34px;border-radius:50%;background:var(--surface-3);display:grid;place-items:center;font-weight:700;font-size:13px;color:var(--gold);flex:none}
+.who b{display:block;font-size:13px;font-weight:650}
+.who span{display:block;font-size:11.5px;color:var(--ink-3)}
+
+/* FAQ */
+.faq{display:flex;flex-direction:column;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);border-radius:var(--r-l);overflow:hidden}
+details{background:var(--surface)}
+summary{list-style:none;cursor:pointer;padding:18px 22px;display:flex;align-items:center;gap:16px;font-size:15.5px;font-weight:650;letter-spacing:-.02em;transition:background .18s var(--ease)}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:var(--surface-2)}
+summary .sp{flex:1}
+summary .pm{width:17px;height:17px;color:var(--gold);flex:none;transition:transform .24s var(--ease)}
+details[open] summary .pm{transform:rotate(45deg)}
+details .ans{padding:0 22px 20px;color:var(--ink-2);font-size:14.5px;line-height:1.7;max-width:72ch}
+
+/* Cross sell */
+.cross-card{border:1px solid var(--line);border-radius:var(--r-xl);background:var(--surface);padding:32px;display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center}
+.cross-card .ico{width:56px;height:56px;border-radius:var(--r-m);background:var(--cyan-soft);border:1px solid rgba(79,209,217,.3);color:var(--cyan);display:grid;place-items:center}
+
+/* Final CTA & Footer */
+.final{border:1px solid rgba(232,181,75,.3);border-radius:var(--r-xl);background:linear-gradient(135deg,var(--gold-soft),var(--surface) 55%);padding:48px 44px;display:grid;grid-template-columns:1fr auto;gap:32px;align-items:center}
+.final h2{margin-bottom:12px}
+.final p{color:var(--ink-2);max-width:44ch}
+.final-cta{display:flex;flex-direction:column;gap:10px}
+.final-cta small{font-size:12px;color:var(--ink-3);text-align:center}
+footer{border-top:1px solid var(--line-soft);padding:44px 0 28px;margin-top:20px}
+.foot{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
+.foot h5{font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin:0 0 14px;font-weight:600}
+.foot ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:14px;color:var(--ink-2)}
+.foot a:hover{color:var(--ink)}
+.foot p{font-size:13.5px;color:var(--ink-3);max-width:34ch;margin-top:14px;line-height:1.65}
+.foot-b{margin-top:34px;padding-top:20px;border-top:1px solid var(--line-soft);display:flex;flex-wrap:wrap;gap:12px 24px;font-size:12.5px;color:var(--ink-3)}
+.foot-b .sp{flex:1}
+
+/* Mobile Dock */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:10px;background:rgba(8,9,11,.94);backdrop-filter:blur(12px);border-top:1px solid var(--line)}
+.dock .btn{flex:1}
+
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1000px){
+  .hero-in{grid-template-columns:1fr;gap:40px}
+  .ba,.plans,.num-grid,.specs-4{grid-template-columns:1fr 1fr}
+  .timeline{grid-template-columns:1fr 1fr}
+  .timeline.bottom-row{grid-template-columns:1fr 1fr}
+  .streams-box,.dealer-box,.cross-card{grid-template-columns:1fr}
+  .feat-row,.feat-row.flip{grid-template-columns:1fr;gap:24px}
+  .feat-row.flip .feat-media{order:0}
+  .steps{grid-template-columns:1fr;gap:24px}
+  .step:not(:first-child)::before{display:none}
+  .step{padding-left:0}
+  .final{grid-template-columns:1fr}
+  .foot{grid-template-columns:1fr 1fr}
+  .glass-card{position:static;margin-top:16px;max-width:100%}
+}
+@media (max-width:640px){
+  .sec{padding:56px 0}
+  .strip-in{grid-template-columns:1fr 1fr}
+  .ba,.plans,.num-grid,.specs-4,.timeline,.timeline.bottom-row,.dealer-feats{grid-template-columns:1fr}
+  .final{padding:34px 20px}
+  .foot{grid-template-columns:1fr}
+  .dock{display:flex}
+  body{padding-bottom:74px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.6 2.9 5.9 6.5.95-4.7 4.6 1.1 6.5L12 17.5 6.2 20.5l1.1-6.5-4.7-4.6 6.5-.95z"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l7.5 3v6c0 4.5-3 7.6-7.5 9-4.5-1.4-7.5-4.5-7.5-9V6z"/><path d="M9.2 12.2l2 2 3.6-3.9" stroke-linecap="round"/></symbol>
+<symbol id="i-sparkle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/></symbol>
+<symbol id="i-scissors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></symbol>
+<symbol id="i-bot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4M8 16h.01M16 16h.01"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3M8 22h8"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></symbol>
+</svg>
+
+
+<!-- 1. Navigation -->
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="../index.html"><span class="logo-mark">V</span>VietSoft AI</a>
+    <span class="crumb">/ <b>NGÂN STUDIO</b></span>
+    <span class="nav-sp"></span>
+    <button class="cart-btn" id="cartBtn" type="button" aria-label="Xem giỏ hàng" title="Xem giỏ hàng">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span class="cart-count" style="display:none">0</span>
+    </button>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Đổi giao diện Tối / Sáng" title="Đổi giao diện Tối / Sáng">
+      <span class="theme-icon-dark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </span>
+      <span class="theme-icon-light" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </span>
+    </button>
+
+    <div class="lang-switch">
+      <button class="lang-btn active" data-lang="vi" aria-label="Tiếng Việt">VI</button>
+      <button class="lang-btn" data-lang="en" aria-label="English">EN</button>
+    </div>
+
+    <div class="nav-cta">
+      <a class="btn btn-line" href="../dang-nhap.html" data-i18n="nav.login">Đăng nhập</a>
+      <a class="btn btn-gold" href="#gia" data-i18n="nav.try_3days">Dùng thử 3 ngày</a>
+    </div>
+  </div>
+</nav>
+
+<!-- 2. Hero + Floating Glass Card -->
+<header class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <p class="eyebrow" data-vi="Xưởng Sản Xuất Video AI Tự Động" data-en="Automated AI Video Production Studio">Xưởng Sản Xuất Video AI Tự Động</p>
+      <h1 data-vi="Một người vẫn vận hành được cả một xưởng sản xuất video." data-en="One person can operate an entire AI video production studio.">Một người vẫn vận hành được cả một xưởng sản xuất video.</h1>
+      <p class="lede" data-vi="Tự động hoá toàn bộ quy trình: từ tìm nguồn video, tải về, dịch phụ đề, lồng tiếng AI đa miền, khử dấu vết bản quyền đến đăng bài đa nền tảng." data-en="Automate the complete workflow: source video search, download, subtitle translation, AI multi-dialect voiceover, anti-copyright humanizing, and multi-platform publishing.">Tự động hoá toàn bộ quy trình: từ tìm nguồn video, tải về, dịch phụ đề, lồng tiếng AI đa miền, khử dấu vết bản quyền đến đăng bài đa nền tảng.</p>
+      <div class="price-line">
+        <b class="tnum" data-vi="399.000đ" data-en="399,000 VND (~$16)">399.000đ</b>
+        <span data-vi="/ tháng · hoặc 5.990.000đ mua vĩnh viễn" data-en="/ month · or lifetime license for 5,990,000 VND">/ tháng · hoặc 5.990.000đ mua vĩnh viễn</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-gold btn-lg" href="#gia" data-vi="Dùng thử 3 ngày miễn phí" data-en="Start 3-Day Free Trial">Dùng thử 3 ngày miễn phí</a>
+        <a class="btn btn-line btn-lg" href="#quy-trinh" data-vi="Khám phá 7 bước" data-en="Explore 7 Steps">Khám phá 7 bước</a>
+      </div>
+    </div>
+    <div class="hero-visual rv">
+      <div class="video-box" role="img" aria-label="Video demo NGAN STUDIO">
+        <img src="../assets/anh/san-pham/ngan-studio-dao-dien.png" alt="Giao diện NGAN STUDIO Đạo Diễn Điện Ảnh" width="800" height="520" fetchpriority="high" style="object-fit:cover;width:100%;height:auto;border-radius:var(--r-l)">
+        <div class="play"><span><svg aria-hidden="true"><use href="#i-play"/></svg></span></div>
+      </div>
+      <!-- Floating Glass Card (5 Stream Render Queue) -->
+      <div class="glass-card">
+        <div class="head"><span class="dot"></span> <span data-vi="Hàng đợi 5 luồng render" data-en="5-Stream Render Queue">Hàng đợi 5 luồng render</span></div>
+        <div class="glass-streams">
+          <div class="stream-bar"><span>#01 Video Review</span><div class="stream-track"><div class="stream-fill" style="width:92%"></div></div></div>
+          <div class="stream-bar"><span>#02 Tin tức AI</span><div class="stream-track"><div class="stream-fill" style="width:78%"></div></div></div>
+          <div class="stream-bar"><span>#03 TikTok Short</span><div class="stream-track"><div class="stream-fill" style="width:64%"></div></div></div>
+          <div class="stream-bar"><span>#04 Phụ đề song ngữ</span><div class="stream-track"><div class="stream-fill" style="width:45%"></div></div></div>
+          <div class="stream-bar"><span>#05 Đăng bài tự động</span><div class="stream-track"><div class="stream-fill" style="width:85%"></div></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- 3. Dải 4 số liệu lớn -->
+<div class="strip">
+  <div class="wrap strip-in">
+    <div class="stat"><b data-count="7">7</b><span data-vi="Bước khép kín tự động" data-en="Automated Steps in 1 Pipeline">Bước khép kín tự động</span></div>
+    <div class="stat"><b data-count="5">5</b><span data-vi="Luồng xử lý song song" data-en="Parallel Rendering Threads">Luồng xử lý song song</span></div>
+    <div class="stat"><b data-count="80">80%</b><span data-vi="Tiết kiệm thời gian & chi phí" data-en="Time & Labor Saved">Tiết kiệm thời gian & chi phí</span></div>
+    <div class="stat"><b data-count="3">3</b><span data-vi="Nhà cung cấp AI (Gemini · OpenAI · Claude)" data-en="AI Providers (Gemini · OpenAI · Claude)">Nhà cung cấp AI (Gemini · OpenAI · Claude)</span></div>
+  </div>
+</div>
+
+<!-- 4. So sánh Trước / Sau -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow" data-vi="Hiệu Quả Thực Tế" data-en="Real Production Impact">Hiệu Quả Thực Tế</p>
+      <h2 data-vi="Làm thủ công rời rạc, hay để NGÂN STUDIO làm thay bạn?" data-en="Manual Fragmented Workflow vs. NGÂN STUDIO Automation?">Làm thủ công rời rạc, hay để NGÂN STUDIO làm thay bạn?</h2>
+    </div>
+    <div class="ba rv">
+      <div class="ba-col">
+        <h4 data-vi="Làm thủ công (5-6 phần mềm)" data-en="Manual Workflow (5-6 Tools)">Làm thủ công (5-6 phần mềm)</h4>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-x"/></svg><span data-vi="Mất 3-4 giờ cho một video 60 giây" data-en="Takes 3-4 hours for a single 60s video">Mất 3-4 giờ cho một video 60 giây</span></li>
+          <li><svg aria-hidden="true"><use href="#i-x"/></svg><span data-vi="Thuê editor, dịch giả, người lồng tiếng tốn kém" data-en="High recurring costs for editors and voice actors">Thuê editor, dịch giả, người lồng tiếng tốn kém</span></li>
+          <li><svg aria-hidden="true"><use href="#i-x"/></svg><span data-vi="Dễ bị nền tảng gắn cờ bản quyền, watermark cũ" data-en="Frequent copyright strikes & watermarks">Dễ bị nền tảng gắn cờ bản quyền, watermark cũ</span></li>
+          <li><svg aria-hidden="true"><use href="#i-x"/></svg><span data-vi="Đổi tỉ lệ 16:9 sang 9:16 phải dựng lại từ đầu" data-en="Re-editing required for different aspect ratios">Đổi tỉ lệ 16:9 sang 9:16 phải dựng lại từ đầu</span></li>
+        </ul>
+      </div>
+      <div class="ba-col after">
+        <h4 data-vi="Dùng NGÂN STUDIO" data-en="With NGÂN STUDIO">Dùng NGÂN STUDIO</h4>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Ra video hoàn chỉnh chỉ sau vài phút" data-en="Full high-quality video ready in minutes">Ra video hoàn chỉnh chỉ sau vài phút</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="AI lo trọn gói: kịch bản, lồng tiếng 3 miền, phụ đề" data-en="Full AI automation: script, 3-region voiceover, subs">AI lo trọn gói: kịch bản, lồng tiếng 3 miền, phụ đề</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Khử dấu vết AI Humanizer & xoá logo sạch sẽ" data-en="Humanizer anti-flagging filter & auto logo removal">Khử dấu vết AI Humanizer & xoá logo sạch sẽ</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Xuất đồng thời 4 tỉ lệ khung hình chỉ với 1 click" data-en="Export 4 aspect ratios simultaneously in 1 click">Xuất đồng thời 4 tỉ lệ khung hình chỉ với 1 click</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Timeline 7 Bước Khép Kín -->
+<section class="sec" id="quy-trinh" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow" data-vi="Quy Trình Khép Kín" data-en="End-to-End Pipeline">Quy Trình Khép Kín</p>
+      <h2 data-vi="Quy trình 7 bước tự động — Không cần phần mềm thứ hai" data-en="7-Step Automated Pipeline — No 2nd software needed">Quy trình 7 bước tự động — Không cần phần mềm thứ hai</h2>
+      <p class="lede" data-vi="Bạn chỉ cần nhập từ khoá hoặc chọn nguồn tin, phần mềm tự thực thi toàn bộ các khâu còn lại." data-en="Just type keywords or choose sources, NGÂN STUDIO handles everything else automatically.">Bạn chỉ cần nhập từ khoá hoặc chọn nguồn tin, phần mềm tự thực thi toàn bộ các khâu còn lại.</p>
+    </div>
+    <div class="timeline rv">
+      <div class="t-step">
+        <div class="t-step-num"><span>01</span><span class="t-step-tag" data-vi="Nguồn" data-en="Source">Nguồn</span></div>
+        <h4 data-vi="Tìm Kiếm Nguồn" data-en="Source Search">Tìm Kiếm Nguồn</h4>
+        <p data-vi="Tự động tìm và tải video chất lượng cao từ Bilibili, Douyin, Pixabay, YouTube..." data-en="Auto search and download HD videos from Bilibili, Douyin, Pixabay, YouTube...">Tự động tìm và tải video chất lượng cao từ Bilibili, Douyin, Pixabay, YouTube...</p>
+      </div>
+      <div class="t-step">
+        <div class="t-step-num"><span>02</span><span class="t-step-tag" data-vi="Tin tức" data-en="News">Tin tức</span></div>
+        <h4 data-vi="Video Tin Báo" data-en="News Aggregator">Video Tin Báo</h4>
+        <p data-vi="Tự động lấy tin thời sự, báo chí mới nhất để tạo kịch bản tóm tắt thị trường, tài chính." data-en="Auto aggregate latest news and generate scripts for financial and social topics.">Tự động lấy tin thời sự, báo chí mới nhất để tạo kịch bản tóm tắt thị trường, tài chính.</p>
+      </div>
+      <div class="t-step">
+        <div class="t-step-num"><span>03</span><span class="t-step-tag" data-vi="STT AI" data-en="STT AI">STT AI</span></div>
+        <h4 data-vi="Tách Giọng & Ghép Sub" data-en="Subtitles & STT">Tách Giọng & Ghép Sub</h4>
+        <p data-vi="Tách lời thoại bằng Speech-to-Text, dịch tự động và khớp phụ đề mềm/cứng chính xác." data-en="AI Speech-to-Text transcription, auto-translation, and precise subtitle syncing.">Tách lời thoại bằng Speech-to-Text, dịch tự động và khớp phụ đề mềm/cứng chính xác.</p>
+      </div>
+      <div class="t-step">
+        <div class="t-step-num"><span>04</span><span class="t-step-tag" data-vi="Lồng tiếng" data-en="Voiceover">Lồng tiếng</span></div>
+        <h4 data-vi="Thuyết Minh AI" data-en="AI Voiceover">Thuyết Minh AI</h4>
+        <p data-vi="Giọng đọc AI 3 miền (Bắc, Trung, Nam) mượt mà, tự cân bằng âm lượng nền chuyên nghiệp." data-en="Natural 3-region Vietnamese and international AI voices with smart audio ducking.">Giọng đọc AI 3 miền (Bắc, Trung, Nam) mượt mà, tự cân bằng âm lượng nền chuyên nghiệp.</p>
+      </div>
+    </div>
+    <div class="timeline bottom-row rv">
+      <div class="t-step">
+        <div class="t-step-num"><span>05</span><span class="t-step-tag" data-vi="Làm sạch" data-en="Clean">Làm sạch</span></div>
+        <h4 data-vi="Xoá Logo / Watermark" data-en="Logo / Watermark Removal">Xoá Logo / Watermark</h4>
+        <p data-vi="Tự động quét và xoá sạch logo, mờ dấu vết nền tảng gốc chỉ bằng 1 nút bấm." data-en="Smartly detects and erases platform logos, watermarks, and on-screen artifacts.">Tự động quét và xoá sạch logo, mờ dấu vết nền tảng gốc chỉ bằng 1 nút bấm.</p>
+      </div>
+      <div class="t-step">
+        <div class="t-step-num"><span>06</span><span class="t-step-tag" data-vi="Studio" data-en="Studio">Studio</span></div>
+        <h4 data-vi="Phim Studio" data-en="Cinematic Studio">Phim Studio</h4>
+        <p data-vi="Dựng phim điện ảnh, hiệu ứng chuyển cảnh, bộ lọc màu, thanh sóng âm nhạc sống động." data-en="Cinematic transitions, color grading, audio waveforms, and dynamic visual pacing.">Dựng phim điện ảnh, hiệu ứng chuyển cảnh, bộ lọc màu, thanh sóng âm nhạc sống động.</p>
+      </div>
+      <div class="t-step">
+        <div class="t-step-num"><span>07</span><span class="t-step-tag" data-vi="Xuất bản" data-en="Publish">Xuất bản</span></div>
+        <h4 data-vi="Ghép Hoàn Thiện & Đăng" data-en="Export & Auto Publish">Ghép Hoàn Thiện & Đăng</h4>
+        <p data-vi="Xuất video đa tỉ lệ và tự động đăng tải hàng loạt lên YouTube, TikTok, Facebook." data-en="Multi-aspect ratio rendering and scheduled publishing to YouTube, TikTok, FB.">Xuất video đa tỉ lệ và tự động đăng tải hàng loạt lên YouTube, TikTok, Facebook.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Xử lý hàng loạt 5 Luồng Song Song -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="streams-box rv">
+      <div>
+        <p class="eyebrow" data-vi="Hiệu Năng Vượt Trội" data-en="Maximum Performance">Hiệu Năng Vượt Trội</p>
+        <h3 data-vi="Xử lý hàng loạt — 5 luồng song song cùng lúc" data-en="Batch Processing — 5 Parallel Streams Simultaneously">Xử lý hàng loạt — 5 luồng song song cùng lúc</h3>
+        <p style="color:var(--ink-2);font-size:15px;line-height:1.65;margin:12px 0 18px;" data-vi="Không cần chờ xong video này mới làm video khác. NGÂN STUDIO cho phép tải, dịch, lồng tiếng và render đồng thời 5 video khác nhau mà không nghẽn máy." data-en="No need to wait sequentially. NGÂN STUDIO downloads, translates, voices, and renders 5 videos simultaneously with multi-core optimization.">Không cần chờ xong video này mới làm video khác. NGÂN STUDIO cho phép tải, dịch, lồng tiếng và render đồng thời 5 video khác nhau mà không nghẽn máy.</p>
+        <div class="pill-group">
+          <span class="ai-pill"><svg aria-hidden="true" width="14" height="14"><use href="#i-check"/></svg> <span data-vi="Tối ưu GPU CUDA / DirectML" data-en="GPU CUDA / DirectML Optimized">Tối ưu GPU CUDA / DirectML</span></span>
+          <span class="ai-pill"><svg aria-hidden="true" width="14" height="14"><use href="#i-check"/></svg> <span data-vi="Không giới hạn thời lượng" data-en="No Duration Limits">Không giới hạn thời lượng</span></span>
+          <span class="ai-pill"><svg aria-hidden="true" width="14" height="14"><use href="#i-check"/></svg> <span data-vi="Hàng đợi tự động lặp lại" data-en="Auto Recurring Queue">Hàng đợi tự động lặp lại</span></span>
+        </div>
+      </div>
+      <div class="streams-list">
+        <div class="s-item"><span>Luồng 1 (Bilibili Review)</span><div class="s-track"><div class="s-prog" style="width:100%"></div></div><span class="s-percent">100%</span></div>
+        <div class="s-item"><span>Luồng 2 (Douyin Tin tức)</span><div class="s-track"><div class="s-prog" style="width:84%"></div></div><span class="s-percent">84%</span></div>
+        <div class="s-item"><span>Luồng 3 (TikTok Story)</span><div class="s-track"><div class="s-prog" style="width:62%"></div></div><span class="s-percent">62%</span></div>
+        <div class="s-item"><span>Luồng 4 (YouTube Podcast)</span><div class="s-track"><div class="s-prog" style="width:41%"></div></div><span class="s-percent">41%</span></div>
+        <div class="s-item"><span>Luồng 5 (Reels Bán hàng)</span><div class="s-track"><div class="s-prog" style="width:18%"></div></div><span class="s-percent">18%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Bộ Video AI (01-05) -->
+<section class="sec" id="tinh-nang" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow" data-vi="Sáng Tạo Không Giới Hạn" data-en="Limitless AI Creation">Sáng Tạo Không Giới Hạn</p>
+      <h2 data-vi="Bộ 'Video AI' 5 công cụ — Từ ý tưởng tới kiệt tác" data-en="5-in-1 'Video AI' Suite — From Idea to Masterpiece">Bộ 'Video AI' 5 công cụ — Từ ý tưởng tới kiệt tác</h2>
+      <p class="lede" data-vi="Không chỉ biên tập video cũ, NGÂN STUDIO trang bị trọn bộ studio sáng tạo nội dung AI nguyên bản." data-en="Not just an editor — NGÂN STUDIO provides a complete generative studio for original AI media.">Không chỉ biên tập video cũ, NGÂN STUDIO trang bị trọn bộ studio sáng tạo nội dung AI nguyên bản.</p>
+    </div>
+    <div class="num-grid rv">
+      <div class="num-card">
+        <span class="num">01</span>
+        <h3 data-vi="Tạo Kịch Bản AI" data-en="AI Scriptwriter">Tạo Kịch Bản AI</h3>
+        <p data-vi="Sinh kịch bản chi tiết, giữ chân người xem cao từ một ý tưởng hoặc bài viết bất kỳ." data-en="Generates engaging, high-retention viral scripts from a single prompt or article.">Sinh kịch bản chi tiết, giữ chân người xem cao từ một ý tưởng hoặc bài viết bất kỳ.</p>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Công thức mở đầu Hook 3 giây" data-en="3-Second Hook Formulas">Công thức mở đầu Hook 3 giây</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Chia hồi kịch bản logic" data-en="Structured Multi-act Storytelling">Chia hồi kịch bản logic</span></li>
+        </ul>
+      </div>
+      <div class="num-card">
+        <span class="num">02</span>
+        <h3 data-vi="Đạo Diễn AI Chuyên Nghiệp" data-en="AI Movie Director">Đạo Diễn AI Chuyên Nghiệp</h3>
+        <p data-vi="Tự xây Character Bible (14 góc ảnh nhân vật), Shot List 8 lớp và phân cảnh Storyboard chuẩn điện ảnh." data-en="Auto builds Character Bibles (14 angles), 8-layer Shot Lists, and cinematic Storyboards.">Tự xây Character Bible (14 góc ảnh nhân vật), Shot List 8 lớp và phân cảnh Storyboard chuẩn điện ảnh.</p>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Đồng nhất gương mặt nhân vật" data-en="Consistent Character Faces">Đồng nhất gương mặt nhân vật</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Góc máy & ánh sáng Hollywood" data-en="Hollywood Camera & Lighting Prompting">Góc máy & ánh sáng Hollywood</span></li>
+        </ul>
+      </div>
+      <div class="num-card">
+        <span class="num">03</span>
+        <h3 data-vi="Thumbnail AI Tăng Click" data-en="AI High-CTR Thumbnails">Thumbnail AI Tăng Click</h3>
+        <p data-vi="Tạo ảnh bìa YouTube, TikTok bắt mắt, tăng tỉ lệ click (CTR) vượt trội chỉ trong vài giây." data-en="Creates eye-catching YouTube & TikTok covers that boost click-through rates instantly.">Tạo ảnh bìa YouTube, TikTok bắt mắt, tăng tỉ lệ click (CTR) vượt trội chỉ trong vài giây.</p>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Tự tách nền & phóng đại biểu cảm" data-en="Auto Cutout & Expressive Faces">Tự tách nền & phóng đại biểu cảm</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Chữ 3D hiệu ứng nổi bật" data-en="High-Impact 3D Typography">Chữ 3D hiệu ứng nổi bật</span></li>
+        </ul>
+      </div>
+      <div class="num-card">
+        <span class="num">04</span>
+        <h3 data-vi="Studio Video AI Độc Bản" data-en="Generative AI Video Studio">Studio Video AI Độc Bản</h3>
+        <p data-vi="Tạo chuyển động mượt mà từ ảnh tĩnh hoặc tạo video hoàn toàn mới bằng các mô hình AI tiên tiến." data-en="Generates cinematic motion from still images or creates full AI videos directly.">Tạo chuyển động mượt mà từ ảnh tĩnh hoặc tạo video hoàn toàn mới bằng các mô hình AI tiên tiến.</p>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Ghép cảnh liền mạch" data-en="Seamless Scene Sequencing">Ghép cảnh liền mạch</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Lip-sync khớp lời thoại" data-en="Accurate Voice Lip-syncing">Lip-sync khớp lời thoại</span></li>
+        </ul>
+      </div>
+      <div class="num-card">
+        <span class="num">05</span>
+        <h3 data-vi="Hậu Kỳ AI Tự Động" data-en="AI Post-Production">Hậu Kỳ AI Tự Động</h3>
+        <p data-vi="Nâng cấp độ phân giải 4K, chỉnh màu điện ảnh, tự động thêm hiệu ứng âm thanh SFX đúng nhịp." data-en="4K AI upscaling, film color grading, and automated beat-synced sound effects.">Nâng cấp độ phân giải 4K, chỉnh màu điện ảnh, tự động thêm hiệu ứng âm thanh SFX đúng nhịp.</p>
+        <ul>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Khử ồn & làm rõ giọng nói" data-en="Audio Noise Denoising & Enhancement">Khử ồn & làm rõ giọng nói</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Tự động chọn nhạc theo cảm xúc" data-en="Emotion-based Background Music">Tự động chọn nhạc theo cảm xúc</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 8. Tính năng chuyên sâu kèm ảnh minh họa thực tế 100% khớp mô tả -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <!-- Feat 1: Source & Stock Search -->
+    <div class="feat-row rv" style="margin-bottom:60px">
+      <div>
+        <p class="eyebrow" data-vi="Tìm Kiếm & Nguồn Stock 18 Nền Tảng" data-en="Multi-Platform Stock Video Aggregator">Tìm Kiếm & Nguồn Stock 18 Nền Tảng</p>
+        <h3 data-vi="Tìm kiếm & tải video tổng hợp 18 nền tảng không logo" data-en="Aggregated Multi-Platform Search on 18 Channels">Tìm kiếm & tải video tổng hợp 18 nền tảng không logo</h3>
+        <p data-vi="Tích hợp sẵn công cụ tìm kiếm và cào dữ liệu từ Douyin, Xiaohongshu, Bilibili, iQIYI, Kuaishou, Pexels, Pixabay, Mixkit, Coverr, Weibo, Taobao, 1688, Alibaba... Tự động tải video chất lượng 4K sạch logo." data-en="Built-in aggregation across Douyin, Xiaohongshu, Bilibili, iQIYI, Kuaishou, Pexels, Pixabay, Mixkit, Coverr, Weibo, Taobao, 1688, Alibaba. Automatically fetches pristine 4K watermark-free media.">Tích hợp sẵn công cụ tìm kiếm và cào dữ liệu từ Douyin, Xiaohongshu, Bilibili, iQIYI, Kuaishou, Pexels, Pixabay, Mixkit, Coverr, Weibo, Taobao, 1688, Alibaba... Tự động tải video chất lượng 4K sạch logo.</p>
+        <div class="pill-group">
+          <span class="ai-pill"><svg aria-hidden="true" width="14" height="14"><use href="#i-check"/></svg> <span data-vi="18 Nền tảng stock video" data-en="18 Stock Platforms">18 Nền tảng stock video</span></span>
+          <span class="ai-pill"><svg aria-hidden="true" width="14" height="14"><use href="#i-check"/></svg> <span data-vi="Tìm tất cả nền tảng 1-click" data-en="1-Click Universal Search">Tìm tất cả nền tảng 1-click</span></span>
+        </div>
+      </div>
+      <div class="feat-media"><img src="../assets/anh/san-pham/ngan-studio-tim-kiem.png" alt="Giao diện tìm kiếm nguồn video tổng hợp 18 nền tảng" width="600" height="400" loading="lazy" style="border-radius:var(--r-l);border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.45)"></div>
+    </div>
+
+    <!-- Feat 2: Character Bible & Director -->
+    <div class="feat-row flip rv" style="margin-bottom:60px">
+      <div>
+        <p class="eyebrow" data-vi="Đồng Nhất Nhân Vật 97.4%" data-en="97.4% Face Consistency">Đồng Nhất Nhân Vật 97.4%</p>
+        <h3 data-vi="Character Bible — 14 góc ảnh reference khóa nhân vật & đạo diễn điện ảnh" data-en="Character Bible — 14 Multi-Angle Reference Nodes">Character Bible — 14 góc ảnh reference khóa nhân vật & đạo diễn điện ảnh</h3>
+        <p data-vi="Xóa bỏ hoàn toàn tình trạng mặt nhân vật bị biến dạng qua các cảnh. Công nghệ Character Bible khóa chặt Face ID Mesh, màu tóc, trang phục và seed hình ảnh xuyên suốt series 100+ tập. Đầy đủ 4 bước: Sinh ảnh reference -> Khóa khuôn mặt -> Khóa trang phục -> Khóa bối cảnh." data-en="Completely eliminates face shifting between shots. Character Bible technology locks Face ID Mesh, hair style, outfits, and latent seeds across 100+ episodic series effortlessly.">Xóa bỏ hoàn toàn tình trạng mặt nhân vật bị biến dạng qua các cảnh. Công nghệ Character Bible khóa chặt Face ID Mesh, màu tóc, trang phục và seed hình ảnh xuyên suốt series 100+ tập. Đầy đủ 4 bước: Sinh ảnh reference -&gt; Khóa khuôn mặt -&gt; Khóa trang phục -&gt; Khóa bối cảnh.</p>
+        <div class="pill-group">
+          <span class="ai-pill"><svg aria-hidden="true" width="14" height="14"><use href="#i-check"/></svg> <span data-vi="Khóa 14 góc ảnh reference" data-en="14 Reference Angles Locked">Khóa 14 góc ảnh reference</span></span>
+          <span class="ai-pill"><svg aria-hidden="true" width="14" height="14"><use href="#i-check"/></svg> <span data-vi="Đồng nhất trang phục & ánh sáng" data-en="Consistent Outfit & Lighting">Đồng nhất trang phục &amp; ánh sáng</span></span>
+        </div>
+      </div>
+      <div class="feat-media"><img src="../assets/anh/san-pham/ngan-studio-dao-dien.png" alt="Giao diện Đạo Diễn Điện Ảnh và Character Bible" width="600" height="400" loading="lazy" style="border-radius:var(--r-l);border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.45)"></div>
+    </div>
+
+    <!-- Feat 3: Multi AI Models -->
+    <div class="feat-row rv" style="margin-bottom:60px">
+      <div>
+        <p class="eyebrow" data-vi="Model AI Dựng Video & Ảnh" data-en="Multi-Model AI Video Suite">Model AI Dựng Video & Ảnh</p>
+        <h3 data-vi="Tích hợp chuỗi Model AI hàng đầu thế giới: Minimax, Kling, Veo, Runway, Wan, Hunyuan" data-en="Top AI Video Models Integrated: Minimax, Kling, Veo, Runway, Wan, Hunyuan">Tích hợp chuỗi Model AI hàng đầu thế giới: Minimax, Kling, Veo, Runway, Wan, Hunyuan</h3>
+        <p data-vi="Nạp khoá API của riêng bạn cho từng model. Hệ thống tự động kích hoạt theo chuỗi ưu tiên từ trên xuống dưới — khi một model hết token hoặc gặp lỗi kết nối, phần mềm tự động chuyển sang model kế tiếp mà không làm gián đoạn tiến trình dựng video." data-en="Insert custom API keys per model. System fails over gracefully across Minimax, Kling 3.0, Veo 3.1, Runway Gen-4.5, Higgsfield, Wan 2.2, Hunyuan without halting render jobs.">Nạp khoá API của riêng bạn cho từng model. Hệ thống tự động kích hoạt theo chuỗi ưu tiên từ trên xuống dưới — khi một model hết token hoặc gặp lỗi kết nối, phần mềm tự động chuyển sang model kế tiếp mà không làm gián đoạn tiến trình dựng video.</p>
+        <div class="pill-group">
+          <span class="ai-pill"><svg aria-hidden="true" width="14" height="14"><use href="#i-check"/></svg> <span data-vi="Chuỗi 5-14 Model dự phòng" data-en="5-14 Redundant AI Models">Chuỗi 5-14 Model dự phòng</span></span>
+          <span class="ai-pill"><svg aria-hidden="true" width="14" height="14"><use href="#i-check"/></svg> <span data-vi="Tự động chuyển model khi hết token" data-en="Auto Failover on Token Limit">Tự động chuyển model khi hết token</span></span>
+        </div>
+      </div>
+      <div class="feat-media"><img src="../assets/anh/san-pham/ngan-studio-model-ai.png" alt="Giao diện cài đặt Model AI Dựng Video & Ảnh" width="600" height="400" loading="lazy" style="border-radius:var(--r-l);border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.45)"></div>
+    </div>
+
+    <!-- Feat 4: Summarizer & Recap Video -->
+    <div class="feat-row flip rv" style="margin-bottom:60px">
+      <div>
+        <p class="eyebrow" data-vi="Dựng Video Tóm Tắt Phim" data-en="AI Video Recap & Summarizer">Dựng Video Tóm Tắt Phim</p>
+        <h3 data-vi="Dựng video tóm tắt phim 2 tiếng thành 10 phút tự động hoàn toàn" data-en="Automated Movie Recap from 2 Hours to 10 Minutes">Dựng video tóm tắt phim 2 tiếng thành 10 phút tự động hoàn toàn</h3>
+        <p data-vi="AI tự đọc lời thoại, viết lại kịch bản recap ngắn gọn, chọn đúng phân đoạn minh họa rồi khớp hình cho lời thuyết minh. Hỗ trợ cắt khung hình ngang 16:9, lật gương, đổi màu, cắt viền đen và nung phụ đề trực tiếp vào video." data-en="AI analyzes full dialogues, rewrites concise recap scripts, matches scene illustrations to narration, formats 16:9 aspect ratios, crops black bars, and burns subtitles seamlessly.">AI tự đọc lời thoại, viết lại kịch bản recap ngắn gọn, chọn đúng phân đoạn minh họa rồi khớp hình cho lời thuyết minh. Hỗ trợ cắt khung hình ngang 16:9, lật gương, đổi màu, cắt viền đen và nung phụ đề trực tiếp vào video.</p>
+        <div class="pill-group">
+          <span class="ai-pill"><svg aria-hidden="true" width="14" height="14"><use href="#i-mic"/></svg> <span data-vi="Kể lại cốt truyện giữ nút thắt" data-en="Plot-Preserving Storytelling">Kể lại cốt truyện giữ nút thắt</span></span>
+          <span class="ai-pill"><svg aria-hidden="true" width="14" height="14"><use href="#i-check"/></svg> <span data-vi="Dựng hình AI thay thế cắt phim" data-en="AI Generative Infilling">Dựng hình AI thay thế cắt phim</span></span>
+        </div>
+      </div>
+      <div class="feat-media"><img src="../assets/anh/san-pham/ngan-studio-tom-tat.png" alt="Giao diện Dựng Video Tóm Tắt Recap" width="600" height="400" loading="lazy" style="border-radius:var(--r-l);border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.45)"></div>
+    </div>
+
+    <!-- Feat 5: Anti-flagging Suite -->
+    <div class="feat-row rv" style="margin-bottom:60px">
+      <div>
+        <p class="eyebrow" data-vi="Bảo Vệ Kênh Đa Nền Tảng" data-en="Anti-Copyright Suite">Bảo Vệ Kênh Đa Nền Tảng</p>
+        <h3 data-vi="Bộ 5 công cụ Khử bản quyền & Humanizer làm sạch Metadata" data-en="5-in-1 Anti-Flagging Suite & AI Metadata Humanizer">Bộ 5 công cụ Khử bản quyền & Humanizer làm sạch Metadata</h3>
+        <p data-vi="Xoá bỏ hoàn toàn nỗi lo bị quét trùng lặp hoặc bóp tương tác. Hệ thống tự động xóa watermark, tinh chỉnh quang học vi mô, phủ LUT màu điện ảnh và xóa sạch mọi dấu vết AI để video đạt chuẩn gốc 100%." data-en="Eliminate duplicate content penalties or AI shadowbanning. Smart watermark eraser, optical warping, cinema color LUTs, and EXIF metadata cleaners ensure your media looks 100% authentic.">Xoá bỏ hoàn toàn nỗi lo bị quét trùng lặp hoặc bóp tương tác. Hệ thống tự động xóa watermark, tinh chỉnh quang học vi mô, phủ LUT màu điện ảnh và xóa sạch mọi dấu vết AI để video đạt chuẩn gốc 100%.</p>
+        <div class="pill-group">
+          <span class="ai-pill"><svg aria-hidden="true" width="14" height="14"><use href="#i-shield"/></svg> <span data-vi="Vượt thuật toán Content ID" data-en="Bypasses Content ID Flags">Vượt thuật toán Content ID</span></span>
+          <span class="ai-pill"><svg aria-hidden="true" width="14" height="14"><use href="#i-shield"/></svg> <span data-vi="Làm sạch Metadata 100%" data-en="100% Clean Metadata">Làm sạch Metadata 100%</span></span>
+        </div>
+      </div>
+      <div class="feat-media"><img src="../assets/anh/ngan-studio/step5-humanizer.svg" alt="Bộ 5 công cụ khử bản quyền" width="600" height="400" loading="lazy"></div>
+    </div>
+
+    <!-- Feat 6: Telegram Bot Remote Control -->
+    <div class="feat-row flip rv" style="margin-bottom:60px">
+      <div>
+        <p class="eyebrow" data-vi="Điều Khiển Từ Xa 24/7" data-en="24/7 Remote Bot">Điều Khiển Từ Xa 24/7</p>
+        <h3 data-vi="Điều khiển qua Telegram Bot — Sản xuất video ngay trên điện thoại" data-en="Telegram Bot Remote Control — Produce Videos from Phone">Điều khiển qua Telegram Bot — Sản xuất video ngay trên điện thoại</h3>
+        <p data-vi="Chỉ cần gửi đường link video vào bot chat Telegram từ điện thoại, máy tính ở nhà sẽ tự động tải, tạo kịch bản, render 4K và gửi lại video thành phẩm kèm ảnh bìa ngay trong cuộc trò chuyện." data-en="Send any video link to your private Telegram Bot. Your workstation at home will download, script, voiceover, render 4K, and send the finished video back right in your chat.">Chỉ cần gửi đường link video vào bot chat Telegram từ điện thoại, máy tính ở nhà sẽ tự động tải, tạo kịch bản, render 4K và gửi lại video thành phẩm kèm ảnh bìa ngay trong cuộc trò chuyện.</p>
+        <div class="pill-group">
+          <span class="ai-pill"><svg aria-hidden="true" width="14" height="14"><use href="#i-bot"/></svg> <span data-vi="Ra lệnh dựng từ điện thoại" data-en="Command From Smartphone">Ra lệnh dựng từ điện thoại</span></span>
+          <span class="ai-pill"><svg aria-hidden="true" width="14" height="14"><use href="#i-bot"/></svg> <span data-vi="Nhận file 4K trong chat" data-en="Receive 4K Video in Chat">Nhận file 4K trong chat</span></span>
+        </div>
+      </div>
+      <div class="feat-media"><img src="../assets/anh/ngan-studio/step6-telegram-bot.svg" alt="Điều khiển Telegram Bot" width="600" height="400" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Bảng So Sánh Với Làm Thủ Công Rời Rạc -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow" data-vi="So Sánh Hiệu Quả" data-en="Efficiency Benchmark">So Sánh Hiệu Quả</p>
+      <h2 data-vi="💡 Vì Sao Nên Chọn Ngan Platform Thay Vì Làm Thủ Công?" data-en="💡 Why Choose Ngan Platform Over Manual Editing?">💡 Vì Sao Nên Chọn Ngan Platform Thay Vì Làm Thủ Công?</h2>
+    </div>
+    <div style="border:1px solid var(--line);border-radius:var(--r-l);background:var(--surface);overflow:hidden">
+      <table style="width:100%;border-collapse:collapse;font-size:14px">
+        <thead>
+          <tr style="background:var(--surface-2);text-align:left">
+            <th style="padding:14px 18px">Tiêu chí so sánh</th>
+            <th style="padding:14px 18px">Làm thủ công (nhiều phần mềm rời)</th>
+            <th style="padding:14px 18px;color:var(--gold)">Ngan Platform</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-top:1px solid var(--line-soft)">
+            <td style="padding:14px 18px"><b>Số phần mềm cần dùng</b></td>
+            <td style="padding:14px 18px;color:var(--bad)">5 - 6 công cụ khác nhau</td>
+            <td style="padding:14px 18px;color:var(--good)"><b>1 phần mềm duy nhất khép kín</b></td>
+          </tr>
+          <tr style="border-top:1px solid var(--line-soft)">
+            <td style="padding:14px 18px"><b>Thời gian ra 1 video</b></td>
+            <td style="padding:14px 18px;color:var(--bad)">Vài giờ đến cả ngày</td>
+            <td style="padding:14px 18px;color:var(--gold)"><b>Vài phút — Tự động hoá 80-90%</b></td>
+          </tr>
+          <tr style="border-top:1px solid var(--line-soft)">
+            <td style="padding:14px 18px"><b>Nhân sự cần thiết</b></td>
+            <td style="padding:14px 18px;color:var(--ink-2)">Editor + biên dịch + người lồng tiếng + người đăng</td>
+            <td style="padding:14px 18px;color:var(--good)"><b>1 người vận hành cả xưởng video</b></td>
+          </tr>
+          <tr style="border-top:1px solid var(--line-soft)">
+            <td style="padding:14px 18px"><b>Xử lý hàng loạt</b></td>
+            <td style="padding:14px 18px;color:var(--bad)">Làm tuần tự từng cái một, tốn công</td>
+            <td style="padding:14px 18px;color:var(--cyan)"><b>5 luồng song song cùng lúc</b></td>
+          </tr>
+          <tr style="border-top:1px solid var(--line-soft)">
+            <td style="padding:14px 18px"><b>Bảo vệ nội dung / Né AI</b></td>
+            <td style="padding:14px 18px;color:var(--bad)">Không có công cụ khử dấu vết AI</td>
+            <td style="padding:14px 18px;color:var(--good)"><b>Khử dấu vết Humanizer + Xoá Logo tự động</b></td>
+          </tr>
+          <tr style="border-top:1px solid var(--line-soft)">
+            <td style="padding:14px 18px"><b>Kinh doanh lại / Đại lý</b></td>
+            <td style="padding:14px 18px;color:var(--ink-3)">Không có hệ quản trị</td>
+            <td style="padding:14px 18px;color:var(--gold)"><b>Hệ quản trị Ngan Admin + Phân quyền 12 cấp</b></td>
+          </tr>
+          <tr style="border-top:1px solid var(--line-soft)">
+            <td style="padding:14px 18px"><b>Chống dùng chung Account</b></td>
+            <td style="padding:14px 18px;color:var(--bad)">Thất thoát doanh thu do chia sẻ tài khoản</td>
+            <td style="padding:14px 18px;color:var(--good)"><b>Chặn 1 TK = 1 phiên online real-time</b></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Khối Đối Tượng Phù Hợp Ngan Platform -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div style="padding:36px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);">
+      <h3 style="font-size:22px;margin-bottom:20px;color:var(--ink)" data-vi="🎯 NGAN PLATFORM DÀNH CHO AI?" data-en="🎯 Who Is Ngan Platform For?">🎯 NGAN PLATFORM DÀNH CHO AI?</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
+        <div style="padding:18px;background:var(--surface-2);border-radius:var(--r-m);border:1px solid var(--line);">
+          <div style="font-size:28px;margin-bottom:8px;">🎨</div>
+          <h4 style="font-size:16px;margin-bottom:6px;color:var(--gold)">Content Creator / Nhà Sáng Tạo</h4>
+          <p style="font-size:13px;color:var(--ink-2)">Cần sản xuất video đều đặn mỗi ngày mà không đủ ngân sách thuê nhân sự bên ngoài.</p>
+        </div>
+        <div style="padding:18px;background:var(--surface-2);border-radius:var(--r-m);border:1px solid var(--line);">
+          <div style="font-size:28px;margin-bottom:8px;">📺</div>
+          <h4 style="font-size:16px;margin-bottom:6px;color:var(--gold)">Chủ Kênh YouTube, TikTok, FB</h4>
+          <p style="font-size:13px;color:var(--ink-2)">Cần dịch & bản địa hóa nội dung video nước ngoài siêu tốc, lồng tiếng chuẩn phát thanh viên.</p>
+        </div>
+        <div style="padding:18px;background:var(--surface-2);border-radius:var(--r-m);border:1px solid var(--line);">
+          <div style="font-size:28px;margin-bottom:8px;">🎬</div>
+          <h4 style="font-size:16px;margin-bottom:6px;color:var(--gold)">Agency & Xưởng Sản Xuất</h4>
+          <p style="font-size:13px;color:var(--ink-2)">Cần xử lý số lượng lớn video hàng ngày với 5 luồng render song song và quản lý dự án tập trung.</p>
+        </div>
+        <div style="padding:18px;background:var(--surface-2);border-radius:var(--r-m);border:1px solid var(--line);">
+          <div style="font-size:28px;margin-bottom:8px;">💼</div>
+          <h4 style="font-size:16px;margin-bottom:6px;color:var(--gold)">Nhà Đầu Tư / Đại Lý Phần Mềm</h4>
+          <p style="font-size:13px;color:var(--ink-2)">Kinh doanh lại công cụ sản xuất video với hệ thống bản quyền chống chia sẻ & phân quyền đại lý sẵn có.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 13. Bảng Giá 4 Gói -->
+<section class="sec pricing" id="gia">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow" data-vi="Bảng Giá Minh Bạch" data-en="Transparent Pricing">Bảng Giá Minh Bạch</p>
+      <h2 data-vi="Chọn gói phù hợp với quy mô sản xuất của bạn" data-en="Choose the Plan That Fits Your Production Scale">Chọn gói phù hợp với quy mô sản xuất của bạn</h2>
+      <p class="lede" data-vi="Dùng thử miễn phí 3 ngày đầy đủ tính năng. Không yêu cầu thẻ tín dụng, kích hoạt ngay sau 5 phút." data-en="Try full features free for 3 days. No credit card required, instant activation within 5 minutes.">Dùng thử miễn phí 3 ngày đầy đủ tính năng. Không yêu cầu thẻ tín dụng, kích hoạt ngay sau 5 phút.</p>
+    </div>
+    <div class="plans rv" style="grid-template-columns:repeat(auto-fit, minmax(210px, 1fr))">
+      <div class="plan">
+        <span class="plan-name" data-vi="Gói 1 Tháng" data-en="1-Month Plan">Gói 1 Tháng</span>
+        <div class="plan-price"><b class="tnum" data-vi="199.000đ" data-en="199,000 VND">199.000đ</b><em data-vi="/tháng" data-en="/mo">/tháng</em></div>
+        <ul class="plan-feats">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Đầy đủ 7 bước tự động" data-en="Full 7-step pipeline">Đầy đủ 7 bước tự động</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="5 luồng xử lý song song" data-en="5 parallel render streams">5 luồng xử lý song song</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Xuất video không watermark" data-en="No watermark export">Xuất video không watermark</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="1 máy kích hoạt" data-en="1 active machine">1 máy kích hoạt</span></li>
+        </ul>
+        <a class="btn btn-line" href="#gia" data-buy-product="ngan-studio" data-buy-plan="1month" data-buy-price="199000" data-buy-prodname="NGÂN STUDIO" data-buy-planname="Gói 1 Tháng" data-i18n="btn.buy_now">Mua ngay</a>
+      </div>
+
+      <div class="plan">
+        <span class="plan-name" data-vi="Gói 3 Tháng" data-en="3-Month Plan">Gói 3 Tháng</span>
+        <div class="plan-price"><b class="tnum" data-vi="499.000đ" data-en="499,000 VND">499.000đ</b><em data-vi="/3 tháng" data-en="/quarter">/3 tháng</em></div>
+        <span class="plan-was" data-vi="597.000đ" data-en="597,000 VND">597.000đ</span>
+        <ul class="plan-feats">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Mọi tính năng của gói Tháng" data-en="All monthly features">Mọi tính năng của gói Tháng</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Tiết kiệm 16% chi phí" data-en="Save 16% on subscription">Tiết kiệm 16% chi phí</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Ưu tiên hỗ trợ kỹ thuật" data-en="Priority technical support">Ưu tiên hỗ trợ kỹ thuật</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Đổi máy miễn phí" data-en="Free HWID license transfer">Đổi máy miễn phí</span></li>
+        </ul>
+        <a class="btn btn-line" href="#gia" data-buy-product="ngan-studio" data-buy-plan="3months" data-buy-price="499000" data-buy-prodname="NGÂN STUDIO" data-buy-planname="Gói 3 Tháng" data-i18n="btn.buy_now">Mua ngay</a>
+      </div>
+
+      <div class="plan">
+        <span class="plan-name" data-vi="Gói 6 Tháng" data-en="6-Month Plan">Gói 6 Tháng</span>
+        <div class="plan-price"><b class="tnum" data-vi="999.000đ" data-en="999,000 VND">999.000đ</b><em data-vi="/6 tháng" data-en="/6 mo">/6 tháng</em></div>
+        <span class="plan-was" data-vi="1.194.000đ" data-en="1,194,000 VND">1.194.000đ</span>
+        <ul class="plan-feats">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Mọi tính năng gói 3 tháng" data-en="All 3-month features">Mọi tính năng gói 3 tháng</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Tiết kiệm 17% chi phí" data-en="Save 17% cost">Tiết kiệm 17% chi phí</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Cập nhật mẫu prompt liên tục" data-en="Continuous prompt updates">Cập nhật mẫu prompt liên tục</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Hỗ trợ UltraView 1-1" data-en="UltraView 1-on-1 support">Hỗ trợ UltraView 1-1</span></li>
+        </ul>
+        <a class="btn btn-line" href="#gia" data-buy-product="ngan-studio" data-buy-plan="6months" data-buy-price="999000" data-buy-prodname="NGÂN STUDIO" data-buy-planname="Gói 6 Tháng" data-i18n="btn.buy_now">Mua ngay</a>
+      </div>
+
+      <div class="plan best">
+        <span class="plan-tag" data-vi="Chọn Nhiều Nhất" data-en="Most Popular">Chọn Nhiều Nhất</span>
+        <span class="plan-name" data-vi="Gói 1 Năm" data-en="1-Year Plan">Gói 1 Năm</span>
+        <div class="plan-price"><b class="tnum" data-vi="1.999.000đ" data-en="1,999,000 VND">1.999.000đ</b><em data-vi="/năm" data-en="/yr">/năm</em></div>
+        <span class="plan-was" data-vi="2.388.000đ" data-en="2,388,000 VND">2.388.000đ</span>
+        <ul class="plan-feats">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Tiết kiệm gần 20% chi phí" data-en="Save nearly 20% cost">Tiết kiệm gần 20% chi phí</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Bộ Video AI 5 công cụ đầy đủ" data-en="Full 5-in-1 Video AI Suite">Bộ Video AI 5 công cụ đầy đủ</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Tích hợp Telegram Bot điều khiển" data-en="Telegram Bot integration">Tích hợp Telegram Bot điều khiển</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Cập nhật tính năng mới 1 năm" data-en="1-year free feature updates">Cập nhật tính năng mới 1 năm</span></li>
+        </ul>
+        <a class="btn btn-gold" href="#gia" data-buy-product="ngan-studio" data-buy-plan="1year" data-buy-price="1999000" data-buy-prodname="NGÂN STUDIO" data-buy-planname="Gói 1 Năm" data-i18n="btn.buy_now">Mua ngay</a>
+      </div>
+
+      <div class="plan">
+        <span class="plan-name" data-vi="Gói Vĩnh Viễn" data-en="Lifetime Plan">Gói Vĩnh Viễn</span>
+        <div class="plan-price"><b class="tnum" data-vi="5.999.000đ" data-en="5,999,000 VND">5.999.000đ</b><em data-vi="mua đứt" data-en="one-time">mua đứt</em></div>
+        <ul class="plan-feats">
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Sở hữu trọn đời không gia hạn" data-en="Lifetime access, no renewal">Sở hữu trọn đời không gia hạn</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Miễn phí toàn bộ bản cập nhật lớn" data-en="All future major updates free">Miễn phí toàn bộ bản cập nhật lớn</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Hỗ trợ kỹ thuật 1-kèm-1 qua UltraView" data-en="1-on-1 UltraViewer support">Hỗ trợ kỹ thuật 1-kèm-1 qua UltraView</span></li>
+          <li><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Tặng kho 500+ mẫu template" data-en="Bonus 500+ template library">Tặng kho 500+ mẫu template</span></li>
+        </ul>
+        <a class="btn btn-line" href="#gia" data-buy-product="ngan-studio" data-buy-plan="lifetime" data-buy-price="5999000" data-buy-prodname="NGÂN STUDIO" data-buy-planname="Gói Vĩnh Viễn" data-i18n="btn.buy_now">Mua ngay</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 16. Khối Dành cho Đại lý / Mua sỉ -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="dealer-box rv">
+      <div>
+        <p class="eyebrow" data-vi="Dành Cho Đại Lý & Doanh Nghiệp" data-en="For Resellers & Enterprise">Dành Cho Đại Lý & Doanh Nghiệp</p>
+        <h3 data-vi="Hệ thống quản trị Ngan Admin & Bản quyền chống chia sẻ" data-en="Ngan Admin Portal & Anti-Account Sharing Protection">Hệ thống quản trị Ngan Admin & Bản quyền chống chia sẻ</h3>
+        <p data-vi="Bạn muốn mở rộng kinh doanh phần mềm hoặc quản lý đội ngũ làm video nhiều máy? Hệ thống bản quyền 1 tài khoản = 1 phiên đăng nhập và phân quyền đại lý 12 cấp giúp bạn bảo vệ 100% doanh thu mà không thất thoát." data-en="Want to resell software or manage an agency team across multiple workstations? Single-session heartbeat enforcement and 12-tier granular permissions protect your revenue from leaks.">Bạn muốn mở rộng kinh doanh phần mềm hoặc quản lý đội ngũ làm video nhiều máy? Hệ thống bản quyền 1 tài khoản = 1 phiên đăng nhập và phân quyền đại lý 12 cấp giúp bạn bảo vệ 100% doanh thu mà không thất thoát.</p>
+        <div class="dealer-feats">
+          <div class="d-feat"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Chống chia sẻ tài khoản tuyệt đối" data-en="Strict single-session security">Chống chia sẻ tài khoản tuyệt đối</span></div>
+          <div class="d-feat"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Cấp và gia hạn license tức thì" data-en="Instant license provisioning">Cấp và gia hạn license tức thì</span></div>
+          <div class="d-feat"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Phân quyền đại lý 12 nhóm quyền" data-en="12-tier permission levels">Phân quyền đại lý 12 nhóm quyền</span></div>
+          <div class="d-feat"><svg aria-hidden="true"><use href="#i-check"/></svg><span data-vi="Đối soát doanh thu thời gian thực" data-en="Real-time financial audits">Đối soát doanh thu thời gian thực</span></div>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start;">
+        <a class="btn btn-gold btn-lg" href="https://zalo.me" target="_blank" rel="noopener" data-vi="Liên hệ báo giá đại lý" data-en="Contact for Reseller Pricing">Liên hệ báo giá đại lý</a>
+        <small style="color:var(--ink-3);font-size:12px;" data-vi="Chiết khấu sỉ từ 3 máy trở lên" data-en="Volume discounts starting from 3 seats">Chiết khấu sỉ từ 3 máy trở lên</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 17. Cách mua 3 bước -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow" data-vi="Quy Trình Nhanh Gọn" data-en="Quick Activation">Quy Trình Nhanh Gọn</p>
+      <h2 data-vi="Bắt đầu chỉ trong 3 bước" data-en="Get Started in 3 Simple Steps">Bắt đầu chỉ trong 3 bước</h2>
+    </div>
+    <div class="steps rv">
+      <div class="step">
+        <span class="step-n">01</span>
+        <h4 data-vi="Chọn gói & tạo tài khoản" data-en="Choose Plan & Sign Up">Chọn gói & tạo tài khoản</h4>
+        <p data-vi="Đăng ký tài khoản trên website VietSoft AI hoặc chọn tải bản dùng thử 3 ngày." data-en="Register your account on VietSoft AI or download the 3-day free trial installer.">Đăng ký tài khoản trên website VietSoft AI hoặc chọn tải bản dùng thử 3 ngày.</p>
+      </div>
+      <div class="step">
+        <span class="step-n">02</span>
+        <h4 data-vi="Chuyển khoản QR tự động" data-en="Instant QR Payment">Chuyển khoản QR tự động</h4>
+        <p data-vi="Quét mã VietQR tiện lợi, cú pháp tự động khớp đơn hàng chỉ trong 10 giây." data-en="Scan VietQR code for automatic instant order matching within 10 seconds.">Quét mã VietQR tiện lợi, cú pháp tự động khớp đơn hàng chỉ trong 10 giây.</p>
+      </div>
+      <div class="step">
+        <span class="step-n">03</span>
+        <h4 data-vi="Kích hoạt trong 5 phút" data-en="5-Min Auto Activation">Kích hoạt trong 5 phút</h4>
+        <p data-vi="Mở phần mềm, đăng nhập tài khoản và bắt đầu sản xuất video ngay lập tức." data-en="Launch the app, sign in with your credentials, and start producing videos instantly.">Mở phần mềm, đăng nhập tài khoản và bắt đầu sản xuất video ngay lập tức.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 18. Đánh giá khách hàng -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow" data-vi="Khách Hàng Nói Gì" data-en="Customer Reviews">Khách Hàng Nói Gì</p>
+      <h2 data-vi="Được tin dùng bởi hơn 2.400+ nhà sáng tạo nội dung" data-en="Trusted by Over 2,400+ Content Creators">Được tin dùng bởi hơn 2.400+ nhà sáng tạo nội dung</h2>
+    </div>
+    <div class="rail-wrap rv">
+      <div class="rail" id="rail">
+        <div class="quote">
+          <div class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+          <p data-vi="Trước đây team mình 3 người dựng video review mà ngày nào cũng tăng ca. Từ khi dùng NGAN STUDIO, 1 bạn duy nhất bấm chạy 5 luồng là xong 30 video/ngày." data-en="Our 3-person review editing team used to work overtime daily. With NGAN STUDIO, 1 person produces 30 videos a day effortlessly.">Trước đây team mình 3 người dựng video review mà ngày nào cũng tăng ca. Từ khi dùng NGAN STUDIO, 1 bạn duy nhất bấm chạy 5 luồng là xong 30 video/ngày.</p>
+          <div class="who"><div class="av">V</div><div><b data-vi="Vũ Minh Đức" data-en="Vu Minh Duc">Vũ Minh Đức</b><span data-vi="Chủ kênh TikTok Review đồ gia dụng" data-en="TikTok Home Reviewer (850K followers)">Chủ kênh TikTok Review đồ gia dụng</span></div></div>
+        </div>
+        <div class="quote">
+          <div class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+          <p data-vi="Công nghệ Humanizer và xoá watermark của NGAN STUDIO rất xịn, up video lên YouTube không hề bị bóp reach hay dính bản quyền âm thanh cũ." data-en="The AI Humanizer and watermark remover are top notch. YouTube videos get zero copyright claims and steady reach.">Công nghệ Humanizer và xoá watermark của NGAN STUDIO rất xịn, up video lên YouTube không hề bị bóp reach hay dính bản quyền âm thanh cũ.</p>
+          <div class="who"><div class="av">H</div><div><b data-vi="Hoàng Thị Mai" data-en="Hoang Thi Mai">Hoàng Thị Mai</b><span data-vi="Agency truyền thông số Hà Nội" data-en="Digital Media Agency Lead">Agency truyền thông số Hà Nội</span></div></div>
+        </div>
+        <div class="quote">
+          <div class="stars"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></div>
+          <p data-vi="Tính năng điều khiển qua Telegram Bot đỉnh thực sự. Đang đi gặp khách mà gửi link Douyin vào bot là máy ở nhà tự tải, tự dịch, tự lồng tiếng xong xuôi." data-en="The Telegram bot feature is genius. I just drop Douyin links from my phone while out, and my desktop finishes the whole video.">Tính năng điều khiển qua Telegram Bot đỉnh thực sự. Đang đi gặp khách mà gửi link Douyin vào bot là máy ở nhà tự tải, tự dịch, tự lồng tiếng xong xuôi.</p>
+          <div class="who"><div class="av">T</div><div><b data-vi="Trần Thanh Phong" data-en="Tran Thanh Phong">Trần Thanh Phong</b><span data-vi="Creator YouTube Tài chính" data-en="Finance Creator (320K subs)">Creator YouTube Tài chính</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 19. Hỏi đáp FAQ (6 câu) -->
+<section class="sec" id="hoi-dap" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="eyebrow" data-vi="Giải Đáp Thắc Mắc" data-en="Frequently Asked Questions">Giải Đáp Thắc Mắc</p>
+      <h2 data-vi="Câu hỏi thường gặp về NGAN STUDIO" data-en="Frequently Asked Questions About NGAN STUDIO">Câu hỏi thường gặp về NGAN STUDIO</h2>
+    </div>
+    <div class="faq rv">
+      <details>
+        <summary><span data-vi="Phần mềm chạy trên máy nào? Có cần card màn hình (GPU) mạnh không?" data-en="What are the system requirements? Do I need a powerful GPU?">Phần mềm chạy trên máy nào? Có cần card màn hình (GPU) mạnh không?</span><span class="sp"></span><span class="pm">+</span></summary>
+        <div class="ans" data-vi="Phần mềm chạy trên hệ điều hành Windows 10 và 11 64-bit. Máy tính chỉ cần RAM từ 8GB trở lên là có thể chạy mượt mà. Nếu máy có card đồ hoạ rời (NVIDIA/AMD), phần mềm sẽ tự động tăng tốc render nhanh hơn gấp 3-5 lần." data-en="Runs smoothly on Windows 10/11 64-bit with 8GB+ RAM. Having dedicated NVIDIA/AMD graphics will accelerate rendering by 3-5x via hardware acceleration.">Phần mềm chạy trên hệ điều hành Windows 10 và 11 64-bit. Máy tính chỉ cần RAM từ 8GB trở lên là có thể chạy mượt mà. Nếu máy có card đồ hoạ rời (NVIDIA/AMD), phần mềm sẽ tự động tăng tốc render nhanh hơn gấp 3-5 lần.</div>
+      </details>
+      <details>
+        <summary><span data-vi="Nếu tôi đổi máy tính thì có bị mất bản quyền không?" data-en="Can I transfer my license if I upgrade or change my PC?">Nếu tôi đổi máy tính thì có bị mất bản quyền không?</span><span class="sp"></span><span class="pm">+</span></summary>
+        <div class="ans" data-vi="Hoàn toàn không. Bản quyền quản lý theo tài khoản VietSoft AI. Khi đổi máy mới, bạn chỉ cần đăng xuất máy cũ hoặc vào trang 'Tài khoản của tôi' trên web để giải phóng mã máy và đăng nhập máy mới miễn phí 100%." data-en="Not at all. Licenses are tied to your VietSoft AI account. You can unlink your previous hardware from 'My Account' and activate your new machine free of charge.">Hoàn toàn không. Bản quyền quản lý theo tài khoản VietSoft AI. Khi đổi máy mới, bạn chỉ cần đăng xuất máy cũ hoặc vào trang 'Tài khoản của tôi' trên web để giải phóng mã máy và đăng nhập máy mới miễn phí 100%.</div>
+      </details>
+      <details>
+        <summary><span data-vi="Phần mềm có giới hạn số lượng video xuất ra mỗi ngày không?" data-en="Is there any limit on daily exported videos?">Phần mềm có giới hạn số lượng video xuất ra mỗi ngày không?</span><span class="sp"></span><span class="pm">+</span></summary>
+        <div class="ans" data-vi="Không giới hạn. Bạn có thể sản xuất và xuất hàng trăm video mỗi ngày tuỳ theo công suất vận hành của máy tính." data-en="Unlimited. You can render as many videos as your hardware can handle without any software throttling.">Không giới hạn. Bạn có thể sản xuất và xuất hàng trăm video mỗi ngày tuỳ theo công suất vận hành của máy tính.</div>
+      </details>
+      <details>
+        <summary><span data-vi="Tôi có cần tự mua API OpenAI hay Gemini không?" data-en="Do I need to purchase OpenAI / Gemini API keys?">Tôi có cần tự mua API OpenAI hay Gemini không?</span><span class="sp"></span><span class="pm">+</span></summary>
+        <div class="ans" data-vi="NGÂN STUDIO tích hợp sẵn hạn mức AI tiêu chuẩn để bạn sử dụng ngay. Ngoài ra, phần mềm hỗ trợ bạn nhập API Key riêng (Gemini, Claude, OpenAI) nếu muốn xử lý lượng lớn dữ liệu với chi phí tối ưu nhất." data-en="NGÂN STUDIO comes with ready-to-use AI quotas. You can also plug in your own API keys (Gemini, OpenAI, Claude) for unlimited heavy processing at direct wholesale costs.">NGÂN STUDIO tích hợp sẵn hạn mức AI tiêu chuẩn để bạn sử dụng ngay. Ngoài ra, phần mềm hỗ trợ bạn nhập API Key riêng (Gemini, Claude, OpenAI) nếu muốn xử lý lượng lớn dữ liệu với chi phí tối ưu nhất.</div>
+      </details>
+      <details>
+        <summary><span data-vi="Tôi có thể dùng chung 1 tài khoản trên 2 máy cùng lúc không?" data-en="Can 2 people share and run 1 account simultaneously?">Tôi có thể dùng chung 1 tài khoản trên 2 máy cùng lúc không?</span><span class="sp"></span><span class="pm">+</span></summary>
+        <div class="ans" data-vi="Hệ thống áp dụng cơ chế 1 tài khoản = 1 phiên đăng nhập đồng thời để bảo vệ bản quyền. Nếu muốn chạy song song nhiều máy cùng lúc cho nhân viên, bạn có thể mua thêm suất máy phụ với giá ưu đãi đại lý." data-en="To prevent account sharing leaks, only 1 active session is allowed per account at a time. Multi-seat volume discounts are available for agencies and teams.">Hệ thống áp dụng cơ chế 1 tài khoản = 1 phiên đăng nhập đồng thời để bảo vệ bản quyền. Nếu muốn chạy song song nhiều máy cùng lúc cho nhân viên, bạn có thể mua thêm suất máy phụ với giá ưu đãi đại lý.</div>
+      </details>
+      <details>
+        <summary><span data-vi="Chính sách hoàn tiền và hỗ trợ kỹ thuật như thế nào?" data-en="What is the refund and technical support policy?">Chính sách hoàn tiền và hỗ trợ kỹ thuật như thế nào?</span><span class="sp"></span><span class="pm">+</span></summary>
+        <div class="ans" data-vi="VietSoft AI cam kết hoàn tiền 100% trong vòng 7 ngày nếu phần mềm phát sinh lỗi không tương thích với máy tính của bạn và đội ngũ kỹ thuật không thể khắc phục qua UltraView." data-en="We offer a 100% money-back guarantee within 7 days if any software incompatibility cannot be resolved by our tech support team via UltraViewer.">VietSoft AI cam kết hoàn tiền 100% trong vòng 7 ngày nếu phần mềm phát sinh lỗi không tương thích với máy tính của bạn và đội ngũ kỹ thuật không thể khắc phục qua UltraView.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 20. Bán Chéo & CTA Cuối -->
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="cross-card rv" style="margin-bottom:32px">
+      <div class="ico"><svg width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8"><use href="#i-mic"/></svg></div>
+      <div>
+        <span style="font-family:var(--f-mono);font-size:11px;color:var(--cyan);text-transform:uppercase;letter-spacing:.1em" data-vi="Hệ sinh thái VietSoft AI" data-en="VietSoft AI Ecosystem">Hệ sinh thái VietSoft AI</span>
+        <h4 style="font-size:18px;margin:4px 0 6px" data-vi="Khám phá thêm: THƯ KÝ AI — Soạn biên bản họp tự động" data-en="Discover Also: THƯ KÝ AI — Automated Meeting Minutes">Khám phá thêm: THƯ KÝ AI — Soạn biên bản họp tự động</h4>
+        <p style="font-size:13.5px;color:var(--ink-2)" data-vi="Ghi âm, tách người nói, chuyển giọng nói thành văn bản và xuất file Word đúng thể thức chỉ sau 5 phút." data-en="Audio recording, speaker diarization, speech-to-text, and standard Word minutes in 5-10 minutes.">Ghi âm, tách người nói, chuyển giọng nói thành văn bản và xuất file Word đúng thể thức chỉ sau 5 phút.</p>
+      </div>
+      <a class="btn btn-line" href="thu-ky-ai.html" data-i18n="btn.view_details">Xem chi tiết</a>
+    </div>
+
+    <div class="final rv">
+      <div>
+        <h2 data-vi="Bắt đầu sản xuất video AI ngay hôm nay" data-en="Start Producing AI Videos Today">Bắt đầu sản xuất video AI ngay hôm nay</h2>
+        <p data-vi="Trải nghiệm 3 ngày miễn phí đầy đủ tính năng. Tăng tốc độ sản xuất video của bạn lên gấp 5 lần." data-en="Experience 3 full days for free. Boost your video output by 5x with automated AI workflows.">Trải nghiệm 3 ngày miễn phí đầy đủ tính năng. Tăng tốc độ sản xuất video của bạn lên gấp 5 lần.</p>
+      </div>
+      <div class="final-cta">
+        <a class="btn btn-gold btn-lg" href="#gia" data-vi="Tải dùng thử miễn phí" data-en="Download Free Trial">Tải dùng thử miễn phí</a>
+        <a class="btn btn-line" href="https://zalo.me/0866129355" target="_blank" rel="noopener" data-i18n="btn.contact_zalo">Nhắn tin Zalo tư vấn (0866.129.355)</a>
+        <small data-vi="Hotline / Zalo hỗ trợ: 0866.129.355 (8:00 - 22:00 hàng ngày)" data-en="Hotline / Zalo Support: 0866.129.355 (Daily 8:00 - 22:00)">Hotline / Zalo hỗ trợ: 0866.129.355 (8:00 - 22:00 hàng ngày)</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="logo" href="../index.html"><span class="logo-mark">V</span>VietSoft AI</a>
+      <p data-i18n="footer.tagline">Nền tảng phần mềm AI cho người Việt. Một tài khoản, nhiều phần mềm, bản quyền vĩnh viễn hoặc theo tháng.</p>
+    </div>
+    <div>
+      <h5 data-i18n="footer.prod_title">Sản phẩm</h5>
+      <ul>
+        <li><a href="ngan-studio.html">NGÂN STUDIO (Video AI)</a></li>
+        <li><a href="thu-ky-ai.html">THƯ KÝ AI (Biên bản họp)</a></li>
+        <li><a href="../bang-gia.html" data-i18n="nav.pricing">Bảng giá</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5 data-i18n="footer.res_title">Tài nguyên & Pháp lý</h5>
+      <ul>
+        <li><a href="../huong-dan/kich-hoat.html" data-i18n="footer.guide">Hướng dẫn kích hoạt</a></li>
+        <li><a href="../tai-khoan.html" data-i18n="footer.acc">Tài khoản của tôi</a></li>
+        <li><a href="../dieu-khoan.html" data-i18n="footer.terms">Điều khoản dịch vụ</a></li>
+        <li><a href="../bao-mat.html" data-i18n="footer.privacy">Chính sách bảo mật</a></li>
+        <li><a href="../hoan-tien.html" data-i18n="footer.refund">Chính sách hoàn tiền</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5 data-i18n="footer.support_title">Hỗ trợ & Liên hệ</h5>
+      <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;font-size:13.5px;color:var(--ink-2)">
+        <li>✉️ nguyhoangchi@gmail.com</li>
+        <li>📞 <a href="tel:0866129355" style="color:var(--gold);font-weight:700;text-decoration:none">Hotline / Zalo: 0866.129.355</a></li>
+        <li>💬 UltraView: 8:00 - 22:00</li>
+        <li>👨‍💻 Tác giả & Quản lý: ThS. Hoàng Chí Ngụy</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-b">
+    <span data-i18n="footer.copyright">© 2026 VietSoft AI. Phát triển bởi ThS. Hoàng Chí Ngụy. Toàn quyền bảo lưu.</span>
+    <span class="sp"></span>
+    <a href="../index.html" data-i18n="btn.back_home">Về trang chủ</a>
+  </div>
+</footer>
+
+<!-- Mobile Sticky Action Dock -->
+<div class="dock">
+  <a class="btn btn-line" href="tel:0866129355" data-vi="📞 0866.129.355" data-en="📞 Call">📞 0866.129.355</a>
+  <a class="btn btn-line" href="https://zalo.me/0866129355" target="_blank" rel="noopener" data-vi="💬 Chat Zalo" data-en="💬 Zalo">💬 Chat Zalo</a>
+  <a class="btn btn-gold" href="#gia" data-i18n="nav.try_3days">Dùng thử 3 ngày</a>
+</div>
+
+<script src="../assets/js/theme.js"></script>
+<script src="../assets/js/cart.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/vietsoft.js"></script>
+<script src="../assets/js/checkout.js"></script>
+</body>
+</html>
+
+

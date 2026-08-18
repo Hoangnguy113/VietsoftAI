@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgVl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14110B"/>
+      <stop offset="100%" stop-color="#090805"/>
+    </linearGradient>
+    <linearGradient id="goldVl" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#E8B54B"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="400" rx="14" fill="url(#bgVl)" stroke="#382C17" stroke-width="1.5"/>
+
+  <!-- Top Bar -->
+  <path d="M 0,14 Q 0,0 14,0 L 586,0 Q 600,0 600,14 L 600,38 L 0,38 Z" fill="#20190D"/>
+  <circle cx="20" cy="19" r="5" fill="#EF4444"/>
+  <circle cx="36" cy="19" r="5" fill="#F59E0B"/>
+  <circle cx="52" cy="19" r="5" fill="#10B981"/>
+  <text x="75" y="24" fill="#E8B54B" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">AI NEURAL VOICEOVER (15 LANGUAGES) &amp; FRAME LIPSYNC</text>
+  <rect x="495" y="10" width="90" height="18" rx="9" fill="#3B2A10" stroke="#E8B54B" stroke-width="1"/>
+  <text x="507" y="23" fill="#E8B54B" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700">LIPSYNC 99%</text>
+
+  <!-- Left: Voice Studio & Dialect Selector -->
+  <g transform="translate(20, 50)">
+    <rect width="270" height="330" rx="8" fill="#17130C" stroke="#2B210F"/>
+    <text x="14" y="26" fill="#FDE68A" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">BỘ GIỌNG ĐỌC NEURAL TIẾNG VIỆT</text>
+
+    <!-- Dialect Cards -->
+    <g transform="translate(14, 38)">
+      <rect width="242" height="48" rx="6" fill="#241B0D" stroke="#E8B54B" stroke-width="1.5"/>
+      <circle cx="24" cy="24" r="10" fill="#E8B54B"/>
+      <text x="20" y="28" fill="#14100A" font-family="sans-serif" font-size="11" font-weight="800">VN</text>
+      <text x="44" y="22" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="700">Giọng Nam Hà Nội (Trầm ấm, thời sự)</text>
+      <text x="44" y="38" fill="#A8987C" font-family="'JetBrains Mono', monospace" font-size="9.5">Speed: 1.05x · Pitch: +0.2 · Natural</text>
+    </g>
+
+    <g transform="translate(14, 94)">
+      <rect width="242" height="48" rx="6" fill="#1C160C" stroke="#3D2D14"/>
+      <circle cx="24" cy="24" r="10" fill="#3D2D14"/>
+      <text x="20" y="28" fill="#E8B54B" font-family="sans-serif" font-size="11" font-weight="800">VN</text>
+      <text x="44" y="22" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="700">Giọng Nữ Sài Gòn (Ngọt ngào, review)</text>
+      <text x="44" y="38" fill="#A8987C" font-family="'JetBrains Mono', monospace" font-size="9.5">Speed: 1.00x · Pitch: +0.0 · Emotion</text>
+    </g>
+
+    <g transform="translate(14, 150)">
+      <rect width="242" height="48" rx="6" fill="#1C160C" stroke="#3D2D14"/>
+      <circle cx="24" cy="24" r="10" fill="#3D2D14"/>
+      <text x="20" y="28" fill="#E8B54B" font-family="sans-serif" font-size="11" font-weight="800">VN</text>
+      <text x="44" y="22" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="700">Giọng Nữ Miền Trung (Truyền cảm)</text>
+      <text x="44" y="38" fill="#A8987C" font-family="'JetBrains Mono', monospace" font-size="9.5">Speed: 0.95x · Pitch: -0.1 · Story</text>
+    </g>
+
+    <g transform="translate(14, 206)">
+      <rect width="242" height="106" rx="6" fill="#221B0F" stroke="#3D2D14"/>
+      <text x="12" y="22" fill="#FDE68A" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">TỰ ĐỘNG SINH PHỤ ĐỀ SONG NGỮ:</text>
+      <text x="12" y="44" fill="#FFFFFF" font-family="sans-serif" font-size="9.5">• Canh chuẩn từng từ theo mili-giây (Word-level Sync)</text>
+      <text x="12" y="64" fill="#FFFFFF" font-family="sans-serif" font-size="9.5">• Highlight karaoke màu vàng nổi bật</text>
+      <text x="12" y="84" fill="#FFFFFF" font-family="sans-serif" font-size="9.5">• Xuất file .SRT / .VTT / Burn-in trực tiếp vào video</text>
+    </g>
+  </g>
+
+  <!-- Right: Visual Lipsync Engine Simulation -->
+  <g transform="translate(305, 50)">
+    <rect width="275" height="330" rx="8" fill="#17130C" stroke="#2B210F"/>
+    <text x="14" y="26" fill="#FDE68A" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">AI LIPSYNC KHỚP MÔI TỪNG KHUNG HÌNH</text>
+
+    <!-- Character Mouth Movement Simulation -->
+    <rect x="14" y="38" width="247" height="180" rx="8" fill="#0C0A06" stroke="#3D2D14"/>
+    <circle cx="137" cy="105" r="46" fill="url(#goldVl)" opacity="0.85"/>
+    <path d="M 91,195 Q 137,150 183,195 Z" fill="url(#goldVl)"/>
+    
+    <!-- Mouth movement nodes -->
+    <ellipse cx="137" cy="126" rx="14" ry="7" fill="#14100A" stroke="#FFFFFF" stroke-width="1.5"/>
+    <circle cx="123" cy="126" r="2" fill="#57C98A"/>
+    <circle cx="151" cy="126" r="2" fill="#57C98A"/>
+    <circle cx="137" cy="119" r="2" fill="#57C98A"/>
+    <circle cx="137" cy="133" r="2" fill="#57C98A"/>
+
+    <rect x="24" y="48" width="130" height="20" rx="4" fill="#000000" opacity="0.8"/>
+    <text x="32" y="62" fill="#57C98A" font-family="'JetBrains Mono', monospace" font-size="9.5">● KHỚP KHẨU HÌNH: 99%</text>
+
+    <!-- Audio waveform sync track -->
+    <g transform="translate(14, 230)">
+      <rect width="247" height="88" rx="6" fill="#241B0D" stroke="#E8B54B"/>
+      <text x="12" y="22" fill="#E8B54B" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">DỊCH TỰ ĐỘNG SANG 15 NGÔN NGỮ</text>
+      <text x="12" y="42" fill="#FFFFFF" font-family="sans-serif" font-size="9.5">Tiếng Anh · Tiếng Trung · Tiếng Nhật</text>
+      <text x="12" y="58" fill="#FFFFFF" font-family="sans-serif" font-size="9.5">Tiếng Hàn · Tiếng Pháp · Tiếng Thái...</text>
+      <text x="12" y="76" fill="#57C98A" font-family="'JetBrains Mono', monospace" font-size="9">✓ Giữ nguyên chất giọng gốc của nhân vật</text>
+    </g>
+  </g>
+</svg>

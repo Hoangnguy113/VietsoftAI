@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập | Ngan Video Platform v3.0</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+</head>
+<body class="auth-body">
+    <div class="auth-card">
+        <div class="auth-header">
+            <h1 class="brand-title">👑 NGAN VIDEO PLATFORM</h1>
+            <p class="brand-subtitle">Hệ thống Tải & Xử lý Video AI Tự Động v3.0</p>
+        </div>
+
+        <!--
+            KHÔNG CÓ Ô "ĐĂNG KÝ" — bỏ ngày 01/08/2026 cho khớp bản web chính.
+            Tài khoản chỉ do quản trị viên tạo kèm gói bản quyền và hạn dùng.
+            Để lại ô tự đăng ký là lỗ hổng: ai cũng tự tạo tài khoản rồi dùng
+            phần mềm mà không mua bản quyền.
+        -->
+
+        <!-- Login Form -->
+        <form id="login-form" class="auth-form" onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label>Tên đăng nhập</label>
+                <input type="text" id="login-username" placeholder="Nhập tên đăng nhập..." required autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label>Mật khẩu</label>
+                <input type="password" id="login-password" placeholder="Nhập mật khẩu..." required autocomplete="current-password">
+            </div>
+            <button type="submit" class="btn btn-accent btn-block">🚀 ĐĂNG NHẬP</button>
+        </form>
+
+        <div id="auth-alert" class="alert hidden"></div>
+
+        <p style="text-align:center;margin-top:14px;font-size:13px;opacity:.85">
+           Chưa có tài khoản?
+           <a href="/gioi-thieu#banhang">Xem bảng giá &amp; cách mua bản quyền</a>
+        </p>
+
+        <div class="auth-footer">
+            <p>⚡ Một sản phẩm của <strong>Công ty Truyền thông HK Production</strong>
+               | 📧 nguyhoangchi@gmail.com</p>
+            <p style="font-size:12px;opacity:.8;margin-top:6px">
+               Người dùng tự chịu hoàn toàn trách nhiệm trước pháp luật Việt Nam và
+               pháp luật quốc tế đối với nội dung tạo ra bằng phần mềm.
+               <a href="/gioi-thieu">Giới thiệu</a> ·
+               <a href="/dieu-khoan">Xem điều khoản</a>
+            </p>
+        </div>
+    </div>
+
+    <script src="/static/js/api.js"></script>
+    <script>
+        async function handleLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('login-username').value.trim();
+            const p = document.getElementById('login-password').value;
+            const alertBox = document.getElementById('auth-alert');
+
+            try {
+                const res = await API.login(u, p);
+                if (res.token) {
+                    localStorage.setItem('ngan_token', res.token);
+                    localStorage.setItem('ngan_user', JSON.stringify(res.user));
+                    // Mã phiên — dùng để điểm danh (heartbeat) giữ suất
+                    // "1 tài khoản = 1 luồng", giống hệt bản web chính.
+                    if (res.session_token) {
+                        localStorage.setItem('ngan_session', res.session_token);
+                    }
+                    window.location.href = '/dashboard';
+                } else {
+                    alertBox.className = 'alert alert-error';
+                    alertBox.innerText = res.detail || 'Đăng nhập thất bại!';
+                    alertBox.classList.remove('hidden');
+                }
+            } catch (err) {
+                alertBox.className = 'alert alert-error';
+                // 409 IN_USE: máy khác đang giữ phiên — nói rõ để khách không
+                // tưởng là sai mật khẩu.
+                alertBox.innerText = err.message || 'Lỗi kết nối server!';
+                alertBox.classList.remove('hidden');
+            }
+        }
+    </script>
+</body>
+</html>

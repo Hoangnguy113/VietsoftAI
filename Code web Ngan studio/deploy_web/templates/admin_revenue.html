@@ -1,0 +1,289 @@
+{% extends "base.html" %}
+{% block title %}Báo Cáo Doanh Thu{% endblock %}
+{% block h1 %}📈 Báo Cáo Doanh Thu & Phân Tích Tài Chính{% endblock %}
+{% block sub %}Phân tích chuyên sâu hiệu quả kinh doanh toàn hệ thống VietSoft AI{% endblock %}
+
+{% block body %}
+<style>
+  .rev-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px;padding:14px 18px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+  .rev-toolbar label{font-size:12px;color:var(--dim);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+  .rev-toolbar input[type=date],.rev-toolbar select{background:#12151e;border:1px solid var(--line);color:var(--txt);padding:7px 12px;border-radius:8px;font-size:13px;font-family:inherit}
+  .rev-toolbar input[type=date]:focus,.rev-toolbar select:focus{border-color:var(--accent);outline:none}
+  .rev-toolbar .sep{flex:1}
+  .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:22px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .kpi::before{content:"";position:absolute;top:0;left:0;width:4px;height:100%;border-radius:4px 0 0 4px}
+  .kpi.kpi-total::before{background:var(--ok)} .kpi.kpi-month::before{background:var(--accent)}
+  .kpi.kpi-today::before{background:var(--accent2)} .kpi.kpi-growth::before{background:var(--warn)}
+  .kpi.kpi-aov::before{background:#a78bfa} .kpi.kpi-orders::before{background:#f472b6}
+  .kpi-label{font-size:11.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+  .kpi-value{font-size:24px;font-weight:800;margin-top:6px;font-variant-numeric:tabular-nums}
+  .kpi-sub{font-size:11.5px;color:var(--dim);margin-top:4px}
+  .kpi-badge{display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:700}
+  .kpi-badge.up{background:rgba(34,201,138,.15);color:var(--ok)}
+  .kpi-badge.down{background:rgba(255,84,112,.15);color:var(--danger)}
+  .kpi-badge.flat{background:rgba(154,163,184,.12);color:var(--dim)}
+
+  .charts-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px}
+  @media(max-width:960px){.charts-row{grid-template-columns:1fr}}
+  .chart-panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow)}
+  .chart-panel h3{font-size:14.5px;margin:0 0 16px;color:var(--txt);font-weight:700;display:flex;align-items:center;gap:8px}
+  .chart-area{position:relative;height:220px;display:flex;align-items:flex-end;gap:4px;padding-top:20px}
+  .chart-bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+  .chart-bar{width:100%;border-radius:4px 4px 0 0;transition:height .5s cubic-bezier(.22,.61,.36,1);min-height:2px;cursor:pointer;position:relative}
+  .chart-bar:hover{filter:brightness(1.3)}
+  .chart-bar .tooltip{display:none;position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:#1a1b34;border:1px solid var(--line);padding:6px 10px;border-radius:8px;font-size:11px;white-space:nowrap;z-index:10;color:var(--txt);box-shadow:0 4px 12px rgba(0,0,0,.4)}
+  .chart-bar:hover .tooltip{display:block}
+  .chart-label{font-size:10px;color:var(--dim);writing-mode:horizontal-tb;text-align:center;line-height:1.2;margin-top:4px}
+
+  .donut-container{display:flex;align-items:center;justify-content:center;gap:30px;min-height:200px}
+  .donut-svg{width:160px;height:160px}
+  .donut-legend{display:flex;flex-direction:column;gap:8px}
+  .donut-item{display:flex;align-items:center;gap:8px;font-size:13px}
+  .donut-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+
+  .rev-table{margin-top:22px}
+  .rev-table .panel h2{display:flex;align-items:center;justify-content:space-between}
+  .export-btns{display:flex;gap:8px}
+  .export-btns .btn{font-size:12px;padding:6px 14px}
+
+  .expiring-section{margin-top:22px}
+  .exp-card{display:flex;align-items:center;gap:12px;padding:10px 14px;background:#12151e;border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+  .exp-card .exp-name{font-weight:700;font-size:13.5px}
+  .exp-card .exp-info{font-size:12px;color:var(--dim)}
+  .exp-card .exp-days{margin-left:auto;font-weight:700;font-size:13px}
+
+  @media print{.rev-toolbar,.export-btns,.side,.flash{display:none!important}.main{padding:10px!important}
+    .kpi,.chart-panel,.panel{break-inside:avoid;box-shadow:none;border:1px solid #ddd}
+    body{background:#fff;color:#000}.kpi-label,.kpi-sub,.chart-label{color:#666}}
+</style>
+
+<!-- Toolbar bộ lọc -->
+<form class="rev-toolbar" method="get" action="{{ url_for('page_admin_revenue') }}">
+  <label>Từ ngày</label>
+  <input type="date" name="from" value="{{ date_from }}">
+  <label>Đến ngày</label>
+  <input type="date" name="to" value="{{ date_to }}">
+  <label>Sản phẩm</label>
+  <select name="product">
+    <option value="">Tất cả</option>
+    {% for p in products %}
+      <option value="{{ p.product_code }}" {% if current_product == p.product_code %}selected{% endif %}>{{ p.ten }}</option>
+    {% endfor %}
+  </select>
+  <button type="submit" class="btn btn-p" style="padding:7px 18px;font-size:13px;">🔍 Lọc</button>
+  {% if date_from or date_to or current_product %}
+    <a href="{{ url_for('page_admin_revenue') }}" class="btn" style="padding:7px 14px;font-size:13px;">Bỏ lọc</a>
+  {% endif %}
+  <span class="sep"></span>
+  <div class="export-btns">
+    <a href="{{ url_for('page_admin_revenue_csv') }}" class="btn" title="Xuất CSV">📥 Xuất CSV</a>
+    <button type="button" class="btn" onclick="window.print()" title="In báo cáo">🖨️ In</button>
+  </div>
+</form>
+
+</div>
+
+<!-- SaaS Executive KPI Cards Row 2 -->
+<div class="kpi-grid" style="margin-top:-8px;margin-bottom:22px;">
+  <div class="kpi" style="border-left:4px solid #8b5cf6;">
+    <div class="kpi-label">Doanh thu định kỳ (MRR)</div>
+    <div class="kpi-value" style="color:#a78bfa">{{ money(stats.mrr or 0) }}</div>
+    <div class="kpi-sub">ARR ước tính: {{ money(stats.arr or 0) }}</div>
+  </div>
+  <div class="kpi" style="border-left:4px solid #06b6d4;">
+    <div class="kpi-label">Giá trị trọn đời (LTV)</div>
+    <div class="kpi-value" style="color:#22d3ee">{{ money(stats.ltv or 0) }}</div>
+    <div class="kpi-sub">Tài khoản trả phí: {{ stats.paying_users or 0 }} người</div>
+  </div>
+  <div class="kpi" style="border-left:4px solid #f43f5e;">
+    <div class="kpi-label">Tỷ lệ rời bỏ (Churn Rate)</div>
+    <div class="kpi-value" style="color:#fb7185">{{ stats.churn_rate or 0 }}%</div>
+    <div class="kpi-sub">Hết hạn: {{ stats.expired_users or 0 }} tài khoản</div>
+  </div>
+  <div class="kpi" style="border-left:4px solid #10b981;">
+    <div class="kpi-label">Tỷ lệ chuyển đổi (CR)</div>
+    <div class="kpi-value" style="color:#34d399">{{ stats.conversion_rate or 0 }}%</div>
+    <div class="kpi-sub">Tổng tài khoản: {{ stats.total_users or 0 }}</div>
+  </div>
+  <div class="kpi" style="border-left:4px solid #eab308;">
+    <div class="kpi-label">Thiết bị đang chạy</div>
+    <div class="kpi-value" style="color:#fde047">{{ stats.active_devices or 0 }} máy</div>
+    <div class="kpi-sub">Bị khóa nghi ngờ: {{ stats.blocked_devices or 0 }} máy</div>
+  </div>
+</div>
+
+<!-- Charts Row 1: Revenue Trend + Product Distribution -->
+<div class="charts-row">
+  <!-- Bar chart: Doanh thu 30 ngày gần nhất -->
+  <div class="chart-panel">
+    <h3>📊 Doanh Thu 30 Ngày Gần Nhất</h3>
+    <div class="chart-area" id="dailyChart">
+      {% set max_daily = (stats.daily_data | map(attribute='amount') | max) or 1 %}
+      {% for d in stats.daily_data %}
+      <div class="chart-bar-wrap">
+        <div class="chart-bar" style="height:{{ (d.amount / max_daily * 180) | round(0) }}px;background:var(--accent);">
+          <div class="tooltip">{{ d.date }}: {{ money(d.amount) }} · {{ d.count }} đơn</div>
+        </div>
+        {% if loop.index % 5 == 0 or loop.last %}
+        <span class="chart-label">{{ d.date }}</span>
+        {% else %}
+        <span class="chart-label">&nbsp;</span>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Donut: Phân bổ theo sản phẩm -->
+  <div class="chart-panel">
+    <h3>🎯 Phân Bổ Theo Sản Phẩm</h3>
+    <div class="donut-container">
+      {% set product_colors = {'ngan-studio': '#E8B54B', 'thu-ky-ai': '#4FD1D9', 'combo': '#a78bfa'} %}
+      {% set product_total = stats.by_product | map(attribute='amount') | sum or 1 %}
+      <svg class="donut-svg" viewBox="0 0 36 36">
+        {% set ns = namespace(offset=0) %}
+        {% for bp in stats.by_product %}
+          {% set pct = (bp.amount / product_total * 100) | round(1) %}
+          {% set dash = pct * 0.94 %}
+          <circle cx="18" cy="18" r="15" fill="none" stroke="{{ product_colors.get(bp.product_code, '#64748b') }}" stroke-width="4"
+                  stroke-dasharray="{{ dash }} {{ 94 - dash }}" stroke-dashoffset="{{ -ns.offset }}" transform="rotate(-90 18 18)"/>
+          {% set ns.offset = ns.offset + dash %}
+        {% endfor %}
+        <text x="18" y="17" text-anchor="middle" font-size="4" fill="var(--txt)" font-weight="800">{{ money(product_total) }}</text>
+        <text x="18" y="21" text-anchor="middle" font-size="2.2" fill="var(--dim)">Tổng cộng</text>
+      </svg>
+      <div class="donut-legend">
+        {% for bp in stats.by_product %}
+        <div class="donut-item">
+          <span class="donut-dot" style="background:{{ product_colors.get(bp.product_code, '#64748b') }}"></span>
+          <span>{{ bp.product_code }} — <b>{{ money(bp.amount) }}</b> ({{ bp.count }} đơn)</span>
+        </div>
+        {% endfor %}
+        {% if not stats.by_product %}
+        <div style="color:var(--dim);font-size:13px;">Chưa có dữ liệu.</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Charts Row 2: Revenue by Month + By Plan -->
+<div class="charts-row">
+  <!-- Monthly revenue -->
+  <div class="chart-panel">
+    <h3>📅 Doanh Thu Theo Tháng (12 tháng)</h3>
+    <div class="chart-area" id="monthlyChart">
+      {% set max_month = (stats.by_month | map(attribute='amount') | max) or 1 %}
+      {% for m in stats.by_month %}
+      <div class="chart-bar-wrap">
+        <div class="chart-bar" style="height:{{ (m.amount / max_month * 180) | round(0) }}px;background:var(--accent2);">
+          <div class="tooltip">{{ m.month }}: {{ money(m.amount) }} · {{ m.orders }} đơn</div>
+        </div>
+        <span class="chart-label">{{ m.month[-2:] }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- By plan -->
+  <div class="chart-panel">
+    <h3>💳 Doanh Thu Theo Gói Dịch Vụ</h3>
+    {% if stats.by_plan %}
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      {% set max_plan = (stats.by_plan | map(attribute='amount') | max) or 1 %}
+      {% for p in stats.by_plan %}
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="font-size:16px;width:24px;text-align:center;">{{ p.icon }}</span>
+        <span style="width:140px;font-size:13px;font-weight:600;color:var(--txt);">{{ p.name or p.plan }}</span>
+        <div style="flex:1;height:22px;background:#12151e;border-radius:6px;overflow:hidden;">
+          <div style="height:100%;width:{{ (p.amount / max_plan * 100)|round(1) }}%;background:{{ p.color or 'var(--accent)' }};border-radius:6px;transition:width .5s ease;"></div>
+        </div>
+        <span style="min-width:100px;text-align:right;font-size:13px;font-weight:700;color:var(--txt);">{{ money(p.amount) }}</span>
+        <span style="min-width:50px;text-align:right;font-size:12px;color:var(--dim);">{{ p.count }} đơn</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div class="empty">Chưa có dữ liệu doanh thu theo gói.</div>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Payment Methods -->
+{% if stats.by_method %}
+<div class="panel">
+  <h2>🏦 Phân Bổ Theo Phương Thức Thanh Toán</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;">
+    {% set method_icons = {'chuyen_khoan': '🏦', 'vnpay': '💳', 'momo': '📱', 'zalopay': '💚', 'payos': '🔷'} %}
+    {% set method_names = {'chuyen_khoan': 'Chuyển khoản', 'vnpay': 'VNPay', 'momo': 'MoMo', 'zalopay': 'ZaloPay', 'payos': 'PayOS'} %}
+    {% for m in stats.by_method %}
+    <div style="background:#12151e;border:1px solid var(--line);border-radius:10px;padding:14px;text-align:center;">
+      <div style="font-size:28px;">{{ method_icons.get(m.method, '💰') }}</div>
+      <div style="font-size:13px;font-weight:700;margin-top:6px;">{{ method_names.get(m.method, m.method) }}</div>
+      <div style="font-size:17px;font-weight:800;color:var(--ok);margin-top:4px;">{{ money(m.amount) }}</div>
+      <div style="font-size:11px;color:var(--dim);">{{ m.count }} giao dịch</div>
+</div>
+{% endif %}
+
+<!-- AI Model Token & Call Analytics -->
+{% if stats.ai_models %}
+<div class="panel" style="margin-top:22px;">
+  <h2>🤖 Thống Kê Chuỗi 14 Model AI & Tiêu Tốn Token</h2>
+  <div style="overflow-x:auto;">
+    <table style="width:100%;border-collapse:collapse;font-size:13px;color:var(--txt);">
+      <thead>
+        <tr style="border-bottom:1px solid var(--line);text-align:left;color:var(--dim);font-size:11.5px;text-transform:uppercase;">
+          <th style="padding:10px;">Model AI</th>
+          <th style="padding:10px;">Nhà cung cấp</th>
+          <th style="padding:10px;">Số lượt gọi</th>
+          <th style="padding:10px;">Token tiêu tốn</th>
+          <th style="padding:10px;">Tốc độ xử lý</th>
+          <th style="padding:10px;">Trạng thái</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for m in stats.ai_models %}
+        <tr style="border-bottom:1px solid var(--line);">
+          <td style="padding:10px;font-weight:700;">{{ m.name }}</td>
+          <td style="padding:10px;color:var(--dim);">{{ m.provider }}</td>
+          <td style="padding:10px;font-weight:700;color:var(--accent2);">{{ m.calls }} lượt</td>
+          <td style="padding:10px;font-weight:700;color:var(--accent);">{{ "{:,}".format(m.tokens) }} tokens</td>
+          <td style="padding:10px;color:var(--dim);">{{ m.speed }}</td>
+          <td style="padding:10px;"><span class="kpi-badge up">● {{ m.status }}</span></td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endif %}
+
+<!-- Expiring Users -->
+{% if expiring %}
+<div class="panel expiring-section">
+  <h2>⏰ Khách Sắp Hết Hạn ({{ expiring|length }} người — trong 14 ngày)</h2>
+  {% for u in expiring[:15] %}
+  <div class="exp-card">
+    <div>
+      <div class="exp-name">{{ u.username }}</div>
+      <div class="exp-info">
+        {{ u.display_name or '' }}
+        {% if u.phone %} · 📞 {{ u.phone }}{% endif %}
+        {% if u.email %} · ✉️ {{ u.email }}{% endif %}
+      </div>
+    </div>
+    <div class="exp-days" style="color:{{ 'var(--danger)' if u.days_left <= 3 else 'var(--warn)' }}">
+      {{ u.days_left }} ngày
+    </div>
+  </div>
+  {% endfor %}
+  {% if expiring|length > 15 %}
+  <div style="text-align:center;padding:8px;color:var(--dim);font-size:13px;">
+    ...và {{ expiring|length - 15 }} người nữa. <a href="{{ url_for('page_accounts', only='expired') }}">Xem tất cả →</a>
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+
+{% endblock %}

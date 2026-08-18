@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-vi="Hướng dẫn kích hoạt bản quyền phần mềm | VietSoft AI" data-en="License Activation Guide | VietSoft AI">Hướng dẫn kích hoạt bản quyền phần mềm | VietSoft AI</title>
+<meta name="description" content="Hướng dẫn 3 bước kích hoạt license phần mềm NGÂN STUDIO và THƯ KÝ AI trên máy tính Windows.">
+<script>(function(){var t=localStorage.getItem("vietsoft_theme")||(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="../assets/css/vietsoft.css">
+<style>
+:root, [data-theme="dark"] {
+  --void:#08090B; --surface:#101319; --surface-2:#171B23; --surface-3:#1E232C;
+  --line:#242A34; --line-soft:#1A1F27;
+  --ink:#F1F3F7; --ink-2:#98A2B2; --ink-3:#6B7686;
+  --gold:#E8B54B; --gold-deep:#C9922F; --gold-soft:#2A2213;
+  --cyan:#4FD1D9; --cyan-soft:#12262A; --good:#57C98A;
+  --nav-bg: rgba(8, 9, 11, 0.88);
+}
+[data-theme="light"] {
+  --void:#F8FAFC; --surface:#FFFFFF; --surface-2:#F1F5F9; --surface-3:#E2E8F0;
+  --line:#CBD5E1; --line-soft:#E2E8F0;
+  --ink:#0F172A; --ink-2:#475569; --ink-3:#64748B;
+  --gold:#D97706; --gold-deep:#B45309; --gold-soft:#FEF3C7;
+  --cyan:#0284C7; --cyan-soft:#E0F2FE; --good:#16A34A;
+  --nav-bg: rgba(255, 255, 255, 0.92);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--void);color:var(--ink);font-family:var(--f-sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--f-mono)}
+h1,h2,h3,h4{margin:0;letter-spacing:-.03em;font-weight:800;line-height:1.12}
+p{margin:0}
+.lede{color:var(--ink-2);font-size:17px;line-height:1.7;max-width:56ch}
+.eyebrow{font-family:var(--f-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:9px;margin:0 0 16px}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--gold);opacity:.6}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:var(--r-s);font-weight:700;font-size:14px;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:background .2s var(--ease),transform .18s var(--ease)}
+.btn-gold{background:var(--gold);color:#14100A;box-shadow:0 0 0 1px var(--gold-deep) inset}
+.btn-gold:hover{background:#F3C466}
+.btn-line{border-color:var(--line);color:var(--ink);background:var(--surface)}
+.btn-line:hover{border-color:var(--ink-3);background:var(--surface-2)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+
+.nav{position:sticky;top:0;z-index:60;background:var(--nav-bg);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft)}
+.nav-in{display:flex;align-items:center;gap:18px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px}
+.logo-mark{width:26px;height:26px;border-radius:7px;flex:none;background:linear-gradient(145deg,var(--gold),var(--gold-deep));display:grid;place-items:center;color:#14100A;font-family:var(--f-mono);font-size:13px;font-weight:700}
+.crumb{font-size:13px;color:var(--ink-3)}
+.crumb b{color:var(--ink-2);font-weight:500}
+.nav-sp{flex:1}
+.lang-switch{display:inline-flex;align-items:center;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-s);padding:2px;gap:2px}
+.lang-btn{padding:4px 9px;font-family:var(--f-mono);font-size:11px;font-weight:700;border-radius:4px;color:var(--ink-3);transition:all .18s var(--ease)}
+.lang-btn:hover{color:var(--ink)}
+.lang-btn.active{background:var(--gold);color:#14100A}
+
+.head{padding:56px 0 40px}
+.head h1{font-size:clamp(28px,4.2vw,44px);margin-bottom:14px}
+
+.guide-steps{display:flex;flex-direction:column;gap:28px;margin-bottom:64px}
+.g-step{border:1px solid var(--line);border-radius:var(--r-l);background:var(--surface);padding:32px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:24px;align-items:start}
+.g-num{width:56px;height:56px;border-radius:var(--r-m);background:var(--gold-soft);border:1px solid rgba(232,181,75,.3);color:var(--gold);display:grid;place-items:center;font-family:var(--f-mono);font-size:22px;font-weight:800}
+.g-body h3{font-size:20px;margin-bottom:10px}
+.g-body p{font-size:14.5px;color:var(--ink-2);line-height:1.65;margin-bottom:14px}
+.code-box{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-s);padding:12px 16px;font-family:var(--f-mono);font-size:13px;color:var(--cyan);display:flex;align-items:center;justify-content:space-between;gap:12px}
+
+.callout{border:1px solid rgba(79,209,217,.3);border-radius:var(--r-l);background:linear-gradient(135deg,var(--cyan-soft),var(--surface) 60%);padding:28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:64px}
+
+footer{border-top:1px solid var(--line-soft);padding:32px 0}
+.foot-b{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--ink-3)}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="../index.html"><span class="logo-mark">V</span>VietSoft AI</a>
+    <span class="crumb">/ <b data-i18n="footer.guide">Hướng dẫn kích hoạt</b></span>
+    <span class="nav-sp"></span>
+
+    <div class="nav-links">
+      <a href="../index.html" data-i18n="nav.home">Trang chủ</a>
+      <a href="../san-pham/ngan-studio.html">NGÂN STUDIO</a>
+      <a href="../san-pham/thu-ky-ai.html">THƯ KÝ AI</a>
+      <a href="../bang-gia.html" data-i18n="nav.pricing">Bảng giá</a>
+      <a href="../huong-dan/kich-hoat.html" style="color:var(--gold)" data-i18n="footer.guide">Hướng dẫn kích hoạt</a>
+      <a href="../tai-khoan.html" data-i18n="footer.acc">Tài khoản</a>
+    </div>
+
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Đổi giao diện Tối / Sáng" title="Đổi giao diện Tối / Sáng">
+      <span class="theme-icon-dark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </span>
+      <span class="theme-icon-light" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </span>
+    </button>
+
+    <div class="lang-switch">
+      <button class="lang-btn active" data-lang="vi" aria-label="Tiếng Việt">VI</button>
+      <button class="lang-btn" data-lang="en" aria-label="English">EN</button>
+    </div>
+
+    <a class="btn btn-line" href="../dang-nhap.html" style="min-height:36px;font-size:13px;padding:0 14px" data-i18n="nav.login">Đăng nhập</a>
+
+    <button class="burger" aria-label="Mở menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<header class="head">
+  <div class="wrap">
+    <p class="eyebrow" data-vi="Kích Hoạt Nhanh 3 Bước" data-en="3-Step Activation">Kích Hoạt Nhanh 3 Bước</p>
+    <h1 data-vi="Hướng dẫn kích hoạt bản quyền phần mềm" data-en="Software License Activation Guide">Hướng dẫn kích hoạt bản quyền phần mềm</h1>
+    <p class="lede" data-vi="Áp dụng chung cho cả hai phần mềm NGÂN STUDIO và THƯ KÝ AI. Kích hoạt tự động chỉ trong 5 phút sau khi thanh toán." data-en="Applies to both NGÂN STUDIO and THƯ KÝ AI. 5-minute automated activation upon payment.">Áp dụng chung cho cả hai phần mềm NGÂN STUDIO và THƯ KÝ AI. Kích hoạt tự động chỉ trong 5 phút sau khi thanh toán.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="guide-steps">
+    <!-- Step 1 -->
+    <div class="g-step">
+      <div class="g-num">01</div>
+      <div class="g-body">
+        <h3 data-vi="Tải phần mềm về máy tính" data-en="Download Software to Your PC">Tải phần mềm về máy tính</h3>
+        <p data-vi="Tải bộ cài đặt phần mềm tương ứng từ đường link trong email xác nhận đơn hàng hoặc trang web VietSoft AI. Giải nén và chạy file ứng dụng (.exe)." data-en="Download the installer from your order confirmation email or VietSoft AI portal. Extract and run the executable (.exe).">Tải bộ cài đặt phần mềm tương ứng từ đường link trong email xác nhận đơn hàng hoặc trang web VietSoft AI. Giải nén và chạy file ứng dụng (.exe).</p>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="g-step">
+      <div class="g-num">02</div>
+      <div class="g-body">
+        <h3 data-vi="Đăng nhập tài khoản VietSoft AI" data-en="Sign in with VietSoft AI Account">Đăng nhập tài khoản VietSoft AI</h3>
+        <p data-vi="Khi mở phần mềm lần đầu, màn hình xác thực sẽ hiện ra. Nhập tên đăng nhập và mật khẩu tài khoản VietSoft AI bạn đã mua gói." data-en="Upon first launch, the activation gate appears. Enter the credentials of the VietSoft AI account that holds your license.">Khi mở phần mềm lần đầu, màn hình xác thực sẽ hiện ra. Nhập tên đăng nhập và mật khẩu tài khoản VietSoft AI bạn đã mua gói.</p>
+        <div class="code-box">
+          <span>✓ Tự động nhận diện License & Gói dịch vụ</span>
+          <span style="color:var(--good)">Online Check 200 OK</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="g-step">
+      <div class="g-num">03</div>
+      <div class="g-body">
+        <h3 data-vi="Bắt đầu sử dụng & Đổi máy khi cần" data-en="Start Working & Free Transfer">Bắt đầu sử dụng & Đổi máy khi cần</h3>
+        <p data-vi="Phần mềm sẽ tự động lưu vé kích hoạt trên máy. Khi bạn đổi máy tính mới, chỉ cần vào trang 'Tài khoản của tôi' trên web, bấm 'Giải phóng máy' và đăng nhập máy mới hoàn toàn miễn phí." data-en="The app caches your offline ticket locally. To switch PCs, click 'Release Seat' under 'My Account' and log in from your new machine free of charge.">Phần mềm sẽ tự động lưu vé kích hoạt trên máy. Khi bạn đổi máy tính mới, chỉ cần vào trang 'Tài khoản của tôi' trên web, bấm 'Giải phóng máy' và đăng nhập máy mới hoàn toàn miễn phí.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div>
+      <h4 style="font-size:18px;margin-bottom:4px" data-vi="Gặp khó khăn trong quá trình kích hoạt?" data-en="Need Assistance with Activation?">Gặp khó khăn trong quá trình kích hoạt?</h4>
+      <p style="font-size:14px;color:var(--ink-2)" data-vi="Kỹ thuật viên VietSoft AI sẽ hỗ trợ kết nối UltraView để kích hoạt trực tiếp giúp bạn qua Hotline / Zalo: 0866.129.355." data-en="Our technical team can connect via UltraViewer to activate directly on your machine via Zalo: 0866.129.355.">Kỹ thuật viên VietSoft AI sẽ hỗ trợ kết nối UltraView để kích hoạt trực tiếp giúp bạn qua Hotline / Zalo: 0866.129.355.</p>
+    </div>
+    <a class="btn btn-gold" href="https://zalo.me/0866129355" target="_blank" rel="noopener" data-i18n="btn.contact_zalo">Nhắn tin Zalo (0866.129.355)</a>
+  </div>
+</main>
+
+<!-- 11. Footer (Techvio 4-Column Structure) -->
+<footer>
+  <div class="wrap foot-grid" style="display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:32px;margin-bottom:32px;margin-top:40px">
+    <!-- Col 1: About & Logo -->
+    <div class="foot-col">
+      <a class="logo" href="../index.html" style="margin-bottom:14px"><span class="logo-mark">V</span>VietSoft AI</a>
+      <p style="font-size:13.5px;color:var(--ink-3);line-height:1.65;margin-bottom:16px" data-i18n="footer.tagline">Nền tảng phần mềm AI cho người Việt. Một tài khoản, nhiều phần mềm, bản quyền vĩnh viễn hoặc theo tháng.</p>
+      <div style="font-size:12.5px;color:var(--ink-3)">© 2026 VietSoft AI · All rights reserved.</div>
+    </div>
+
+    <!-- Col 2: Products -->
+    <div class="foot-col">
+      <h5 style="font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin:0 0 14px" data-i18n="footer.prod_title">Sản phẩm</h5>
+      <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px;font-size:14px;color:var(--ink-2)">
+        <li><a href="../san-pham/ngan-studio.html">NGÂN STUDIO (Video AI)</a></li>
+        <li><a href="../san-pham/thu-ky-ai.html">THƯ KÝ AI (Biên bản họp)</a></li>
+        <li><a href="../bang-gia.html" data-vi="Gói Combo Trọn Bộ" data-en="All-in-One Bundle">Gói Combo Trọn Bộ</a></li>
+        <li><a href="../bang-gia.html" data-i18n="nav.pricing">Bảng giá</a></li>
+      </ul>
+    </div>
+
+    <!-- Col 3: Resources & Links -->
+    <div class="foot-col">
+      <h5 style="font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin:0 0 14px" data-i18n="footer.res_title">Tài nguyên</h5>
+      <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px;font-size:14px;color:var(--ink-2)">
+        <li><a href="kich-hoat.html" data-i18n="footer.guide">Hướng dẫn kích hoạt</a></li>
+        <li><a href="../tai-khoan.html" data-i18n="footer.acc">Tài khoản của tôi</a></li>
+        <li><a href="../dang-nhap.html" data-i18n="nav.login">Đăng nhập</a></li>
+        <li><a href="../dieu-khoan.html" data-i18n="footer.terms">Điều khoản dịch vụ</a></li>
+        <li><a href="../bao-mat.html" data-i18n="footer.privacy">Chính sách bảo mật</a></li>
+        <li><a href="../hoan-tien.html" data-i18n="footer.refund">Chính sách hoàn tiền</a></li>
+      </ul>
+    </div>
+
+    <!-- Col 4: Contact Info -->
+    <div class="foot-col">
+      <h5 style="font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin:0 0 14px" data-i18n="footer.support_title">Hỗ trợ & Liên hệ</h5>
+      <div style="font-size:13.5px;color:var(--ink-2);margin-bottom:8px">✉️ nguyhoangchi@gmail.com</div>
+      <div style="font-size:13.5px;color:var(--ink-2);margin-bottom:8px">📞 <a href="tel:0866129355" style="color:var(--gold);font-weight:700;text-decoration:none">Hotline / Zalo: 0866.129.355</a></div>
+      <div style="font-size:13.5px;color:var(--ink-2);margin-bottom:8px">💬 Zalo / UltraView: 8:00 - 22:00</div>
+      <div style="font-size:13.5px;color:var(--ink-2)">👨‍💻 Tác giả & Quản lý: ThS. Hoàng Chí Ngụy</div>
+    </div>
+  </div>
+
+  <div class="wrap foot-b" style="border-top:1px solid var(--line-soft);padding-top:20px">
+    <span data-i18n="footer.copyright">© 2026 VietSoft AI. Phát triển bởi ThS. Hoàng Chí Ngụy. Toàn quyền bảo lưu.</span>
+    <a href="../index.html" data-i18n="btn.back_home">Về trang chủ</a>
+  </div>
+</footer>
+
+<!-- Mobile Sticky Action Dock -->
+<div class="dock">
+  <a class="btn btn-line" href="tel:0866129355" data-vi="📞 0866.129.355" data-en="📞 Call">📞 0866.129.355</a>
+  <a class="btn btn-line" href="https://zalo.me/0866129355" target="_blank" rel="noopener" data-vi="💬 Chat Zalo" data-en="💬 Zalo">💬 Chat Zalo</a>
+  <a class="btn btn-gold" href="../bang-gia.html" data-vi="⚡ Bảng giá" data-en="⚡ Pricing">⚡ Bảng giá</a>
+</div>
+
+<script src="../assets/js/theme.js"></script>
+<script src="../assets/js/i18n.js"></script>
+<script src="../assets/js/vietsoft.js"></script>
+</body>
+</html>
+

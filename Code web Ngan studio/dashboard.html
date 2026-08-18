@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NGÂN AUTO VIDEO PRO</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #090d16;
+            --card-bg: #131b2e;
+            --card-border: #1e293b;
+            --accent: #10b981;
+            --accent-hover: #059669;
+            --text-light: #f8fafc;
+            --muted: #94a3b8;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
+        body { background: var(--bg-dark); color: var(--text-light); min-height: 100vh; display: flex; flex-direction: column; }
+
+        header {
+            background: linear-gradient(135deg, #064e3b 0%, #047857 50%, #059669 100%);
+            border-bottom: 2px solid #10b981;
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { font-size: 18px; font-weight: 900; color: #ecfdf5; letter-spacing: 0.5px; }
+    </style>
+</head>
+<body>
+    <!-- Top Header -->
+    <header class="app-header">
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <h1 class="brand-title">👑 NGÂN AUTO VIDEO PRO</h1>
+            <span id="ws-status-badge" class="badge badge-queued">Connecting...</span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 16px;">
+            <button id="mode-toggle-btn" class="btn btn-accent" style="padding: 6px 14px; font-size: 12px; background: #0284c7;" onclick="toggleExecutionMode()">⚡ Chế độ: AUTO Tự Động</button>
+            <span id="user-display" style="font-weight: 700; font-size: 14px; color: var(--accent-hover);">👤 Admin</span>
+            <button class="btn btn-accent" style="padding: 6px 14px; font-size: 12px;" onclick="handleLogout()">🚪 Đăng Xuất</button>
+        </div>
+    </header>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <a class="nav-item active" onclick="switchSection('download')">⬇️ 1. Tải Video Gốc</a>
+            <a class="nav-item" onclick="switchSection('translate')">📝 2. Dịch Sub từ Video</a>
+            <a class="nav-item" onclick="switchSection('humanize')">🎭 3. Lọc Video Chống AI</a>
+            <a class="nav-item" onclick="switchSection('cinematic')">🎬 4. Xưởng Phim Điện Ảnh</a>
+            <a class="nav-item" onclick="switchSection('merge')">🔧 5. Ghép Video Hoàn Thiện</a>
+            <a class="nav-item" onclick="switchSection('article')">📰 Dựng Video Bài Báo</a>
+            <a class="nav-item" onclick="switchSection('pipeline')">⚡ Quy Trình Tự Động</a>
+            <a class="nav-item" onclick="switchSection('tasks')">📋 Danh Sách Task</a>
+            <a class="nav-item" onclick="switchSection('telegram')">🤖 Bot Telegram</a>
+            <a class="nav-item" onclick="switchSection('settings')">⚙️ Cài Đặt</a>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Section 0: Article to Video -->
+            <section id="section-article" class="section-panel">
+                <div class="card">
+                    <h2 class="card-title">📰 TẠO VIDEO TỪ NỘI DUNG BÀI BÁO (ARTICLE TO VIDEO V2)</h2>
+                    <p style="color: var(--muted); font-size: 13px; margin-bottom: 16px;">
+                        Tự động bóc tách bài báo (VnExpress, Tuổi Trẻ, Spiegel, Bild, NYTimes...) ➔ AI Tạo kịch bản Viral ➔ Đạo diễn Lập Shot list 8 lớp ➔ TTS Giọng đọc cảm xúc ➔ Ghép B-Roll & Anti-AI Humanize!
+                    </p>
+                    <div style="display: flex; gap: 10px; margin-bottom: 16px;">
+                        <textarea id="art-input" placeholder="Dán URL bài báo (https://...) HOẶC dán nội dung văn bản bài báo vào đây..." rows="4" style="flex: 1; resize: vertical;"></textarea>
+                    </div>
+                    <div class="grid-2" style="margin-bottom: 16px;">
+                        <div>
+                    <div class="grid-3" style="margin-bottom: 16px;">
+                        <div>
+                            <label style="font-size: 12px; color: var(--muted);">⏱️ Độ Dài Video Target (1 - 10 Phút)</label>
+                            <select id="art-duration">
+                                <option value="1">⏱️ 01 Phút (Short / Reels Quick)</option>
+                                <option value="2">⏱️ 02 Phút (Standard Short)</option>
+                                <option value="3" selected>⏱️ 03 Phút (Tiêu Chuẩn Chuẩn SEO)</option>
+                                <option value="5">⏱️ 05 Phút (Phim Tài Liệu Vừa)</option>
+                                <option value="7">⏱️ 07 Phút (Phân Tích Chuyên Sâu)</option>
+                                <option value="10">⏱️ 10 Phút (Tối Đa 10 Phút Longform)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="font-size: 12px; color: var(--muted);">🌐 Dịch Bài Báo Sang Ngôn Ngữ</label>
+                            <select id="art-target-lang">
+                                <option value="vi" selected>🇻🇳 Tiếng Việt (vi)</option>
+                                <option value="en">🇬🇧 Tiếng Anh (en)</option>
+                                <option value="de">🇩🇪 Tiếng Đức (de)</option>
+                                <option value="zh-CN">🇨🇳 Tiếng Trung (zh-CN)</option>
+                                <option value="fr">🇫🇷 Tiếng Pháp (fr)</option>
+                                <option value="ja">🇯🇵 Tiếng Nhật (ja)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="font-size: 12px; color: var(--muted);">✍️ Phong Cách AI Rewriter Viết Lại</label>
+                            <select id="art-rewrite-mode">
+                                <option value="viral" selected>🔥 Kịch Bản Viral Câu Hook Giật Gân</option>
+                                <option value="investigative">🕵️ Báo Chí Điều Tra Chuyên Sâu</option>
+                                <option value="recap">⚡ Tóm Tắt Tin Tức Nhanh (Express Recap)</option>
+                                <option value="storytelling">🎭 Kể Chuyện Giàu Cảm Xúc & Kịch Tính</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid-2" style="margin-bottom: 16px;">
+                        <div>
+                            <label style="font-size: 12px; color: var(--muted);">🎬 Style & Tỷ Lệ Khung Hình</label>
+                            <select id="art-aspect">
+                                <option value="9:16" selected>📱 9:16 Vertical Short (TikTok/Reels/Shorts)</option>
+                                <option value="16:9">📺 16:9 Landscape (YouTube/Facebook)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="font-size: 12px; color: var(--muted);">🗣️ Giọng Đọc AI (TTS)</label>
+                            <select id="art-voice">
+                                <option value="vi_female" selected>🇻🇳 Tiếng Việt - Nữ truyền cảm (Hoài Mỹ)</option>
+                                <option value="vi_male">🇻🇳 Tiếng Việt - Nam trầm ấm (Nam Minh)</option>
+                                <option value="de_female">🇩🇪 Tiếng Đức - Nữ bản ngữ (Katja)</option>
+                                <option value="en_female">🇬🇧 Tiếng Anh - Nữ bản ngữ (Jenny)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid-2" style="margin-bottom: 16px;">
+                        <div>
+                            <label style="font-size: 12px; color: var(--muted);">🎵 Nhạc Nền (BGM & SFX Mood)</label>
+                            <select id="art-bgm">
+                                <option value="cinematic" selected>🎬 Kịch Tính Điện Ảnh (Cinematic Epic)</option>
+                                <option value="tech_modern">💻 Công Nghệ Hiện Đại (Tech Modern)</option>
+                                <option value="lofi_chill">☕ Lofi Chill Nhẹ Nhàng</option>
+                                <option value="thriller">🕵️ Trinh Thám Hồi Hộp (Suspense Thriller)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="font-size: 12px; color: var(--muted);">🎭 Anti-AI Humanizer Filter</label>
+                            <select id="art-humanize">
+                                <option value="youtube" selected>🎬 YouTube Optimization (Mặc định)</option>
+                                <option value="tiktok">🎵 TikTok Optimization</option>
+                                <option value="heavy">🔥 Heavy Anti-AI Filter</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn btn-accent btn-block" onclick="startArticleTask()">📰 BIẾN BÀI BÁO THÀNH VIDEO ĐIỆN ẢNH</button>
+                </div>
+            </section>
+
+            <!-- Section 1: Auto Pipeline -->
+            <section id="section-pipeline" class="section-panel">
+                <div class="card">
+                    <h2 class="card-title">⚡ PIPELINE TỰ ĐỘNG (Keyword → Video Hoàn Chỉnh)</h2>
+                    <p style="color: var(--muted); font-size: 13px; margin-bottom: 16px;">
+                        Nhập từ khóa tìm kiếm hoặc URL video. Hệ thống sẽ tự động Tìm kiếm → Tải → Dịch phụ đề → Humanize (chống AI phát hiện) → Xuất video!
+                    </p>
+                    <div style="display: flex; gap: 10px; margin-bottom: 16px;">
+                        <input type="text" id="pipe-keyword" placeholder="Nhập từ khóa (Ví dụ: gái đẹp douyin, nhạc cổ phong 4k) hoặc URL..." style="flex: 1;">
+                        <button class="btn btn-accent" onclick="startPipelineTask()">🚀 CHẠY TỰ ĐỘNG</button>
+                    </div>
+                    <div class="grid-2">
+                        <div>
+                            <label style="font-size: 12px; color: var(--muted);">Humanize Preset (Anti-AI)</label>
+                            <select id="pipe-preset">
+                                <option value="youtube" selected>🎬 YouTube Optimization (Khuyên dùng)</option>
+                                <option value="tiktok">🎵 TikTok / Short Video</option>
+                                <option value="medium">⚖️ Medium Anti-AI Filter</option>
+                                <option value="heavy">🔥 Heavy Anti-AI Filter</option>
+                                <option value="none">❌ Không lọc Anti-AI</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="font-size: 12px; color: var(--muted);">Ngôn Ngữ Đích Phụ Đề</label>
+                            <select id="pipe-lang">
+                                <option value="vi" selected>🇻🇳 Tiếng Việt</option>
+                                <option value="en">🇬🇧 Tiếng Anh</option>
+                                <option value="zh-CN">🇨🇳 Tiếng Trung (Giản thể)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 2: Direct Download -->
+            <section id="section-download" class="section-panel hidden">
+                <div class="card">
+                    <h2 class="card-title">⬇️ TẢI VIDEO ĐA NỀN TẢNG</h2>
+                    <div style="display: flex; gap: 10px; margin-bottom: 16px;">
+                        <input type="text" id="dl-url" placeholder="Dán URL Douyin, Bilibili, iQiyi, Tencent, Pexels..." style="flex: 1;">
+                        <button class="btn btn-accent" onclick="startDownloadTask()">⬇️ TẢI XUỐNG</button>
+                    </div>
+                    <div class="grid-3">
+                        <div>
+                            <label style="font-size: 12px; color: var(--muted);">Công Cụ Downloader</label>
+                            <select id="dl-engine">
+                                <option value="auto" selected>⚡ yt-dlp Auto Engine (Mặc định)</option>
+                                <option value="coccoc">🚀 Trình Duyệt Cốc Cốc (Tự động mở & ẩn)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="font-size: 12px; color: var(--muted);">Chất Lượng Video</label>
+                            <select id="dl-quality">
+                                <option value="best" selected>Best (Tốt nhất)</option>
+                                <option value="1080p">1080p Full HD</option>
+                                <option value="720p">720p HD</option>
+                                <option value="audio">Audio Only (MP3)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="font-size: 12px; color: var(--muted);">Chế Độ Sub</label>
+                            <select id="dl-sub-mode">
+                                <option value="hard" selected>🔥 Hard Sub (Gắn cứng)</option>
+                                <option value="soft">📎 Soft Sub (Mềm)</option>
+                                <option value="none">❌ Không ghép sub</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 3: Humanize Video -->
+            <section id="section-humanize" class="section-panel hidden">
+                <div class="card">
+                    <h2 class="card-title">🎭 HUMANIZE VIDEO (Làm Video Trông Như Người Thật Làm)</h2>
+                    <p style="color: var(--muted); font-size: 13px; margin-bottom: 16px;">
+                        Áp dụng 7 lớp filter FFmpeg: Frame Jitter, Micro Shake, Film Grain, Color Balance, Audio Spectral Adjustment, EXIF Spoofing để vượt qua bộ lọc AI của Google & YouTube.
+                    </p>
+                    <div style="display: flex; gap: 10px; margin-bottom: 16px;">
+                        <input type="text" id="human-path" placeholder="Đường dẫn file video trên server..." style="flex: 1;">
+                        <button class="btn btn-accent" onclick="startHumanizeTask()">🎭 HUMANIZE</button>
+                    </div>
+                    <div>
+                        <label style="font-size: 12px; color: var(--muted);">Preset Anti-AI</label>
+                        <select id="human-preset">
+                            <option value="youtube" selected>🎬 YouTube Optimization (Mặc định)</option>
+                            <option value="tiktok">🎵 TikTok Optimization</option>
+                            <option value="heavy">🔥 Heavy Anti-AI</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 4: Task List -->
+            <section id="section-tasks" class="section-panel">
+                <div class="card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+                        <h2 class="card-title" style="margin-bottom: 0;">📋 DANH SÁCH TASK DANG CHẠY & LỊCH SỬ</h2>
+                        <button class="btn btn-accent" style="padding: 6px 12px; font-size: 12px;" onclick="loadTasks()">🔄 Làm mới</button>
+                    </div>
+                    <div id="tasks-list-container">
+                        <p style="color: var(--muted); font-size: 13px; text-align: center; padding: 20px;">Đang tải danh sách task...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5: Telegram Bot Info -->
+            <section id="section-telegram" class="section-panel hidden">
+                <div class="card">
+                    <h2 class="card-title">🤖 BOT TELEGRAM ĐIỀU KHIỂN TỰ ĐỘNG</h2>
+                    <p style="color: var(--muted); font-size: 13px; margin-bottom: 16px;">
+                        Liên kết tài khoản Telegram của bạn với Server để điều khiển toàn bộ ứng dụng trực tiếp từ chat Telegram!
+                    </p>
+                    <div style="background: var(--surface2); padding: 16px; border-radius: 10px; margin-bottom: 16px;">
+                        <h3 style="font-size: 14px; margin-bottom: 8px;">📌 Hướng dẫn liên kết:</h3>
+                        <ol style="margin-left: 20px; font-size: 13px; color: var(--text); line-height: 1.6;">
+                            <li>Mở bot Telegram <strong>@YourNganBot</strong></li>
+                            <li>Gửi lệnh: <code style="background: var(--bg); padding: 2px 6px; border-radius: 4px; color: var(--accent-hover);">/link &lt;username&gt; &lt;password&gt;</code></li>
+                            <li>Bắt đầu gửi từ khóa hoặc URL trực tiếp trong chat Telegram! Bot sẽ tự động trả video đã xử lý về chat.</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 6: Settings -->
+            <section id="section-settings" class="section-panel hidden">
+                <div class="card">
+                    <h2 class="card-title">⚙️ CÀI ĐẶT AI PROVIDER & HỆ THỐNG</h2>
+                    <div class="form-group">
+                        <label>AI Provider mặc định</label>
+                        <select id="set-provider">
+                            <option value="gemini">Google Gemini (Khuyên dùng)</option>
+                            <option value="openai">OpenAI ChatGPT</option>
+                            <option value="anthropic">Anthropic Claude</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Google Gemini API Key</label>
+                        <input type="password" id="set-gemini-key" placeholder="AIzaSy...">
+                    </div>
+                    <div class="form-group">
+                        <label>OpenAI API Key</label>
+                        <input type="password" id="set-openai-key" placeholder="sk-proj-...">
+                    </div>
+                    <div class="form-group">
+                        <label>Anthropic API Key</label>
+                        <input type="password" id="set-claude-key" placeholder="sk-ant-...">
+                    </div>
+                    <button class="btn btn-accent" onclick="saveSettings()">💾 LƯU CÀI ĐẶT</button>
+                    <div id="settings-alert" class="alert hidden"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/static/js/api.js"></script>
+    <script src="/static/js/websocket.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

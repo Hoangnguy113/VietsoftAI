@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Phiên đang chạy{% endblock %}
+{% block h1 %}🔴 Phiên Đang Chạy{% endblock %}
+{% block sub %}Mỗi tài khoản chỉ được 1 phiên. Phần mềm điểm danh mỗi {{ beat }} giây;
+quá {{ timeout }} giây không liên lạc thì phiên tự hết hiệu lực.{% endblock %}
+{% block body %}
+
+<div class="panel">
+  <h2>Đang online ({{ live|length }})</h2>
+  {% if live %}
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Tài khoản</th><th>Máy</th><th>IP</th><th>Phiên bản</th>
+      <th>Bắt đầu</th><th>Điểm danh cuối</th><th>Nhịp</th><th></th></tr></thead>
+    <tbody>{% for s in live %}
+      <tr>
+        <td><span class="dot on"></span><b>{{ s.username }}</b></td>
+        <td>{{ s.machine_label or '—' }}</td>
+        <td class="mono">{{ s.ip or '—' }}</td>
+        <td>{{ s.app_version or '—' }}</td>
+        <td style="font-size:13px">{{ s.created_at }}</td>
+        <td><span class="tag {{ 't-ok' if s.idle_sec < beat*2 else 't-warn' }}">{{ s.idle_sec }} giây trước</span></td>
+        <td>{{ s.beats }}</td>
+        <td>
+          <form method="post" action="{{ url_for('sessions_kick') }}" class="inline"
+                onsubmit="return confirm('Kết thúc phiên của {{ s.username }}? Máy đó sẽ tự thoát.')">
+            <input type="hidden" name="id" value="{{ s.id }}">
+            <button class="btn btn-s btn-d">Đá ra</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% else %}<div class="empty">Không có ai đang dùng phần mềm.</div>{% endif %}
+</div>
+
+{% if sharing %}
+<div class="panel">
+  <h2>⚠️ Nghi ngờ chia sẻ tài khoản (24 giờ qua)</h2>
+  <div class="note">Đã bỏ khoá theo mã máy, nên một tài khoản dùng được ở vô hạn máy —
+    chỉ không được cùng lúc. Bảng này chỉ ra tài khoản xuất hiện trên nhiều máy khác nhau,
+    dấu hiệu đang bị nhiều người dùng chung.</div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Tài khoản</th><th>Số máy khác nhau</th><th>Số IP</th><th>Lượt đăng nhập</th></tr></thead>
+    <tbody>{% for r in sharing %}
+      <tr><td><b>{{ r.username }}</b></td>
+        <td><span class="tag {{ 't-danger' if r.machines >= 5 else 't-warn' }}">{{ r.machines }} máy</span></td>
+        <td>{{ r.ips }}</td><td>{{ r.logins }}</td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+</div>
+{% endif %}
+
+{% if offline_overlap %}
+<div class="panel">
+  <h2>🚨 Bằng chứng dùng chung tài khoản (chạy ngoại tuyến song song)</h2>
+  <div class="note">Hai máy KHÁC NHAU của cùng một tài khoản đã chạy bằng vé ngoại tuyến
+    trong cùng một khoảng thời gian. Đây là dấu hiệu chắc chắn của việc chia sẻ tài khoản
+    bằng cách ngắt mạng. Nên khoá tài khoản hoặc liên hệ khách hàng.</div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Tài khoản</th><th>Máy A</th><th>Máy B</th><th>Chồng lấn từ</th><th>đến</th></tr></thead>
+    <tbody>{% for r in offline_overlap %}
+      <tr><td><b>{{ r.username }}</b></td>
+        <td>{{ r.machine_a }}</td><td>{{ r.machine_b }}</td>
+        <td style="font-size:13px">{{ r['from'] }}</td>
+        <td style="font-size:13px">{{ r.to }}</td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+</div>
+{% endif %}
+
+<div class="panel">
+  <h2>Lịch sử phiên gần đây</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Tài khoản</th><th>Máy</th><th>IP</th><th>Bắt đầu</th>
+      <th>Kết thúc lúc</th><th>Lý do</th></tr></thead>
+    <tbody>{% for s in recent %}
+      <tr>
+        <td><span class="dot {{ 'on' if s.online else 'off' }}"></span>{{ s.username }}</td>
+        <td>{{ s.machine_label or '—' }}</td>
+        <td class="mono">{{ s.ip or '—' }}</td>
+        <td style="font-size:13px">{{ s.created_at }}</td>
+        <td style="font-size:13px">{{ s.last_seen }}</td>
+        <td>
+          {% if not s.revoked %}<span class="tag t-ok">đang chạy</span>
+          {% elif s.revoke_reason == 'KICKED' %}<span class="tag t-danger">bị máy khác đá</span>
+          {% elif s.revoke_reason == 'LOGOUT' %}<span class="tag t-dim">thoát bình thường</span>
+          {% elif s.revoke_reason == 'ADMIN' %}<span class="tag t-warn">quản trị đá</span>
+          {% elif s.revoke_reason == 'STALE' %}<span class="tag t-dim">mất kết nối</span>
+          {% elif s.revoke_reason == 'EXPIRED' %}<span class="tag t-danger">hết hạn</span>
+          {% else %}<span class="tag t-dim">{{ s.revoke_reason }}</span>{% endif %}
+        </td>
+      </tr>
+    {% endfor %}</tbody>
+  </table></div>
+</div>
+{% endblock %}

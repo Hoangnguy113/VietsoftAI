@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cài đặt lần đầu · {{ SITE_NAME }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head><body><div class="auth"><div class="box">
+  <h1>Cài đặt lần đầu</h1>
+  <div class="sub">Tạo tài khoản quản trị đầu tiên</div>
+  <div class="note">Trang này chỉ mở được khi cơ sở dữ liệu còn trống.
+    Sau khi tạo xong nó sẽ tự khoá lại.</div>
+  {% with msgs = get_flashed_messages(with_categories=true) %}
+    {% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}
+  {% endwith %}
+  <form method="post">
+    <label>Tên đăng nhập</label>
+    <input name="username" required autofocus>
+    <label>Tên hiển thị</label>
+    <input name="display_name" placeholder="Quản Trị Viên">
+    <label>Mật khẩu (tối thiểu 6 ký tự)</label>
+    <input name="password" type="password" required>
+    <label>Nhập lại mật khẩu</label>
+    <input name="password2" type="password" required>
+    <button class="btn btn-p">Tạo tài khoản quản trị</button>
+  </form>
+</div></div></body></html>

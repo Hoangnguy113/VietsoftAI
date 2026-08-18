@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>{% block title %}Quản trị{% endblock %} · {{ SITE_NAME }}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body>
+<div class="wrap">
+  <nav class="side">
+    <div class="brand">
+      <b>{{ SITE_NAME }}</b>
+      <span>{{ SITE_DOMAIN }}</span>
+    </div>
+    {% for ep, icon, label in nav %}
+      <a class="nv {% if request.endpoint == ep %}on{% endif %}" href="{{ url_for(ep) }}">
+        <span>{{ icon }}</span><span>{{ label }}</span>
+      </a>
+    {% endfor %}
+    <div class="foot">
+      Đăng nhập: <b>{{ current_admin }}</b><br>
+      {% if nguoi_dung %}
+        <span style="opacity:.75">
+          {{ '👑 Quản trị · toàn quyền' if nguoi_dung.is_admin
+             else '🧑‍💼 Quản lý · ' ~ nguoi_dung.perms|length ~ ' chức năng' }}
+        </span><br>
+      {% endif %}
+      <a href="{{ url_for('page_logout') }}">Thoát</a>
+    </div>
+  </nav>
+  <main class="main">
+    <h1>{% block h1 %}{% endblock %}</h1>
+    <div class="sub">{% block sub %}{% endblock %}</div>
+    {% with msgs = get_flashed_messages(with_categories=true) %}
+      {% for cat, m in msgs %}<div class="flash {{ cat }}">{{ m }}</div>{% endfor %}
+    {% endwith %}
+    {% block body %}{% endblock %}
+  </main>
+</div>
+</body>
+</html>

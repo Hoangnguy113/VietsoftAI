@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-vi="Bảng giá - So sánh mọi sản phẩm VietSoft AI" data-en="Pricing - Compare All VietSoft AI Products">Bảng giá - So sánh mọi sản phẩm VietSoft AI</title>
+<meta name="description" content="So sánh giá NGÂN STUDIO và THƯ KÝ AI theo từng gói, cùng gói trọn bộ combo tiết kiệm hơn 25% khi mua cả hai phần mềm.">
+<script>(function(){var t=localStorage.getItem("vietsoft_theme")||(window.matchMedia&&window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.setAttribute("data-theme",t);})();</script>
+<link rel="stylesheet" href="assets/css/vietsoft.css">
+<style>
+:root, [data-theme="dark"] {
+  --void:#08090B; --surface:#101319; --surface-2:#171B23; --surface-3:#1E232C;
+  --line:#242A34; --line-soft:#1A1F27;
+  --ink:#F1F3F7; --ink-2:#98A2B2; --ink-3:#6B7686;
+  --gold:#E8B54B; --gold-deep:#C9922F; --gold-soft:#2A2213;
+  --cyan:#4FD1D9; --cyan-soft:#12262A; --good:#57C98A;
+  --nav-bg: rgba(8, 9, 11, 0.88);
+}
+[data-theme="light"] {
+  --void:#F8FAFC; --surface:#FFFFFF; --surface-2:#F1F5F9; --surface-3:#E2E8F0;
+  --line:#CBD5E1; --line-soft:#E2E8F0;
+  --ink:#0F172A; --ink-2:#475569; --ink-3:#64748B;
+  --gold:#D97706; --gold-deep:#B45309; --gold-soft:#FEF3C7;
+  --cyan:#0284C7; --cyan-soft:#E0F2FE; --good:#16A34A;
+  --nav-bg: rgba(255, 255, 255, 0.92);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--void);color:var(--ink);font-family:var(--f-sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--f-mono)}
+.tnum{font-variant-numeric:tabular-nums}
+h1,h2,h3,h4{margin:0;letter-spacing:-.035em;font-weight:800;text-wrap:balance;line-height:1.12}
+h1{font-size:clamp(30px,4.6vw,48px);margin-bottom:16px}
+p{margin:0}
+.lede{color:var(--ink-2);font-size:17px;line-height:1.7;max-width:56ch}
+.eyebrow{font-family:var(--f-mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:9px;margin:0 0 16px}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--gold);opacity:.6}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 22px;border-radius:var(--r-s);font-weight:700;font-size:14.5px;border:1px solid transparent;cursor:pointer;white-space:nowrap;transition:background .2s var(--ease),transform .18s var(--ease)}
+.btn-gold{background:var(--gold);color:#14100A;box-shadow:0 0 0 1px var(--gold-deep) inset}
+.btn-gold:hover{background:#F3C466;transform:translateY(-1px)}
+.btn-line{border-color:var(--line);color:var(--ink);background:var(--surface)}
+.btn-line:hover{border-color:var(--ink-3);background:var(--surface-2)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:60;background:var(--nav-bg);backdrop-filter:blur(14px);border-bottom:1px solid var(--line-soft)}
+.nav-in{display:flex;align-items:center;gap:18px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px}
+.logo-mark{width:26px;height:26px;border-radius:7px;flex:none;background:linear-gradient(145deg,var(--gold),var(--gold-deep));display:grid;place-items:center;color:#14100A;font-family:var(--f-mono);font-size:13px;font-weight:700}
+.crumb{font-size:13px;color:var(--ink-3)}
+.crumb b{color:var(--ink-2);font-weight:500}
+.nav-sp{flex:1}
+.lang-switch{display:inline-flex;align-items:center;background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-s);padding:2px;gap:2px}
+.lang-btn{padding:4px 9px;font-family:var(--f-mono);font-size:11px;font-weight:700;border-radius:4px;color:var(--ink-3);transition:all .18s var(--ease)}
+.lang-btn:hover{color:var(--ink)}
+.lang-btn.active{background:var(--gold);color:#14100A}
+
+
+/* Header */
+.head{padding:64px 0 40px}
+section{position:relative}
+.sec{padding:0 0 88px}
+.sec-head{max-width:66ch;margin-bottom:32px}
+.sec-head h2{font-size:clamp(22px,3vw,30px);margin-bottom:10px;display:flex;align-items:center;gap:12px}
+.sp-dot{width:10px;height:10px;border-radius:50%;background:var(--sp,var(--gold));flex:none}
+
+/* Plans Grid */
+.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.plan{border:1px solid var(--line);border-radius:var(--r-l);background:var(--surface);padding:22px 18px;display:flex;flex-direction:column;gap:14px;position:relative;transition:border-color .22s var(--ease),transform .22s var(--ease)}
+.plan:hover{border-color:var(--ink-3);transform:translateY(-3px)}
+.plan.best{border-color:var(--sp,var(--gold));background:linear-gradient(180deg,var(--sp-soft,var(--gold-soft)),var(--surface) 46%)}
+.plan-tag{position:absolute;top:-11px;left:18px;font-family:var(--f-mono);font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;background:var(--sp,var(--gold));color:#14100A;padding:4px 9px;border-radius:999px}
+.plan-name{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.plan.best .plan-name{color:var(--sp,var(--gold))}
+.plan-price{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.plan-price b{font-size:24px;font-weight:800;letter-spacing:-.04em}
+.plan-price em{font-style:normal;font-size:12px;color:var(--ink-3)}
+.plan-was{font-size:11.5px;color:var(--ink-3);text-decoration:line-through;display:block}
+.plan .btn{width:100%;margin-top:auto;min-height:42px;font-size:13.5px}
+
+/* Bundle Table */
+.bundle-table{border:1px solid var(--line);border-radius:var(--r-l);overflow:hidden;background:var(--surface)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+thead th{text-align:left;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);font-weight:600;padding:14px 20px;background:var(--surface-2)}
+tbody td{padding:18px 20px;border-top:1px solid var(--line-soft);color:var(--ink-2)}
+tbody tr td:first-child{color:var(--ink);font-weight:650}
+tbody tr:hover{background:var(--surface-2)}
+.price-cell b{font-family:var(--f-mono);font-size:16px;color:var(--ink);font-weight:600}
+.price-cell span{display:block;font-size:12px;color:var(--ink-3);text-decoration:line-through;margin-top:2px}
+.save-tag{display:inline-flex;font-family:var(--f-mono);font-size:11px;color:var(--good);background:rgba(87,201,138,.1);padding:3px 9px;border-radius:999px;margin-left:8px}
+
+/* Final CTA & Footer */
+.final{border:1px solid rgba(232,181,75,.3);border-radius:var(--r-xl);background:linear-gradient(135deg,var(--gold-soft) 0%,var(--surface) 55%);padding:44px 40px;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center}
+.final h2{margin-bottom:10px}
+.final p{color:var(--ink-2);max-width:44ch}
+.final-cta{display:flex;gap:12px}
+footer{border-top:1px solid var(--line-soft);padding:32px 0}
+.foot-b{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:12.5px;color:var(--ink-3)}
+.foot-b a:hover{color:var(--ink-2)}
+
+.rv{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1000px){
+  .plans{grid-template-columns:1fr 1fr}
+  .final{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .plans{grid-template-columns:1fr}
+  table{font-size:13px}
+  thead th,tbody td{padding:12px}
+}
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="index.html"><span class="logo-mark">V</span>VietSoft AI</a>
+    <span class="crumb">/ <b data-i18n="nav.pricing">Bảng giá</b></span>
+    <span class="nav-sp"></span>
+
+    <div class="nav-links">
+      <a href="index.html" data-i18n="nav.home">Trang chủ</a>
+      <a href="san-pham/ngan-studio.html">NGÂN STUDIO</a>
+      <a href="san-pham/thu-ky-ai.html">THƯ KÝ AI</a>
+      <a href="bang-gia.html" style="color:var(--gold)" data-i18n="nav.pricing">Bảng giá</a>
+      <a href="huong-dan/kich-hoat.html" data-i18n="footer.guide">Hướng dẫn kích hoạt</a>
+      <a href="tai-khoan.html" data-i18n="footer.acc">Tài khoản</a>
+    </div>
+
+    <button class="cart-btn" id="cartBtn" type="button" aria-label="Xem giỏ hàng" title="Xem giỏ hàng">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span class="cart-count" style="display:none">0</span>
+    </button>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Đổi giao diện Tối / Sáng" title="Đổi giao diện Tối / Sáng">
+      <span class="theme-icon-dark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+      </span>
+      <span class="theme-icon-light" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </span>
+    </button>
+
+    <div class="lang-switch">
+      <button class="lang-btn active" data-lang="vi" aria-label="Tiếng Việt">VI</button>
+      <button class="lang-btn" data-lang="en" aria-label="English">EN</button>
+    </div>
+
+    <a class="btn btn-line" href="dang-nhap.html" data-i18n="nav.login">Đăng nhập</a>
+
+    <button class="burger" aria-label="Mở menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<header class="head">
+  <div class="wrap">
+    <p class="eyebrow" data-vi="Bảng Giá & Gói Tiết Kiệm" data-en="Pricing & Value Bundles">Bảng Giá & Gói Tiết Kiệm</p>
+    <h1 data-vi="Đầu tư một lần, tối ưu năng suất dài lâu" data-en="Invest Once, Maximize Productivity Long-Term">Đầu tư một lần, tối ưu năng suất dài lâu</h1>
+    <p class="lede" data-vi="Mọi gói đều có bản dùng thử 3 ngày miễn phí. Bạn có thể mua lẻ từng phần mềm hoặc mua Gói Trọn Bộ (Combo) để tiết kiệm thêm 25%." data-en="All plans include a 3-day free trial. Purchase standalone licenses or choose the All-in-One Bundle to save 25%.">Mọi gói đều có bản dùng thử 3 ngày miễn phí. Bạn có thể mua lẻ từng phần mềm hoặc mua Gói Trọn Bộ (Combo) để tiết kiệm thêm 25%.</p>
+  </div>
+</header>
+
+<!-- Gói Combo Trọn Bộ -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2 data-vi="Gói Combo Trọn Bộ (NGÂN STUDIO + THƯ KÝ AI)" data-en="All-in-One Bundle (NGÂN STUDIO + THƯ KÝ AI)"><span class="sp-dot" style="background:var(--good)"></span> Gói Combo Trọn Bộ (NGÂN STUDIO + THƯ KÝ AI)</h2>
+      <p style="color:var(--ink-2);font-size:14.5px" data-vi="Trang bị toàn diện cho doanh nghiệp, xưởng nội dung và nhà quản lý." data-en="Complete productivity toolkit for businesses, creators, and executive teams.">Trang bị toàn diện cho doanh nghiệp, xưởng nội dung và nhà quản lý.</p>
+    </div>
+    <div class="bundle-table rv">
+      <table>
+        <thead>
+          <tr>
+            <th data-vi="Thời hạn gói" data-en="Duration">Thời hạn gói</th>
+            <th data-vi="Bao gồm" data-en="Includes">Bao gồm</th>
+            <th data-vi="Giá Combo" data-en="Bundle Price">Giá Combo</th>
+            <th data-vi="Hành động" data-en="Action">Hành động</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b data-vi="Combo 1 Tháng" data-en="1-Month Bundle">Combo 1 Tháng</b></td>
+            <td data-vi="Bản quyền đầy đủ cả 2 phần mềm (1 máy)" data-en="Full licenses for both tools (1 PC)">Bản quyền đầy đủ cả 2 phần mềm (1 máy)</td>
+            <td class="price-cell"><b>249.000đ</b> <span>298.000đ</span> <span class="save-tag" data-vi="Tiết kiệm 17%" data-en="Save 17%">Tiết kiệm 17%</span></td>
+            <td><a class="btn btn-gold" href="#" data-buy-product="combo" data-buy-plan="combo_1month" data-buy-price="249000" data-buy-prodname="COMBO TRỌN BỘ" data-buy-planname="Combo 1 Tháng" style="min-height:36px;font-size:13px" data-i18n="btn.buy_now">Mua ngay</a></td>
+          </tr>
+          <tr>
+            <td><b data-vi="Combo 6 Tháng" data-en="6-Month Bundle">Combo 6 Tháng</b></td>
+            <td data-vi="Bản quyền đầy đủ cả 2 phần mềm + Hỗ trợ UltraView" data-en="Full licenses for both tools + UltraView support">Bản quyền đầy đủ cả 2 phần mềm + Hỗ trợ UltraView</td>
+            <td class="price-cell"><b>1.299.000đ</b> <span>1.498.000đ</span> <span class="save-tag" data-vi="Tiết kiệm 15%" data-en="Save 15%">Tiết kiệm 15%</span></td>
+            <td><a class="btn btn-gold" href="#" data-buy-product="combo" data-buy-plan="combo_6months" data-buy-price="1299000" data-buy-prodname="COMBO TRỌN BỘ" data-buy-planname="Combo 6 Tháng" style="min-height:36px;font-size:13px" data-i18n="btn.buy_now">Mua ngay</a></td>
+          </tr>
+          <tr>
+            <td><b data-vi="Combo 1 Năm" data-en="1-Year Bundle">Combo 1 Năm</b> <span class="save-tag" data-vi="HOT" data-en="HOT">HOT</span></td>
+            <td data-vi="Toàn bộ tính năng + Telegram Bot + Đồng bộ LAN" data-en="All features + Telegram Bot + LAN Sync">Toàn bộ tính năng + Telegram Bot + Đồng bộ LAN</td>
+            <td class="price-cell"><b>2.499.000đ</b> <span>2.998.000đ</span> <span class="save-tag" data-vi="Tiết kiệm 17%" data-en="Save 17%">Tiết kiệm 17%</span></td>
+            <td><a class="btn btn-gold" href="#" data-buy-product="combo" data-buy-plan="combo_1year" data-buy-price="2499000" data-buy-prodname="COMBO TRỌN BỘ" data-buy-planname="Combo 1 Năm" style="min-height:36px;font-size:13px" data-i18n="btn.buy_now">Mua ngay</a></td>
+          </tr>
+          <tr>
+            <td><b data-vi="Combo Vĩnh Viễn (Trọn đời)" data-en="Lifetime All-in-One">Combo Vĩnh Viễn (Trọn đời)</b></td>
+            <td data-vi="Sở hữu trọn đời cả 2 phần mềm + Toàn bộ cập nhật lớn tương lai" data-en="Lifetime access for both tools + All future major upgrades">Sở hữu trọn đời cả 2 phần mềm + Toàn bộ cập nhật lớn tương lai</td>
+            <td class="price-cell"><b>7.499.000đ</b> <span>8.998.000đ</span> <span class="save-tag" data-vi="Tiết kiệm 17%" data-en="Save 17%">Tiết kiệm 17%</span></td>
+            <td><a class="btn btn-gold" href="#" data-buy-product="combo" data-buy-plan="combo_lifetime" data-buy-price="7499000" data-buy-prodname="COMBO TRỌN BỘ" data-buy-planname="Combo Vĩnh Viễn" style="min-height:36px;font-size:13px" data-i18n="btn.buy_now">Mua ngay</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Bảng giá NGÂN STUDIO -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2><span class="sp-dot" style="background:var(--gold)"></span> NGÂN STUDIO</h2>
+      <p style="color:var(--ink-2);font-size:14.5px" data-vi="Phần mềm sản xuất video AI tự động 7 bước, 5 luồng render song song. Miễn phí dùng thử 03 ngày." data-en="7-step automated AI video production studio with 5 parallel render streams. 3-day free trial.">Phần mềm sản xuất video AI tự động 7 bước, 5 luồng render song song. Miễn phí dùng thử 03 ngày.</p>
+    </div>
+    <div class="plans rv" style="--sp:var(--gold);grid-template-columns:repeat(auto-fit, minmax(210px, 1fr))">
+      <div class="plan">
+        <span class="plan-name" data-vi="1 Tháng" data-en="1 Month">1 Tháng</span>
+        <div class="plan-price"><b class="tnum" data-vi="199.000đ" data-en="199,000 VND">199.000đ</b><em data-vi="/tháng" data-en="/mo">/tháng</em></div>
+        <a class="btn btn-line" href="#" data-buy-product="ngan-studio" data-buy-plan="1month" data-buy-price="199000" data-buy-prodname="NGÂN STUDIO" data-buy-planname="Gói 1 Tháng" data-i18n="btn.buy_now">Mua ngay</a>
+      </div>
+      <div class="plan">
+        <span class="plan-name" data-vi="3 Tháng" data-en="3 Months">3 Tháng</span>
+        <div class="plan-price"><b class="tnum" data-vi="499.000đ" data-en="499,000 VND">499.000đ</b><em data-vi="/3 tháng" data-en="/quarter">/3 tháng</em></div>
+        <span class="plan-was">597.000đ</span>
+        <a class="btn btn-line" href="#" data-buy-product="ngan-studio" data-buy-plan="3months" data-buy-price="499000" data-buy-prodname="NGÂN STUDIO" data-buy-planname="Gói 3 Tháng" data-i18n="btn.buy_now">Mua ngay</a>
+      </div>
+      <div class="plan">
+        <span class="plan-name" data-vi="6 Tháng" data-en="6 Months">6 Tháng</span>
+        <div class="plan-price"><b class="tnum" data-vi="999.000đ" data-en="999,000 VND">999.000đ</b><em data-vi="/6 tháng" data-en="/6 mo">/6 tháng</em></div>
+        <span class="plan-was">1.194.000đ</span>
+        <a class="btn btn-line" href="#" data-buy-product="ngan-studio" data-buy-plan="6months" data-buy-price="999000" data-buy-prodname="NGÂN STUDIO" data-buy-planname="Gói 6 Tháng" data-i18n="btn.buy_now">Mua ngay</a>
+      </div>
+      <div class="plan best">
+        <span class="plan-tag" data-vi="Chọn Nhiều Nhất" data-en="Popular">Chọn Nhiều Nhất</span>
+        <span class="plan-name" data-vi="1 Năm" data-en="1 Year">1 Năm</span>
+        <div class="plan-price"><b class="tnum" data-vi="1.999.000đ" data-en="1,999,000 VND">1.999.000đ</b><em data-vi="/năm" data-en="/yr">/năm</em></div>
+        <span class="plan-was">2.388.000đ</span>
+        <a class="btn btn-gold" href="#" data-buy-product="ngan-studio" data-buy-plan="1year" data-buy-price="1999000" data-buy-prodname="NGÂN STUDIO" data-buy-planname="Gói 1 Năm" data-i18n="btn.buy_now">Mua ngay</a>
+      </div>
+      <div class="plan">
+        <span class="plan-name" data-vi="Vĩnh Viễn" data-en="Lifetime">Vĩnh Viễn</span>
+        <div class="plan-price"><b class="tnum" data-vi="5.999.000đ" data-en="5,999,000 VND">5.999.000đ</b><em data-vi="mua đứt" data-en="one-time">mua đứt</em></div>
+        <a class="btn btn-line" href="#" data-buy-product="ngan-studio" data-buy-plan="lifetime" data-buy-price="5999000" data-buy-prodname="NGÂN STUDIO" data-buy-planname="Gói Vĩnh Viễn" data-i18n="btn.buy_now">Mua ngay</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Bảng giá THƯ KÝ AI -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2><span class="sp-dot" style="background:var(--cyan)"></span> THƯ KÝ AI</h2>
+      <p style="color:var(--ink-2);font-size:14.5px" data-vi="Phần mềm ghi âm, tách người nói và soạn biên bản họp Word tự động. Miễn phí dùng thử 03 ngày." data-en="AI audio recording, speaker separation, and automated Word meeting minutes. 3-day free trial.">Phần mềm ghi âm, tách người nói và soạn biên bản họp Word tự động. Miễn phí dùng thử 03 ngày.</p>
+    </div>
+    <div class="plans rv" style="--sp:var(--cyan);grid-template-columns:repeat(auto-fit, minmax(210px, 1fr))">
+      <div class="plan">
+        <span class="plan-name" data-vi="1 Tháng" data-en="1 Month">1 Tháng</span>
+        <div class="plan-price"><b class="tnum" data-vi="99.000đ" data-en="99,000 VND">99.000đ</b><em data-vi="/tháng" data-en="/mo">/tháng</em></div>
+        <a class="btn btn-line" href="#" data-buy-product="thu-ky-ai" data-buy-plan="thuky_1month" data-buy-price="99000" data-buy-prodname="THƯ KÝ AI" data-buy-planname="Gói 1 Tháng" data-i18n="btn.buy_now">Mua ngay</a>
+      </div>
+      <div class="plan">
+        <span class="plan-name" data-vi="3 Tháng" data-en="3 Months">3 Tháng</span>
+        <div class="plan-price"><b class="tnum" data-vi="299.000đ" data-en="299,000 VND">299.000đ</b><em data-vi="/3 tháng" data-en="/quarter">/3 tháng</em></div>
+        <a class="btn btn-line" href="#" data-buy-product="thu-ky-ai" data-buy-plan="thuky_3months" data-buy-price="299000" data-buy-prodname="THƯ KÝ AI" data-buy-planname="Gói 3 Tháng" data-i18n="btn.buy_now">Mua ngay</a>
+      </div>
+      <div class="plan">
+        <span class="plan-name" data-vi="6 Tháng" data-en="6 Months">6 Tháng</span>
+        <div class="plan-price"><b class="tnum" data-vi="499.000đ" data-en="499,000 VND">499.000đ</b><em data-vi="/6 tháng" data-en="/6 mo">/6 tháng</em></div>
+        <span class="plan-was">594.000đ</span>
+        <a class="btn btn-line" href="#" data-buy-product="thu-ky-ai" data-buy-plan="thuky_6months" data-buy-price="499000" data-buy-prodname="THƯ KÝ AI" data-buy-planname="Gói 6 Tháng" data-i18n="btn.buy_now">Mua ngay</a>
+      </div>
+      <div class="plan best">
+        <span class="plan-tag" data-vi="Chọn Nhiều Nhất" data-en="Most Popular">Chọn Nhiều Nhất</span>
+        <span class="plan-name" data-vi="1 Năm" data-en="1 Year">1 Năm</span>
+        <div class="plan-price"><b class="tnum" data-vi="999.000đ" data-en="999,000 VND">999.000đ</b><em data-vi="/năm" data-en="/yr">/năm</em></div>
+        <span class="plan-was">1.188.000đ</span>
+        <a class="btn btn-gold" href="#" data-buy-product="thu-ky-ai" data-buy-plan="thuky_1year" data-buy-price="999000" data-buy-prodname="THƯ KÝ AI" data-buy-planname="Gói 1 Năm" data-i18n="btn.buy_now">Mua ngay</a>
+      </div>
+      <div class="plan">
+        <span class="plan-name" data-vi="Vĩnh Viễn" data-en="Lifetime">Vĩnh Viễn</span>
+        <div class="plan-price"><b class="tnum" data-vi="2.999.000đ" data-en="2,999,000 VND">2.999.000đ</b><em data-vi="mua đứt" data-en="one-time">mua đứt</em></div>
+        <a class="btn btn-line" href="#" data-buy-product="thu-ky-ai" data-buy-plan="thuky_lifetime" data-buy-price="2999000" data-buy-prodname="THƯ KÝ AI" data-buy-planname="Gói Vĩnh Viễn" data-i18n="btn.buy_now">Mua ngay</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="sec">
+  <div class="wrap">
+    <div class="final rv">
+      <div>
+        <h2 data-vi="Cần báo giá đại lý hoặc mua số lượng lớn?" data-en="Need Wholesale or Enterprise Reseller Quotes?">Cần báo giá đại lý hoặc mua số lượng lớn?</h2>
+        <p data-vi="Chúng tôi có chính sách chiết khấu sỉ từ 3 máy trở lên và hỗ trợ xuất hoá đơn VAT điện tử đầy đủ." data-en="We provide volume discounts for 3+ seats and electronic VAT invoice support for enterprises.">Chúng tôi có chính sách chiết khấu sỉ từ 3 máy trở lên và hỗ trợ xuất hoá đơn VAT điện tử đầy đủ.</p>
+      </div>
+      <div class="final-cta">
+        <a class="btn btn-gold" href="https://zalo.me/0866129355" target="_blank" rel="noopener" data-i18n="btn.contact_zalo">Nhắn tin Zalo (0866.129.355)</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 11. Footer (Techvio 4-Column Structure) -->
+<footer>
+  <div class="wrap foot-grid" style="display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:32px;margin-bottom:32px">
+    <!-- Col 1: About & Logo -->
+    <div class="foot-col">
+      <a class="logo" href="index.html" style="margin-bottom:14px"><span class="logo-mark">V</span>VietSoft AI</a>
+      <p style="font-size:13.5px;color:var(--ink-3);line-height:1.65;margin-bottom:16px" data-i18n="footer.tagline">Nền tảng phần mềm AI cho người Việt. Một tài khoản, nhiều phần mềm, bản quyền vĩnh viễn hoặc theo tháng.</p>
+      <div style="font-size:12.5px;color:var(--ink-3)">© 2026 VietSoft AI · All rights reserved.</div>
+    </div>
+
+    <!-- Col 2: Products -->
+    <div class="foot-col">
+      <h5 style="font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin:0 0 14px" data-i18n="footer.prod_title">Sản phẩm</h5>
+      <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px;font-size:14px;color:var(--ink-2)">
+        <li><a href="san-pham/ngan-studio.html">NGÂN STUDIO (Video AI)</a></li>
+        <li><a href="san-pham/thu-ky-ai.html">THƯ KÝ AI (Biên bản họp)</a></li>
+        <li><a href="bang-gia.html" data-vi="Gói Combo Trọn Bộ" data-en="All-in-One Bundle">Gói Combo Trọn Bộ</a></li>
+        <li><a href="bang-gia.html" data-i18n="nav.pricing">Bảng giá</a></li>
+      </ul>
+    </div>
+
+    <!-- Col 3: Resources & Links -->
+    <div class="foot-col">
+      <h5 style="font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin:0 0 14px" data-i18n="footer.res_title">Tài nguyên</h5>
+      <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:9px;font-size:14px;color:var(--ink-2)">
+        <li><a href="huong-dan/kich-hoat.html" data-i18n="footer.guide">Hướng dẫn kích hoạt</a></li>
+        <li><a href="tai-khoan.html" data-i18n="footer.acc">Tài khoản của tôi</a></li>
+        <li><a href="dang-nhap.html" data-i18n="nav.login">Đăng nhập</a></li>
+        <li><a href="dieu-khoan.html" data-i18n="footer.terms">Điều khoản dịch vụ</a></li>
+        <li><a href="bao-mat.html" data-i18n="footer.privacy">Chính sách bảo mật</a></li>
+        <li><a href="hoan-tien.html" data-i18n="footer.refund">Chính sách hoàn tiền</a></li>
+      </ul>
+    </div>
+
+    <!-- Col 4: Contact Info -->
+    <div class="foot-col">
+      <h5 style="font-family:var(--f-mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin:0 0 14px" data-i18n="footer.support_title">Hỗ trợ & Liên hệ</h5>
+      <div style="font-size:13.5px;color:var(--ink-2);margin-bottom:8px">✉️ nguyhoangchi@gmail.com</div>
+      <div style="font-size:13.5px;color:var(--ink-2);margin-bottom:8px">📞 <a href="tel:0866129355" style="color:var(--gold);font-weight:700;text-decoration:none">Hotline / Zalo: 0866.129.355</a></div>
+      <div style="font-size:13.5px;color:var(--ink-2);margin-bottom:8px">💬 Zalo / UltraView: 8:00 - 22:00</div>
+      <div style="font-size:13.5px;color:var(--ink-2)">👨‍💻 Tác giả & Quản lý: ThS. Hoàng Chí Ngụy</div>
+    </div>
+  </div>
+
+  <div class="wrap foot-b" style="border-top:1px solid var(--line-soft);padding-top:20px">
+    <span data-i18n="footer.copyright">© 2026 VietSoft AI. Phát triển bởi ThS. Hoàng Chí Ngụy. Toàn quyền bảo lưu.</span>
+    <a href="index.html" data-i18n="btn.back_home">Về trang chủ</a>
+  </div>
+</footer>
+
+<!-- Mobile Sticky Action Dock -->
+<div class="dock">
+  <a class="btn btn-line" href="tel:0866129355" data-vi="📞 0866.129.355" data-en="📞 Call">📞 0866.129.355</a>
+  <a class="btn btn-line" href="https://zalo.me/0866129355" target="_blank" rel="noopener" data-vi="💬 Chat Zalo" data-en="💬 Zalo">💬 Chat Zalo</a>
+  <a class="btn btn-gold" href="index.html#cua-hang" data-vi="⚡ Mua ngay" data-en="⚡ Buy Now">⚡ Mua ngay</a>
+</div>
+
+<script src="assets/js/theme.js"></script>
+<script src="assets/js/cart.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/vietsoft.js"></script>
+<script src="assets/js/checkout.js"></script>
+</body>
+</html>
+

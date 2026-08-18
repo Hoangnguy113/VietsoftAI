@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block title %}Bảng giá{% endblock %}
+{% block h1 %}💳 Bảng Giá{% endblock %}
+{% block sub %}Sửa số ngày và giá tiền của từng gói bản quyền{% endblock %}
+{% block body %}
+
+<div class="panel">
+  <h2>Các gói hiện có</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Mã</th><th>Tên gói</th><th>Số ngày</th><th>Giá</th>
+      <th>Thứ tự</th><th>Bật</th><th></th></tr></thead>
+    <tbody>{% for p in plans %}
+      <tr>
+        <td class="mono">{{ p.code }}</td>
+        <td>{{ p.icon }} {{ p.name }}</td>
+        <td>{{ p.days }}</td>
+        <td><b>{{ money(p.price) }}</b></td>
+        <td>{{ p.sort_order }}</td>
+        <td>{% if p.enabled %}<span class="tag t-ok">bật</span>{% else %}<span class="tag t-dim">tắt</span>{% endif %}</td>
+        <td>
+          <details class="act"><summary>⚙ Sửa</summary><div class="box">
+            <form method="post">
+              <input type="hidden" name="act" value="save">
+              <input type="hidden" name="code" value="{{ p.code }}">
+              <label>Tên gói</label><input name="name" value="{{ p.name }}">
+              <div class="grid2">
+                <div><label>Số ngày</label><input name="days" type="number" value="{{ p.days }}"></div>
+                <div><label>Giá (đ)</label><input name="price" type="number" value="{{ p.price }}"></div>
+              </div>
+              <div class="grid3">
+                <div><label>Biểu tượng</label><input name="icon" value="{{ p.icon }}"></div>
+                <div><label>Màu</label><input name="color" value="{{ p.color }}"></div>
+                <div><label>Thứ tự</label><input name="sort_order" type="number" value="{{ p.sort_order }}"></div>
+              </div>
+              <label>Mô tả</label><input name="descr" value="{{ p.descr or '' }}">
+              <label>Trạng thái</label>
+              <select name="enabled">
+                <option value="1" {% if p.enabled %}selected{% endif %}>Bật</option>
+                <option value="0" {% if not p.enabled %}selected{% endif %}>Tắt</option>
+              </select>
+              <button class="btn btn-p" style="margin-top:14px">Lưu</button>
+            </form>
+            <form method="post" style="margin-top:8px"
+                  onsubmit="return confirm('Xoá gói {{ p.code }}?')">
+              <input type="hidden" name="act" value="delete">
+              <input type="hidden" name="code" value="{{ p.code }}">
+              <button class="btn btn-s btn-d">Xoá gói này</button>
+            </form>
+          </div></details>
+        </td>
+      </tr>
+    {% endfor %}</tbody>
+  </table></div>
+</div>
+
+<div class="panel" style="max-width:640px">
+  <h2>Thêm gói mới</h2>
+  <form method="post">
+    <input type="hidden" name="act" value="save">
+    <div class="grid2">
+      <div><label>Mã gói (không dấu, không cách) *</label><input name="code" required placeholder="month30"></div>
+      <div><label>Tên gói *</label><input name="name" required placeholder="Gói 30 Ngày"></div>
+    </div>
+    <div class="grid3">
+      <div><label>Số ngày</label><input name="days" type="number" value="30"></div>
+      <div><label>Giá (đ)</label><input name="price" type="number" value="0"></div>
+      <div><label>Thứ tự</label><input name="sort_order" type="number" value="0"></div>
+    </div>
+    <input type="hidden" name="enabled" value="1">
+    <button class="btn btn-p" style="margin-top:16px">Thêm gói</button>
+  </form>
+</div>
+
+<div class="panel">
+  <form method="post" onsubmit="return confirm('Khôi phục bảng giá mặc định? Các gói tự thêm sẽ giữ nguyên.')">
+    <input type="hidden" name="act" value="reset">
+    <button class="btn">↺ Khôi phục bảng giá mặc định</button>
+  </form>
+</div>
+{% endblock %}

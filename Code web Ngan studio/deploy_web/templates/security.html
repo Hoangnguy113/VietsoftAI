@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}Bảo mật{% endblock %}
+{% block h1 %}🛡️ Bảo Mật{% endblock %}
+{% block sub %}Cấu hình chống chia sẻ tài khoản và danh sách thiết bị cũ{% endblock %}
+{% block body %}
+
+<div class="cards">
+  <div class="card"><div class="lbl">Nhịp điểm danh</div><div class="val sm">{{ cfg.HEARTBEAT_SECONDS }} giây</div></div>
+  <div class="card"><div class="lbl">Hết hiệu lực sau</div><div class="val sm">{{ cfg.SESSION_TIMEOUT }} giây</div></div>
+  <div class="card {{ 'c-ok' if cfg.ASK_BEFORE_KICK else 'c-warn' }}">
+    <div class="lbl">Khi máy 2 đăng nhập</div>
+    <div class="val sm">{{ 'Hỏi xác nhận' if cfg.ASK_BEFORE_KICK else 'Đá luôn' }}</div></div>
+  <div class="card {{ 'c-ok' if cfg.EMERGENCY_ENABLED else 'c-danger' }}">
+    <div class="lbl">Chế độ khẩn cấp</div>
+    <div class="val sm">{{ (cfg.EMERGENCY_HOURS ~ ' giờ') if cfg.EMERGENCY_ENABLED else 'Tắt' }}</div></div>
+</div>
+
+<div class="note">
+  <b>Đã bỏ khoá theo mã máy.</b> Bản quyền giờ khoá theo <b>phiên làm việc</b>:
+  một tài khoản dùng được ở vô hạn máy nhưng không được cùng lúc.
+  Muốn đổi các thông số trên, đặt biến môi trường trong cPanel
+  (Setup Python App → Environment variables): <span class="mono">NGAN_HEARTBEAT_SECONDS</span>,
+  <span class="mono">NGAN_SESSION_TIMEOUT</span>, <span class="mono">NGAN_ASK_BEFORE_KICK</span>.
+</div>
+
+{% if sharing %}
+<div class="panel">
+  <h2>⚠️ Tài khoản dùng trên nhiều máy (24 giờ qua)</h2>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Tài khoản</th><th>Số máy</th><th>Số IP</th><th>Lượt đăng nhập</th></tr></thead>
+    <tbody>{% for r in sharing %}
+      <tr><td><b>{{ r.username }}</b></td>
+        <td><span class="tag {{ 't-danger' if r.machines >= 5 else 't-warn' }}">{{ r.machines }}</span></td>
+        <td>{{ r.ips }}</td><td>{{ r.logins }}</td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+</div>
+{% endif %}
+
+<div class="panel">
+  <h2>Thiết bị đã ghi nhận (dữ liệu cũ từ thời khoá mã máy)</h2>
+  {% if devices %}
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Tài khoản</th><th>Tên máy</th><th>Mã máy</th><th>Lần đầu</th>
+      <th>Gần nhất</th><th>Lượt</th><th></th></tr></thead>
+    <tbody>{% for d in devices %}
+      <tr>
+        <td><b>{{ d.username }}</b></td>
+        <td>{{ d.machine or '—' }}</td>
+        <td class="mono">{{ (d.hwid or '')[:20] }}</td>
+        <td style="font-size:13px">{{ d.first_seen }}</td>
+        <td style="font-size:13px">{{ d.last_seen }}</td>
+        <td>{{ d.login_count }}</td>
+        <td>
+          <form method="post" class="inline">
+            <input type="hidden" name="act" value="remove_device">
+            <input type="hidden" name="id" value="{{ d.id }}">
+            <button class="btn btn-s btn-d">Xoá</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% else %}<div class="empty">Chưa có thiết bị nào được ghi nhận.</div>{% endif %}
+</div>
+{% endblock %}

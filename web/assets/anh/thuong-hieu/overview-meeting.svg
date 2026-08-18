@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgOvM" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B131E"/>
+      <stop offset="100%" stop-color="#06090E"/>
+    </linearGradient>
+    <linearGradient id="cyanOvM" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7EE787"/>
+      <stop offset="50%" stop-color="#4FD1D9"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="400" rx="14" fill="url(#bgOvM)" stroke="#1F2D3D" stroke-width="1.5"/>
+
+  <!-- Left: Meeting Transcription & Word Paper -->
+  <g transform="translate(20, 20)">
+    <rect width="320" height="360" rx="8" fill="#0D1622" stroke="#1C2B3C"/>
+
+    <!-- Waveform Box -->
+    <g transform="translate(14, 14)">
+      <rect width="292" height="52" rx="6" fill="#081019"/>
+      <g fill="url(#cyanOvM)">
+        <rect x="10" y="20" width="4" height="16" rx="2"/>
+        <rect x="20" y="10" width="4" height="34" rx="2"/>
+        <rect x="30" y="4" width="4" height="44" rx="2"/>
+        <rect x="40" y="14" width="4" height="26" rx="2"/>
+        <rect x="50" y="8" width="4" height="38" rx="2"/>
+        <rect x="60" y="18" width="4" height="18" rx="2"/>
+        <rect x="70" y="6" width="4" height="42" rx="2"/>
+        <rect x="80" y="14" width="4" height="28" rx="2"/>
+        <rect x="90" y="10" width="4" height="34" rx="2"/>
+        <rect x="100" y="4" width="4" height="44" rx="2"/>
+        <rect x="110" y="12" width="4" height="30" rx="2"/>
+        <rect x="120" y="18" width="4" height="18" rx="2"/>
+        <rect x="130" y="8" width="4" height="38" rx="2"/>
+        <rect x="140" y="6" width="4" height="42" rx="2"/>
+        <rect x="150" y="16" width="4" height="22" rx="2"/>
+        <rect x="160" y="10" width="4" height="34" rx="2"/>
+        <rect x="170" y="4" width="4" height="44" rx="2"/>
+        <rect x="180" y="14" width="4" height="26" rx="2"/>
+        <rect x="190" y="18" width="4" height="18" rx="2"/>
+        <rect x="200" y="10" width="4" height="34" rx="2"/>
+        <rect x="210" y="20" width="4" height="14" rx="2"/>
+        <rect x="220" y="8" width="4" height="38" rx="2"/>
+        <rect x="230" y="14" width="4" height="28" rx="2"/>
+        <rect x="240" y="6" width="4" height="42" rx="2"/>
+        <rect x="250" y="18" width="4" height="18" rx="2"/>
+        <rect x="260" y="12" width="4" height="30" rx="2"/>
+        <rect x="270" y="16" width="4" height="22" rx="2"/>
+      </g>
+    </g>
+
+    <!-- Diarization Cards -->
+    <g transform="translate(14, 76)">
+      <rect width="292" height="60" rx="6" fill="#131F2E" stroke="#223348"/>
+      <circle cx="18" cy="18" r="9" fill="#4FD1D9"/>
+      <text x="14" y="22" fill="#061822" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="800">S1</text>
+      <text x="34" y="20" fill="#4FD1D9" font-family="sans-serif" font-size="10.5" font-weight="700">Chủ tọa: ThS. Hoàng Chí Ngụy</text>
+      <text x="14" y="42" fill="#FFFFFF" font-family="sans-serif" font-size="10">"Thông qua kế hoạch biên chế và chuyển đổi số..."</text>
+    </g>
+
+    <g transform="translate(14, 146)">
+      <rect width="292" height="60" rx="6" fill="#131F2E" stroke="#223348"/>
+      <circle cx="18" cy="18" r="9" fill="#E8B54B"/>
+      <text x="14" y="22" fill="#14100A" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="800">S2</text>
+      <text x="34" y="20" fill="#E8B54B" font-family="sans-serif" font-size="10.5" font-weight="700">Thư ký: Nguyễn Thu Trang</text>
+      <text x="14" y="42" fill="#FFFFFF" font-family="sans-serif" font-size="10">"Đã lập xong biên bản Word chuẩn thể thức..."</text>
+    </g>
+
+    <!-- Document Export Action -->
+    <g transform="translate(14, 218)">
+      <rect width="292" height="128" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+      <text x="16" y="24" fill="#0F172A" font-family="sans-serif" font-size="10" font-weight="800">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</text>
+      <text x="60" y="38" fill="#475569" font-family="sans-serif" font-size="8.5">Độc lập - Tự do - Hạnh phúc</text>
+      <line x1="60" y1="42" x2="160" y2="42" stroke="#94A3B8" stroke-width="0.8"/>
+      <text x="50" y="62" fill="#0F172A" font-family="sans-serif" font-size="10.5" font-weight="800">BIÊN BẢN CUỘC HỌP</text>
+      <text x="16" y="80" fill="#334155" font-family="sans-serif" font-size="8.5">• Thời gian: 08:30 · Chủ tọa: ThS. Hoàng Chí Ngụy</text>
+      <rect x="16" y="92" width="260" height="24" rx="4" fill="#4FD1D9"/>
+      <text x="60" y="108" fill="#061822" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="800">📥 XUẤT FILE WORD (.DOCX)</text>
+    </g>
+  </g>
+
+  <!-- Right: Technical Capabilities -->
+  <g transform="translate(356, 20)">
+    <rect width="224" height="360" rx="8" fill="#0F1724" stroke="#1F2D3D"/>
+    
+    <text x="14" y="32" fill="#4FD1D9" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">TÍNH NĂNG NỔI BẬT</text>
+
+    <g transform="translate(14, 46)">
+      <text x="0" y="14" fill="#FFFFFF" font-family="sans-serif" font-size="10" font-weight="700">1. Thu âm kép Micro &amp; Zoom</text>
+      <text x="0" y="28" fill="#94A3B8" font-family="sans-serif" font-size="9">Ghi âm phòng họp + Online</text>
+
+      <text x="0" y="52" fill="#FFFFFF" font-family="sans-serif" font-size="10" font-weight="700">2. Tách người nói 98%</text>
+      <text x="0" y="66" fill="#94A3B8" font-family="sans-serif" font-size="9">Phân vai &amp; đổi tên 1-click</text>
+
+      <text x="0" y="90" fill="#FFFFFF" font-family="sans-serif" font-size="10" font-weight="700">3. 4 Mẫu biên bản Word</text>
+      <text x="0" y="104" fill="#94A3B8" font-family="sans-serif" font-size="9">Chuẩn Nghị định 30 cơ quan</text>
+
+      <text x="0" y="128" fill="#FFFFFF" font-family="sans-serif" font-size="10" font-weight="700">4. Bảo mật Local First</text>
+      <text x="0" y="142" fill="#94A3B8" font-family="sans-serif" font-size="9">Chạy 100% Offline trên máy</text>
+
+      <text x="0" y="166" fill="#FFFFFF" font-family="sans-serif" font-size="10" font-weight="700">5. 4 Công nghệ ASR &amp; LLM</text>
+      <text x="0" y="180" fill="#94A3B8" font-family="sans-serif" font-size="9">Whisper.cpp, Gemini, Claude</text>
+
+      <g transform="translate(0, 205)">
+        <rect width="196" height="42" rx="6" fill="#132B32" stroke="#4FD1D9"/>
+        <text x="10" y="18" fill="#57C98A" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="800">✓ TIẾT KIỆM 90%</text>
+        <text x="10" y="32" fill="#94A3B8" font-family="sans-serif" font-size="8.5">1 Giờ họp = 5 phút biên bản</text>
+      </g>
+    </g>
+  </g>
+</svg>

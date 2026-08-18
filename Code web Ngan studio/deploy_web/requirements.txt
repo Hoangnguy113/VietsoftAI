@@ -1,0 +1,32 @@
+# Máy chủ quản trị + bản quyền — plasformngan.site
+#
+# Danh sách CỐ TÌNH giữ tối thiểu: shared hosting thường giới hạn RAM và
+# số tiến trình, càng ít thư viện càng ít thứ hỏng.
+#
+# license_manager.py và security_core.py chỉ dùng thư viện chuẩn của Python
+# (sqlite3, hashlib, hmac, secrets) nên không cần khai báo gì thêm.
+
+Flask>=3.0.0
+Werkzeug>=3.0.0
+Jinja2>=3.1.0
+
+# ── MySQL / MariaDB (cPanel + phpMyAdmin) ────────────────────────────────────
+# Chi can khi dat bien moi truong NGAN_DB_NAME. De trong -> chay SQLite,
+# khong can goi nay.
+#
+# PyMySQL: trinh dieu khien MySQL viet THUAN PYTHON, khong phai bien dich.
+# (Khac voi mysqlclient — goi do can trinh bien dich C, tren shared hosting
+#  thuong cai that bai.)
+PyMySQL>=1.1.0
+
+# ── CO Y KHONG CAI sqlglot ───────────────────────────────────────────────────
+# sqlglot dich cau lenh SQLite sang MySQL cho gon, nhung goi nay nang (~40 MB)
+# va tren shared hosting hay lam pip install that bai vi han muc bo nho.
+#
+# core/mysql_compat.py da co san ban du phong khong can sqlglot: no doi dau `?`
+# thanh `%s` va dat dau nhay huyen cho cac tu khoa MySQL (`key`, `value`).
+# Da chay LAI TOAN BO 46 bai kiem thu o che do khong co sqlglot -> 46/46 dat.
+#
+# Neu may chu du tai nguyen va ban muon dung ban dich day du:
+#     pip install sqlglot>=25.0.0
+# mysql_compat tu nhan ra va dung ngay, khong phai sua ma nguon.

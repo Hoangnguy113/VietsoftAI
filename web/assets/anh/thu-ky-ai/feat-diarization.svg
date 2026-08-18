@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgTk2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B131E"/>
+      <stop offset="100%" stop-color="#06090E"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="400" rx="14" fill="url(#bgTk2)" stroke="#1F2D3D" stroke-width="1.5"/>
+
+  <!-- Top Bar -->
+  <path d="M 0,14 Q 0,0 14,0 L 586,0 Q 600,0 600,14 L 600,38 L 0,38 Z" fill="#111B29"/>
+  <circle cx="20" cy="19" r="5" fill="#EF4444"/>
+  <circle cx="36" cy="19" r="5" fill="#F59E0B"/>
+  <circle cx="52" cy="19" r="5" fill="#10B981"/>
+  <text x="75" y="24" fill="#4FD1D9" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">SPEAKER DIARIZATION 98% — PHÂN TÁCH &amp; ĐỔI TÊN NGƯỜI NÓI</text>
+  <rect x="495" y="10" width="90" height="18" rx="9" fill="#132B32" stroke="#4FD1D9" stroke-width="1"/>
+  <text x="507" y="23" fill="#4FD1D9" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700">98% CHUẨN</text>
+
+  <!-- Container -->
+  <g transform="translate(20, 50)">
+    <rect width="560" height="330" rx="8" fill="#0D1622" stroke="#1C2B3C"/>
+
+    <!-- Left: Timeline with Speakers -->
+    <g transform="translate(16, 16)">
+      <rect width="320" height="298" rx="6" fill="#131F2E" stroke="#223348"/>
+      <text x="12" y="24" fill="#4FD1D9" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700">DÒNG THỜI GIAN PHÁT BIỂU TỰ ĐỘNG</text>
+
+      <!-- Speaker 1 Item -->
+      <g transform="translate(12, 36)">
+        <rect width="296" height="74" rx="6" fill="#172638" stroke="#283E58"/>
+        <circle cx="18" cy="18" r="9" fill="#4FD1D9"/>
+        <text x="14" y="22" fill="#071822" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="800">S1</text>
+        <text x="34" y="20" fill="#4FD1D9" font-family="sans-serif" font-size="11" font-weight="700">ThS. Hoàng Chí Ngụy (Chủ tọa)</text>
+        <text x="235" y="20" fill="#94A3B8" font-family="'JetBrains Mono', monospace" font-size="9">00:00 - 05:20</text>
+        <text x="12" y="42" fill="#FFFFFF" font-family="sans-serif" font-size="10.5">"Đề nghị các phòng ban hoàn thiện phương án chuyển đổi số..."</text>
+        <rect x="12" y="52" width="90" height="14" rx="3" fill="#0E4438"/>
+        <text x="16" y="63" fill="#57C98A" font-family="'JetBrains Mono', monospace" font-size="8.5">✓ 1-Click Đổi tên</text>
+      </g>
+
+      <!-- Speaker 2 Item -->
+      <g transform="translate(12, 118)">
+        <rect width="296" height="74" rx="6" fill="#172638" stroke="#283E58"/>
+        <circle cx="18" cy="18" r="9" fill="#E8B54B"/>
+        <text x="14" y="22" fill="#14100A" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="800">S2</text>
+        <text x="34" y="20" fill="#E8B54B" font-family="sans-serif" font-size="11" font-weight="700">Nguyễn Thu Trang (Kế toán trưởng)</text>
+        <text x="235" y="20" fill="#94A3B8" font-family="'JetBrains Mono', monospace" font-size="9">05:22 - 08:45</text>
+        <text x="12" y="42" fill="#FFFFFF" font-family="sans-serif" font-size="10.5">"Ngân sách quý 3 đã được bố trí đầy đủ cho các hạng mục AI..."</text>
+        <rect x="12" y="52" width="90" height="14" rx="3" fill="#0E4438"/>
+        <text x="16" y="63" fill="#57C98A" font-family="'JetBrains Mono', monospace" font-size="8.5">✓ 1-Click Đổi tên</text>
+      </g>
+
+      <!-- Speaker 3 Item -->
+      <g transform="translate(12, 200)">
+        <rect width="296" height="84" rx="6" fill="#172638" stroke="#283E58"/>
+        <circle cx="18" cy="18" r="9" fill="#10B981"/>
+        <text x="14" y="22" fill="#041A11" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="800">S3</text>
+        <text x="34" y="20" fill="#10B981" font-family="sans-serif" font-size="11" font-weight="700">Trần Văn Nam (Giám đốc kỹ thuật)</text>
+        <text x="235" y="20" fill="#94A3B8" font-family="'JetBrains Mono', monospace" font-size="9">08:47 - 12:10</text>
+        <text x="12" y="42" fill="#FFFFFF" font-family="sans-serif" font-size="10.5">"Hệ thống Whisper.cpp chạy offline đã sẵn sàng triển khai..."</text>
+        <rect x="12" y="54" width="90" height="14" rx="3" fill="#0E4438"/>
+        <text x="16" y="65" fill="#57C98A" font-family="'JetBrains Mono', monospace" font-size="8.5">✓ 1-Click Đổi tên</text>
+      </g>
+    </g>
+
+    <!-- Right: Speaking Time Statistics -->
+    <g transform="translate(348, 16)">
+      <rect width="196" height="298" rx="6" fill="#131F2E" stroke="#223348"/>
+      <text x="12" y="24" fill="#4FD1D9" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">THỜI LƯỢNG PHÁT BIỂU</text>
+
+      <!-- Chart visualizer -->
+      <g transform="translate(12, 40)">
+        <text x="0" y="14" fill="#FFFFFF" font-family="sans-serif" font-size="10">Hoàng Chí Ngụy (55%)</text>
+        <rect x="0" y="22" width="172" height="12" rx="3" fill="#1C2B3C"/>
+        <rect x="0" y="22" width="95" height="12" rx="3" fill="#4FD1D9"/>
+
+        <text x="0" y="56" fill="#FFFFFF" font-family="sans-serif" font-size="10">Thu Trang (25%)</text>
+        <rect x="0" y="64" width="172" height="12" rx="3" fill="#1C2B3C"/>
+        <rect x="0" y="64" width="43" height="12" rx="3" fill="#E8B54B"/>
+
+        <text x="0" y="98" fill="#FFFFFF" font-family="sans-serif" font-size="10">Văn Nam (20%)</text>
+        <rect x="0" y="106" width="172" height="12" rx="3" fill="#1C2B3C"/>
+        <rect x="0" y="106" width="34" height="12" rx="3" fill="#10B981"/>
+      </g>
+
+      <g transform="translate(12, 180)">
+        <rect width="172" height="104" rx="6" fill="#0B131E" stroke="#24374D"/>
+        <text x="10" y="20" fill="#FDE68A" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700">TÍNH NĂNG ĐỘC QUYỀN:</text>
+        <text x="10" y="40" fill="#FFFFFF" font-family="sans-serif" font-size="9">• Tách tới 10 người nói</text>
+        <text x="10" y="58" fill="#FFFFFF" font-family="sans-serif" font-size="9">• Nhớ giọng đại biểu cũ</text>
+        <text x="10" y="76" fill="#FFFFFF" font-family="sans-serif" font-size="9">• Trộn giọng không bị lẫn</text>
+        <text x="10" y="94" fill="#57C98A" font-family="'JetBrains Mono', monospace" font-size="8.5">✓ Tự động hóa 100%</text>
+      </g>
+    </g>
+  </g>
+</svg>

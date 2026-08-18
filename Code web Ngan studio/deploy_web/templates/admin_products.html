@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}Quản lý Sản phẩm VietSoft AI{% endblock %}
+{% block h1 %}📦 Danh Mục Sản Phẩm (VietSoft AI){% endblock %}
+{% block sub %}Quản lý danh mục các phần mềm trong hệ sinh thái đa sản phẩm VietSoft AI.{% endblock %}
+
+{% block body %}
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;">
+  <div style="font-size:14px;color:#94a3b8;">
+    Hệ thống đang quản lý <b>{{ products|length }}</b> sản phẩm.
+  </div>
+  <button class="btn btn-primary" onclick="document.getElementById('modal-add-product').style.display='flex'">
+    ➕ Thêm Sản Phẩm Mới
+  </button>
+</div>
+
+<div class="card" style="padding:0;overflow:hidden;">
+  <table class="table" style="margin:0;width:100%;">
+    <thead>
+      <tr>
+        <th>Mã SP</th>
+        <th>Tên sản phẩm</th>
+        <th>Danh mục</th>
+        <th>Màu đại diện</th>
+        <th>Số gói giá</th>
+        <th>Trạng thái</th>
+        <th>Thao tác</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for p in products %}
+      <tr>
+        <td><code>{{ p.product_code }}</code></td>
+        <td><b style="color:{{ p.mau_nhan_dien }};">{{ p.ten }}</b></td>
+        <td>{{ p.danh_muc }}</td>
+        <td>
+          <span style="display:inline-block;width:16px;height:16px;background:{{ p.mau_nhan_dien }};border-radius:4px;vertical-align:middle;margin-right:6px;"></span>
+          <code>{{ p.mau_nhan_dien }}</code>
+        </td>
+        <td><b>{{ p.plan_count }}</b> gói</td>
+        <td>
+          {% if p.trang_thai == 'dang_ban' %}
+            <span class="badge" style="background:#059669;color:#fff;">Đang bán</span>
+          {% elif p.trang_thai == 'tam_an' %}
+            <span class="badge" style="background:#64748b;color:#fff;">Tạm ẩn</span>
+          {% else %}
+            <span class="badge" style="background:#d97706;color:#fff;">Sắp ra mắt</span>
+          {% endif %}
+        </td>
+        <td>
+          <a class="btn btn-sm" href="{{ url_for('page_plans') }}?product={{ p.product_code }}">Xem gói giá</a>
+        </td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="7" style="text-align:center;padding:28px;color:#64748b;">
+          Chưa có sản phẩm nào được tạo.
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- Modal thêm sản phẩm -->
+<div id="modal-add-product" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:999;align-items:center;justify-content:center;">
+  <div style="background:#1a1b34;border:1px solid #33355e;border-radius:12px;width:100%;max-width:500px;padding:24px;color:#e2e8f0;">
+    <h3 style="margin:0 0 16px;color:#f8fafc;">Thêm sản phẩm mới</h3>
+    <form method="post" action="{{ url_for('page_admin_products') }}">
+      <div style="margin-bottom:14px;">
+        <label style="display:block;font-size:13px;margin-bottom:6px;color:#94a3b8;">Mã sản phẩm (slug)</label>
+        <input type="text" name="product_code" required placeholder="vd: thu-ky-ai, ngan-studio" class="input" style="width:100%;box-sizing:border-box;">
+      </div>
+      <div style="margin-bottom:14px;">
+        <label style="display:block;font-size:13px;margin-bottom:6px;color:#94a3b8;">Tên hiển thị</label>
+        <input type="text" name="ten" required placeholder="vd: THƯ KÝ AI" class="input" style="width:100%;box-sizing:border-box;">
+      </div>
+      <div style="margin-bottom:14px;">
+        <label style="display:block;font-size:13px;margin-bottom:6px;color:#94a3b8;">Danh mục</label>
+        <input type="text" name="danh_muc" value="Phần mềm AI" class="input" style="width:100%;box-sizing:border-box;">
+      </div>
+      <div style="margin-bottom:14px;">
+        <label style="display:block;font-size:13px;margin-bottom:6px;color:#94a3b8;">Màu nhận diện (Hex code)</label>
+        <input type="text" name="mau_nhan_dien" value="#4FD1D9" class="input" style="width:100%;box-sizing:border-box;">
+      </div>
+      <div style="margin-bottom:20px;">
+        <label style="display:block;font-size:13px;margin-bottom:6px;color:#94a3b8;">Trạng thái</label>
+        <select name="trang_thai" class="input" style="width:100%;box-sizing:border-box;">
+          <option value="dang_ban">Đang bán</option>
+          <option value="tam_an">Tạm ẩn</option>
+          <option value="sap_ra_mat">Sắp ra mắt</option>
+        </select>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;">
+        <button type="button" class="btn btn-secondary" onclick="document.getElementById('modal-add-product').style.display='none'">Đóng</button>
+        <button type="submit" class="btn btn-primary">Lưu sản phẩm</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

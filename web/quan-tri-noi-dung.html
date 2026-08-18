@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quản Trị Nội Dung & Hình Ảnh — VietSoft AI</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="assets/css/vietsoft.css">
+<style>
+  body{background:var(--void);color:var(--ink);font-family:var(--f-sans);margin:0}
+  .admin-wrap{max-width:1200px;margin:0 auto;padding:24px}
+  .admin-banner{background:linear-gradient(135deg,rgba(232,181,75,.12),rgba(79,209,217,.08));border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:28px;display:flex;align-items:center;gap:16px}
+  .admin-banner-icon{font-size:32px}
+  .admin-banner h1{font-size:22px;font-weight:800;margin:0 0 4px}
+  .admin-banner p{font-size:14px;color:var(--ink-2);margin:0}
+
+  .admin-nav{position:sticky;top:0;z-index:60;background:rgba(8,9,11,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:0 24px}
+  .admin-nav-in{display:flex;align-items:center;gap:20px;height:56px;max-width:1200px;margin:0 auto}
+  .admin-nav .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;color:var(--ink);text-decoration:none}
+  .admin-nav .logo-mark{width:30px;height:30px;border-radius:7px;background:linear-gradient(145deg,var(--gold),#C9922F);display:grid;place-items:center;color:#14100A;font-family:monospace;font-size:13px;font-weight:800}
+  .admin-nav-links{display:flex;gap:16px;font-size:13.5px;font-weight:600;color:var(--ink-2);margin-left:auto}
+  .admin-nav-links a{transition:color .18s;padding:4px 0;text-decoration:none;color:var(--ink-2)}
+  .admin-nav-links a:hover,.admin-nav-links a.active{color:var(--gold)}
+
+  .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:5px}
+  .tab{padding:9px 16px;border-radius:8px;border:none;background:transparent;color:var(--ink-2);font-size:13px;font-weight:700;cursor:pointer;transition:all .18s;font-family:inherit;display:flex;align-items:center;gap:6px}
+  .tab:hover{background:var(--surface-2);color:var(--ink)}
+  .tab.active{background:var(--gold);color:#14100A}
+  .section{display:none}
+  .section.active{display:block}
+
+  .cms-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;margin-bottom:20px;box-shadow:0 4px 20px rgba(0,0,0,.3)}
+  .cms-card h2{font-size:17px;font-weight:800;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+  .cms-card .card-desc{font-size:12.5px;color:var(--ink-3);margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .field-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+  .field-grid .wide{grid-column:1/-1}
+  .field label{display:block;font-size:12px;font-weight:700;color:var(--ink-2);margin-bottom:5px;text-transform:uppercase;letter-spacing:.3px}
+  .field input,.field textarea{width:100%;box-sizing:border-box;background:var(--void);border:1px solid var(--line);border-radius:8px;padding:10px 14px;color:var(--ink);font-size:13.5px;font-family:inherit;transition:border-color .2s}
+  .field input:focus,.field textarea:focus{border-color:var(--gold);outline:none}
+  .save-row{display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+  .save-row .hint{font-size:11.5px;color:var(--ink-3)}
+
+  .btn-save{background:var(--gold);color:#14100A;border:none;padding:10px 24px;border-radius:8px;font-weight:700;font-size:13.5px;cursor:pointer;font-family:inherit;transition:all .2s}
+  .btn-save:hover{background:#F3C466;transform:translateY(-1px);box-shadow:0 6px 20px rgba(232,181,75,.25)}
+  .btn-sec{background:var(--surface-2);color:var(--ink);border:1px solid var(--line);padding:9px 20px;border-radius:8px;font-weight:600;font-size:13px;cursor:pointer;font-family:inherit;transition:all .2s}
+  .btn-sec:hover{border-color:var(--ink-3);background:var(--surface-3)}
+
+  .media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+  .media-item{background:var(--void);border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:border-color .2s}
+  .media-item:hover{border-color:var(--gold)}
+  .media-preview{width:100%;aspect-ratio:16/10;background:var(--surface-2);display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .media-preview img{width:100%;height:100%;object-fit:cover}
+  .media-body{padding:14px}
+  .media-body .media-label{font-size:11.5px;font-weight:700;color:var(--ink-2);text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px}
+  .media-body input{width:100%;box-sizing:border-box;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:8px 10px;color:var(--ink);font-size:12px;font-family:inherit}
+  .media-body input:focus{border-color:var(--gold);outline:none}
+  .media-body .media-hint{font-size:10.5px;color:var(--ink-3);margin-top:4px}
+
+  .toast{position:fixed;top:20px;right:20px;padding:14px 22px;border-radius:10px;font-size:13.5px;font-weight:600;z-index:999;transform:translateX(120%);transition:transform .35s cubic-bezier(.22,.61,.36,1);pointer-events:none}
+  .toast.show{transform:translateX(0)}
+  .toast.ok{background:rgba(87,201,138,.95);color:#0a1a10}
+  .toast.err{background:rgba(242,107,98,.95);color:#1a0a0a}
+
+  @media(max-width:768px){.admin-nav-links{display:none}.field-grid,.media-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav class="admin-nav">
+  <div class="admin-nav-in">
+    <a href="index.html" class="logo">
+      <span class="logo-mark">VS</span>
+      <span>VietSoft AI</span>
+    </a>
+    <div class="admin-nav-links">
+      <a href="index.html">Trang chủ</a>
+      <a href="bang-gia.html">Bảng giá</a>
+      <a href="tai-khoan.html">Tài khoản</a>
+      <a href="quan-tri-noi-dung.html" class="active">🌐 Quản trị nội dung</a>
+      <a href="bao-cao-doanh-thu.html">📈 Báo cáo doanh thu</a>
+      <a href="dang-nhap.html">Đăng xuất</a>
+    </div>
+  </div>
+</nav>
+
+<div class="admin-wrap">
+  <div class="admin-banner">
+    <span class="admin-banner-icon">🌐</span>
+    <div>
+      <h1>Quản Trị Nội Dung & Hình Ảnh Website (CMS)</h1>
+      <p>Thay đổi tiêu đề, mô tả, số liệu thống kê, hình ảnh và chính sách. Cập nhật tức thì vào CSDL và đồng bộ API.</p>
+    </div>
+  </div>
+
+  <div class="tabs" id="cmsTabs">
+    <button class="tab active" data-tab="trangchu">🏠 Trang Chủ</button>
+    <button class="tab" data-tab="ngan">🎬 NGÂN STUDIO</button>
+    <button class="tab" data-tab="thuky">🎙️ THƯ KÝ AI</button>
+    <button class="tab" data-tab="taikhoan">👥 Quản Lý Tài Khoản</button>
+    <button class="tab" data-tab="media">🖼️ Media Hub</button>
+    <button class="tab" data-tab="lienhe">🏦 Liên Hệ & Thanh Toán</button>
+    <button class="tab" data-tab="phaply">⚖️ Pháp Lý</button>
+  </div>
+
+  <!-- TAB: Trang Chủ -->
+  <div class="section active" id="sec_trangchu">
+    <div class="cms-card">
+      <h2>🏠 Nội Dung Trang Chủ Storefront</h2>
+      <div class="card-desc">Tiêu đề hero, mô tả, số liệu thống kê và thông tin tác giả hiển thị trên trang chính.</div>
+      <div class="field-grid">
+        <div class="field"><label>Dòng nhãn trên Hero</label><input id="store_hero_eyebrow" value="NỀN TẢNG PHẦN MỀM AI CỦA NGƯỜI VIỆT"></div>
+        <div class="field"><label>Tiêu đề chính (H1)</label><input id="store_hero_title" value="Phần mềm AI chạy trên máy của bạn, bản quyền là của bạn."></div>
+        <div class="field wide"><label>Đoạn dẫn giải pháp</label><textarea id="store_hero_desc" rows="3">Một tài khoản dùng cho mọi phần mềm. Kích hoạt bằng mã máy, không tính phí theo phút.</textarea></div>
+        <div class="field"><label>Số liệu: License đã cấp</label><input id="store_stats_licenses" value="1.284+"></div>
+        <div class="field"><label>Số liệu: Phần mềm đang bán</label><input id="store_stats_apps" value="2"></div>
+        <div class="field"><label>Thời gian cấp tài khoản</label><input id="store_stats_time" value="5 phút"></div>
+        <div class="field"><label>Cam kết hoàn tiền</label><input id="store_stats_guarantee" value="7 ngày"></div>
+        <div class="field"><label>Tên tác giả</label><input id="store_author_name" value="ThS. Hoàng Chí Ngụy"></div>
+        <div class="field"><label>Chức danh tác giả</label><input id="store_author_title" value="Tác Giả & Kiến Trúc Sư Trưởng AI"></div>
+        <div class="field wide"><label>Mô tả tác giả</label><textarea id="store_author_desc" rows="3">Chuyên gia nghiên cứu và phát triển giải pháp Trí Tuệ Nhân Tạo. Cam kết mang đến cho người dùng Việt những công cụ năng suất chất lượng cao nhất.</textarea></div>
+      </div>
+      <div class="save-row">
+        <span class="hint">Nội dung sẽ cập nhật ngay khi lưu.</span>
+        <button class="btn-save" onclick="saveCMS('trangchu')">💾 Lưu Trang Chủ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: NGÂN STUDIO -->
+  <div class="section" id="sec_ngan">
+    <div class="cms-card">
+      <h2>🎬 Nội Dung Trang NGÂN STUDIO</h2>
+      <div class="card-desc">Tiêu đề hero, mô tả, thông số kỹ thuật của trang sản phẩm NGÂN STUDIO.</div>
+      <div class="field-grid">
+        <div class="field wide"><label>Tiêu đề Hero</label><input id="ngan_hero_title" value="XƯỞNG DỰNG VIDEO AI TỰ ĐỘNG — NHANH GẤP 20 LẦN LÀM TAY"></div>
+        <div class="field wide"><label>Mô tả Hero</label><textarea id="ngan_hero_desc" rows="3">NGÂN STUDIO là dây chuyền sản xuất video AI khép kín: chỉ cần một từ khoá hoặc một đường link, tự viết kịch bản, phân cảnh, lồng tiếng và xuất video 5 luồng song song.</textarea></div>
+        <div class="field"><label>Số luồng render song song</label><input id="ngan_streams_count" value="5 Luồng song song"></div>
+        <div class="field"><label>Độ đồng nhất nhân vật</label><input id="ngan_character_acc" value="97% Nhân vật đồng nhất"></div>
+      </div>
+      <div class="save-row">
+        <span class="hint">Nội dung sẽ đồng bộ tới API /api/branding.</span>
+        <button class="btn-save" onclick="saveCMS('ngan')">💾 Lưu NGÂN STUDIO</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: THƯ KÝ AI -->
+  <div class="section" id="sec_thuky">
+    <div class="cms-card">
+      <h2>🎙️ Nội Dung Trang THƯ KÝ AI</h2>
+      <div class="card-desc">Tiêu đề hero, mô tả, thông số kỹ thuật của trang sản phẩm THƯ KÝ AI.</div>
+      <div class="field-grid">
+        <div class="field wide"><label>Tiêu đề Hero</label><input id="thuky_hero_title" value="Biến 1 Giờ Họp Thành Biên Bản Word Chuẩn Thể Thức Trong 5-10 Phút"></div>
+        <div class="field wide"><label>Mô tả Hero</label><textarea id="thuky_hero_desc" rows="3">Ghi âm trực tiếp từ micro và hệ thống Zoom/Teams. Tách người nói tự động, chuyển giọng thành văn bản và xuất file .docx chuẩn thể thức hành chính.</textarea></div>
+        <div class="field"><label>Độ chính xác tách người nói</label><input id="thuky_diarization_acc" value="98%"></div>
+        <div class="field"><label>Số mẫu Word tích hợp</label><input id="thuky_word_templates" value="4 Mẫu chuẩn"></div>
+      </div>
+      <div class="save-row">
+        <span class="hint">Nội dung sẽ đồng bộ tới API /api/branding.</span>
+        <button class="btn-save" onclick="saveCMS('thuky')">💾 Lưu THƯ KÝ AI</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: Quản Lý Tài Khoản -->
+  <div class="section" id="sec_taikhoan">
+    <div class="cms-card">
+      <h2>👥 Quản Lý Tài Khoản Người Dùng & An Ninh Đăng Nhập</h2>
+      <div class="card-desc">Tạo mới, phân quyền, cảnh báo đăng nhập nhiều máy, khóa tự động khi sử dụng song song và giải phóng thiết bị.</div>
+      
+      <!-- Executive Security KPI Summary Grid -->
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:24px">
+        <div style="background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-m);padding:16px">
+          <div style="font-size:12px;color:var(--ink-3);text-transform:uppercase">Tài Khoản Đang Hoạt Động</div>
+          <b style="font-size:22px;color:var(--good);display:block;margin-top:4px" id="kpi_active_users">0</b>
+          <span style="font-size:11px;color:var(--ink-3)">Không vi phạm an ninh</span>
+        </div>
+        <div style="background:var(--surface-2);border:1px solid rgba(239,68,68,.3);border-radius:var(--r-m);padding:16px">
+          <div style="font-size:12px;color:var(--bad);text-transform:uppercase">Cảnh Báo Đa Thiết Bị / Song Song</div>
+          <b style="font-size:22px;color:var(--bad);display:block;margin-top:4px" id="kpi_concurrent_warnings">0</b>
+          <span style="font-size:11px;color:var(--bad)">Phát hiện đăng nhập >1 máy</span>
+        </div>
+        <div style="background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-m);padding:16px">
+          <div style="font-size:12px;color:var(--gold);text-transform:uppercase">Tài Khoản Đã Khóa Bảo Vệ</div>
+          <b style="font-size:22px;color:var(--gold);display:block;margin-top:4px" id="kpi_blocked_users">0</b>
+          <span style="font-size:11px;color:var(--ink-3)">Chặn thất thoát tài khoản</span>
+        </div>
+        <div style="background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-m);padding:16px">
+          <div style="font-size:12px;color:var(--cyan);text-transform:uppercase">Bảo Vệ Single-Session</div>
+          <b style="font-size:22px;color:var(--cyan);display:block;margin-top:4px">100% Realtime</b>
+          <span style="font-size:11px;color:var(--good)">Heartbeat tự động chặn</span>
+        </div>
+      </div>
+
+      <!-- User Form -->
+      <div style="background:var(--surface-2);border:1px solid var(--line);border-radius:var(--r-m);padding:20px;margin-bottom:24px">
+        <h3 style="font-size:16px;margin:0 0 16px;color:var(--gold)" id="userFormTitle">➕ Tạo Mới / Chỉnh Sửa Tài Khoản</h3>
+        <input type="hidden" id="user_edit_mode" value="create">
+        <div class="field-grid">
+          <div class="field"><label>Tên đăng nhập (Username) *</label><input id="user_name" placeholder="Ví dụ: nguyenvana"></div>
+          <div class="field"><label>Mật khẩu *</label><input id="user_pass" type="password" placeholder="Mật khẩu tài khoản"></div>
+          <div class="field"><label>Tên hiển thị (Họ tên)</label><input id="user_fullname" placeholder="Nguyễn Văn A"></div>
+          <div class="field">
+            <label>Gói bản quyền đăng ký *</label>
+            <select id="user_plan" style="width:100%;height:42px;background:var(--surface);border:1px solid var(--line);color:var(--ink);padding:0 12px;border-radius:var(--r-s)">
+              <option value="free">Dùng Thử Miễn Phí (3 ngày)</option>
+              <option value="ngan_1m">NGÂN STUDIO — 1 Tháng (399.000đ)</option>
+              <option value="ngan_3m">NGÂN STUDIO — 3 Tháng (990.000đ)</option>
+              <option value="ngan_1y">NGÂN STUDIO — 1 Năm (2.990.000đ)</option>
+              <option value="ngan_lifetime">NGÂN STUDIO — Vĩnh Viễn (5.990.000đ)</option>
+              <option value="thuky_1m">THƯ KÝ AI — 1 Tháng (199.000đ)</option>
+              <option value="thuky_3m">THƯ KÝ AI — 3 Tháng (490.000đ)</option>
+              <option value="thuky_1y">THƯ KÝ AI — 1 Năm (1.490.000đ)</option>
+              <option value="thuky_lifetime">THƯ KÝ AI — Vĩnh Viễn (2.990.000đ)</option>
+              <option value="combo_1y">COMBO TRỌN BỘ — 1 Năm (3.490.000đ)</option>
+              <option value="combo_lifetime">COMBO TRỌN BỘ — Vĩnh Viễn (6.990.000đ)</option>
+            </select>
+          </div>
+          <div class="field"><label>Ngày hết hạn (YYYY-MM-DD)</label><input id="user_expires" type="date"></div>
+          <div class="field"><label>Số máy tối đa cho phép (Max HWID)</label><input id="user_max_devices" type="number" value="1" min="1" max="99"></div>
+          <div class="field"><label>Email liên hệ</label><input id="user_email" placeholder="email@example.com"></div>
+          <div class="field"><label>Số điện thoại / Zalo</label><input id="user_phone" placeholder="0901234567"></div>
+          <div class="field">
+            <label>Trạng thái tài khoản</label>
+            <select id="user_status" style="width:100%;height:42px;background:var(--surface);border:1px solid var(--line);color:var(--ink);padding:0 12px;border-radius:var(--r-s)">
+              <option value="active">🟢 Đang hoạt động (Active)</option>
+              <option value="blocked">🔴 Tạm khóa (Blocked)</option>
+              <option value="concurrent_lock">⚡ Khóa do vi phạm song song (Anti-Concurrent Lock)</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top:16px;display:flex;gap:10px;justify-content:flex-end">
+          <button type="button" class="btn-sec" onclick="resetUserForm()">🧹 Làm mới form</button>
+          <button type="button" class="btn-save" onclick="submitUserForm()">💾 Lưu Tài Khoản</button>
+        </div>
+      </div>
+
+      <!-- User Search, Filter & List Table -->
+      <div style="display:flex;gap:12px;margin-bottom:16px;align-items:center;flex-wrap:wrap">
+        <input id="user_search" placeholder="🔍 Tìm theo username, họ tên, HWID, email, sđt..." style="flex:1;min-width:220px;height:40px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink);padding:0 14px;border-radius:var(--r-s)" oninput="renderUserTable()">
+        
+        <select id="user_filter_status" style="height:40px;background:var(--surface-2);border:1px solid var(--line);color:var(--ink);padding:0 12px;border-radius:var(--r-s)" onchange="renderUserTable()">
+          <option value="all">Tất cả trạng thái</option>
+          <option value="active">🟢 Đang hoạt động</option>
+          <option value="warning">⚠️ Vi phạm song song / Đa thiết bị</option>
+          <option value="blocked">🔴 Đã bị khóa</option>
+        </select>
+        
+        <span style="font-size:13px;color:var(--ink-2)" id="user_count_badge">Tổng số: 0 tài khoản</span>
+      </div>
+
+      <div style="border:1px solid var(--line);border-radius:var(--r-m);overflow-x:auto">
+        <table style="width:100%;border-collapse:collapse;font-size:13px;text-align:left">
+          <thead>
+            <tr style="background:var(--surface-2);border-bottom:1px solid var(--line);color:var(--ink-2)">
+              <th style="padding:12px 14px">STT</th>
+              <th style="padding:12px 14px">Username / Mã Máy (HWID)</th>
+              <th style="padding:12px 14px">Họ tên & Liên hệ</th>
+              <th style="padding:12px 14px">Gói & Số máy</th>
+              <th style="padding:12px 14px">Hạn dùng</th>
+              <th style="padding:12px 14px">Phiên & An ninh</th>
+              <th style="padding:12px 14px">Trạng thái</th>
+              <th style="padding:12px 14px;text-align:right">Thao tác an ninh</th>
+            </tr>
+          </thead>
+          <tbody id="userTableBody">
+            <!-- Rendered by JS -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: Media Hub -->
+  <div class="section" id="sec_media">
+    <div class="cms-card">
+      <h2>🖼️ Quản Lý Hình Ảnh & Media Assets</h2>
+      <div class="card-desc">Thay thế logo, ảnh bìa bento, ảnh tác giả, mã QR ngân hàng. Nhập URL ảnh và nhấn Lưu để cập nhật.</div>
+      <div class="media-grid">
+        <div class="media-item">
+          <div class="media-preview"><img id="prev_logo" src="" alt="Logo" onerror="this.parentNode.innerHTML='<span style=color:var(--ink-3)>Chưa có ảnh</span>'"></div>
+          <div class="media-body">
+            <div class="media-label">Logo thương hiệu</div>
+            <input id="media_logo_url" placeholder="URL ảnh logo (PNG/SVG)" oninput="document.getElementById('prev_logo').src=this.value">
+            <div class="media-hint">Kích thước khuyến nghị: 200×200px</div>
+          </div>
+        </div>
+        <div class="media-item">
+          <div class="media-preview"><img id="prev_author" src="" alt="Tác giả" onerror="this.parentNode.innerHTML='<span style=color:var(--ink-3)>Chưa có ảnh</span>'"></div>
+          <div class="media-body">
+            <div class="media-label">Ảnh chân dung tác giả</div>
+            <input id="media_author_avatar" placeholder="URL ảnh tác giả" oninput="document.getElementById('prev_author').src=this.value">
+            <div class="media-hint">Ảnh vuông tối thiểu 300×300px</div>
+          </div>
+        </div>
+        <div class="media-item">
+          <div class="media-preview"><img id="prev_ngan_bento" src="" alt="NGÂN STUDIO" onerror="this.parentNode.innerHTML='<span style=color:var(--ink-3)>Chưa có ảnh</span>'"></div>
+          <div class="media-body">
+            <div class="media-label">Ảnh bìa Bento — NGÂN STUDIO</div>
+            <input id="media_ngan_bento" placeholder="URL ảnh bìa (600×340px)" oninput="document.getElementById('prev_ngan_bento').src=this.value">
+            <div class="media-hint">Hiển thị ở trang chủ cửa hàng sản phẩm</div>
+          </div>
+        </div>
+        <div class="media-item">
+          <div class="media-preview"><img id="prev_thuky_bento" src="" alt="THƯ KÝ AI" onerror="this.parentNode.innerHTML='<span style=color:var(--ink-3)>Chưa có ảnh</span>'"></div>
+          <div class="media-body">
+            <div class="media-label">Ảnh bìa Bento — THƯ KÝ AI</div>
+            <input id="media_thuky_bento" placeholder="URL ảnh bìa (600×340px)" oninput="document.getElementById('prev_thuky_bento').src=this.value">
+            <div class="media-hint">Hiển thị ở trang chủ cửa hàng sản phẩm</div>
+          </div>
+        </div>
+        <div class="media-item">
+          <div class="media-preview"><img id="prev_bank_qr" src="https://img.vietqr.io/image/MB-0866129355-compact.png" alt="QR" onerror="this.parentNode.innerHTML='<span style=color:var(--ink-3)>Chưa có ảnh</span>'"></div>
+          <div class="media-body">
+            <div class="media-label">Mã QR chuyển khoản (VietQR)</div>
+            <input id="media_bank_qr" placeholder="URL mã QR hoặc để trống để tự sinh" oninput="document.getElementById('prev_bank_qr').src=this.value">
+            <div class="media-hint">Để trống để tự sinh từ thông tin ngân hàng</div>
+          </div>
+        </div>
+        <!-- 5 App Screenshots -->
+        <div class="media-item">
+          <div class="media-preview"><img id="prev_app_dao_dien" src="assets/img/app-dao-dien-character.png" alt="NGÂN STUDIO Đạo Diễn" onerror="this.style.display='none'"></div>
+          <div class="media-body">
+            <div class="media-label">1. NGÂN STUDIO — Đạo Diễn & Character Bible</div>
+            <input id="img_app_dao_dien" value="assets/img/app-dao-dien-character.png" oninput="document.getElementById('prev_app_dao_dien').src=this.value">
+            <div class="media-hint">Khoá khuôn mặt, lock trang phục & bối cảnh</div>
+          </div>
+        </div>
+
+        <div class="media-item">
+          <div class="media-preview"><img id="prev_app_tom_tat" src="assets/img/app-tom-tat-video.png" alt="NGÂN STUDIO Tóm Tắt" onerror="this.style.display='none'"></div>
+          <div class="media-body">
+            <div class="media-label">2. NGÂN STUDIO — Dựng Video Tóm Tắt</div>
+            <input id="img_app_tom_tat" value="assets/img/app-tom-tat-video.png" oninput="document.getElementById('prev_app_tom_tat').src=this.value">
+            <div class="media-hint">Cắt ghép, lồng tiếng, add sub tự động</div>
+          </div>
+        </div>
+
+        <div class="media-item">
+          <div class="media-preview"><img id="prev_app_model_chain" src="assets/img/app-model-ai-chain.png" alt="NGÂN STUDIO Models AI" onerror="this.style.display='none'"></div>
+          <div class="media-body">
+            <div class="media-label">3. NGÂN STUDIO — Chuỗi 14 Model AI Dựng Video</div>
+            <input id="img_app_model_chain" value="assets/img/app-model-ai-chain.png" oninput="document.getElementById('prev_app_model_chain').src=this.value">
+            <div class="media-hint">MiniMax, Kling 3.0, Veo 3.1, Runway Gen-4.5</div>
+          </div>
+        </div>
+
+        <div class="media-item">
+          <div class="media-preview"><img id="prev_app_thuky_bienban" src="assets/img/app-thuky-bien-ban.png" alt="THƯ KÝ AI Biên Bản" onerror="this.style.display='none'"></div>
+          <div class="media-body">
+            <div class="media-label">4. THƯ KÝ AI — Giao Diện Biên Bản Họp</div>
+            <input id="img_app_thuky_bienban" value="assets/img/app-thuky-bien-ban.png" oninput="document.getElementById('prev_app_thuky_bienban').src=this.value">
+            <div class="media-hint">Biên bản Word Nghị định 30 tự động</div>
+          </div>
+        </div>
+
+        <div class="media-item">
+          <div class="media-preview"><img id="prev_app_platform_video" src="assets/img/app-platform-video.png" alt="NGÂN Platform Video" onerror="this.style.display='none'"></div>
+          <div class="media-body">
+            <div class="media-label">5. NGÂN STUDIO — Platform Stock Video Search</div>
+            <input id="img_app_platform_video" value="assets/img/app-platform-video.png" oninput="document.getElementById('prev_app_platform_video').src=this.value">
+            <div class="media-hint">Tìm kiếm video Douyin, Bilibili, Pexels, Pixabay</div>
+          </div>
+        </div>
+      </div>
+      <div class="save-row">
+        <span class="hint">Nhập URL ảnh, xem trước và nhấn Lưu.</span>
+        <button class="btn-save" onclick="saveCMS('media')">💾 Lưu Hình Ảnh</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: Liên Hệ & Thanh Toán -->
+  <div class="section" id="sec_lienhe">
+    <div class="cms-card">
+      <h2>🏦 Thông Tin Thanh Toán & Liên Hệ</h2>
+      <div class="card-desc">Thông tin ngân hàng, số điện thoại, email hiển thị trên trang thanh toán và liên hệ.</div>
+      <div class="field-grid">
+        <div class="field"><label>Tên ngân hàng (Napas/VietQR)</label><input id="bank_name" value="BIDV"></div>
+        <div class="field"><label>Số tài khoản nhận tiền</label><input id="bank_account" value="6222555368"></div>
+        <div class="field"><label>Chủ tài khoản (in hoa)</label><input id="bank_owner" value="HOANG CHI NGUY"></div>
+        <div class="field"><label>Điện thoại liên hệ</label><input id="dev_phone" value="0866.129.355"></div>
+        <div class="field"><label>Email liên hệ</label><input id="dev_email" value="nguyhoangchi@gmail.com"></div>
+        <div class="field"><label>Zalo liên hệ</label><input id="dev_zalo" value="0866.129.355"></div>
+        <div class="field wide"><label>Thông tin chuyển khoản hiển thị</label><textarea id="bank_info" rows="3">BIDV · 6222555368 · HOANG CHI NGUY
+Nội dung CK: <MÃ ĐƠN HÀNG HOẶC TÊN TÀI KHOẢN></textarea></div>
+      </div>
+      <div class="save-row">
+        <span class="hint">Cập nhật tức thì vào hệ thống thanh toán.</span>
+        <button class="btn-save" onclick="saveCMS('lienhe')">💾 Lưu Thanh Toán</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB: Pháp Lý -->
+  <div class="section" id="sec_phaply">
+    <div class="cms-card">
+      <h2>⚖️ Điều Khoản & Trách Nhiệm Pháp Lý</h2>
+      <div class="card-desc">Nội dung pháp lý hiển thị trên trang điều khoản và ô cam kết đăng nhập.</div>
+      <div class="field-grid">
+        <div class="field wide"><label>Tiêu đề điều khoản</label><input id="legal_title" value="ĐIỀU KHOẢN SỬ DỤNG & TRÁCH NHIỆM PHÁP LÝ"></div>
+        <div class="field wide"><label>Tóm tắt điều khoản</label><textarea id="legal_summary" rows="6">• TRÁCH NHIỆM THUỘC VỀ NGƯỜI DÙNG — người dùng tự chịu hoàn toàn trách nhiệm trước pháp luật đối với mọi nội dung do mình tạo ra...</textarea></div>
+        <div class="field wide"><label>Nội dung ô cam kết đăng nhập</label><textarea id="consent_text" rows="3">Tôi đã đọc, hiểu rõ và ĐỒNG Ý với Điều khoản sử dụng. Tôi CAM KẾT TỰ CHỊU HOÀN TOÀN TRÁCH NHIỆM trước pháp luật...</textarea></div>
+      </div>
+      <div class="save-row">
+        <span class="hint">Điều khoản có hiệu lực ngay trên toàn bộ hệ thống.</span>
+        <button class="btn-save" onclick="saveCMS('phaply')">💾 Lưu Điều Khoản</button>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:24px;display:flex;gap:10px;justify-content:center;">
+    <button class="btn-sec" onclick="exportJSON()">📥 Xuất cấu hình JSON</button>
+    <button class="btn-sec" onclick="window.location.href='bao-cao-doanh-thu.html'">📈 Xem Báo Cáo Doanh Thu</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+document.querySelectorAll('.tab').forEach(function(t){
+  t.addEventListener('click', function(){
+    document.querySelectorAll('.tab').forEach(function(b){b.classList.remove('active')});
+    document.querySelectorAll('.section').forEach(function(s){s.classList.remove('active')});
+    t.classList.add('active');
+    var sec = document.getElementById('sec_' + t.dataset.tab);
+    if(sec) sec.classList.add('active');
+  });
+});
+
+function toast(msg, ok){
+  var el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'toast ' + (ok ? 'ok' : 'err') + ' show';
+  setTimeout(function(){ el.classList.remove('show'); }, 3000);
+}
+
+function saveCMS(section){
+  var sec = document.getElementById('sec_' + section);
+  if(!sec) return;
+  var data = {};
+  sec.querySelectorAll('input, textarea').forEach(function(el){
+    if(el.id) data[el.id] = el.value;
+  });
+  
+  fetch('/api/branding', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(data)
+  }).then(function(r){ return r.json(); })
+  .then(function(res){
+    if(res.ok) toast('✓ Đã lưu thành công!', true);
+    else toast('Lỗi: ' + (res.message || 'Không lưu được'), false);
+  }).catch(function(){
+    var saved = JSON.parse(localStorage.getItem('vietsoft_cms') || '{}');
+    Object.assign(saved, data);
+    localStorage.setItem('vietsoft_cms', JSON.stringify(saved));
+    toast('✓ Đã lưu vào bộ nhớ cục bộ (chế độ offline)', true);
+  });
+}
+
+function exportJSON(){
+  var data = {};
+  document.querySelectorAll('.section input, .section textarea').forEach(function(el){
+    if(el.id) data[el.id] = el.value;
+  });
+  var blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'vietsoft-config-' + new Date().toISOString().slice(0,10) + '.json';
+  a.click();
+  toast('📥 Đã tải xuống file cấu hình JSON', true);
+}
+
+(function(){
+  var saved = JSON.parse(localStorage.getItem('vietsoft_cms') || '{}');
+  for(var key in saved){
+    var el = document.getElementById(key);
+    if(el) el.value = saved[key];
+  }
+})();
+
+/* --- ACCOUNT MANAGEMENT LOGIC --- */
+var usersList = [];
+
+function loadUsers(){
+  fetch('/api/accounts')
+  .then(function(r){ return r.json(); })
+  .then(function(res){
+    if(res.ok && res.users){
+      usersList = res.users;
+    } else {
+      loadOfflineUsers();
+    }
+    renderUserTable();
+  }).catch(function(){
+    loadOfflineUsers();
+    renderUserTable();
+  });
+}
+
+function loadOfflineUsers(){
+  var local = localStorage.getItem('vietsoft_users');
+  if(local){
+    try { usersList = JSON.parse(local); } catch(e){ usersList = []; }
+  } else {
+    // Default initial user if none exist
+    usersList = [
+      { username: 'admin', fullname: 'Quản Trị Viên (Admin)', plan: 'combo_lifetime', created_at: '2026-01-01', expires_at: '2099-12-31', status: 'active', email: 'admin@vietsoft.vn', phone: '0901234567' }
+    ];
+    saveOfflineUsers();
+  }
+}
+
+function saveOfflineUsers(){
+  localStorage.setItem('vietsoft_users', JSON.stringify(usersList));
+}
+
+function renderUserTable(){
+  var q = (document.getElementById('user_search').value || '').toLowerCase().trim();
+  var filterStatus = document.getElementById('user_filter_status') ? document.getElementById('user_filter_status').value : 'all';
+  var tbody = document.getElementById('userTableBody');
+  if(!tbody) return;
+
+  var activeCount = 0;
+  var warningCount = 0;
+  var blockedCount = 0;
+
+  usersList.forEach(function(u){
+    var isExpired = u.expires_at && new Date(u.expires_at) < new Date();
+    var hasConcurrentWarn = u.status === 'warning' || (u.devices_used && u.devices_used > (u.max_devices || 1));
+    if(u.status === 'blocked' || u.status === 'concurrent_lock'){
+      blockedCount++;
+    } else if(hasConcurrentWarn){
+      warningCount++;
+    } else if(!isExpired){
+      activeCount++;
+    }
+  });
+
+  if(document.getElementById('kpi_active_users')) document.getElementById('kpi_active_users').textContent = activeCount;
+  if(document.getElementById('kpi_concurrent_warnings')) document.getElementById('kpi_concurrent_warnings').textContent = warningCount;
+  if(document.getElementById('kpi_blocked_users')) document.getElementById('kpi_blocked_users').textContent = blockedCount;
+
+  var filtered = usersList.filter(function(u){
+    var hasConcurrentWarn = u.status === 'warning' || (u.devices_used && u.devices_used > (u.max_devices || 1));
+    if(filterStatus === 'active' && u.status !== 'active') return false;
+    if(filterStatus === 'warning' && !hasConcurrentWarn) return false;
+    if(filterStatus === 'blocked' && u.status !== 'blocked' && u.status !== 'concurrent_lock') return false;
+
+    if(!q) return true;
+    return (u.username || '').toLowerCase().indexOf(q) >= 0 ||
+           (u.fullname || '').toLowerCase().indexOf(q) >= 0 ||
+           (u.hwid || '').toLowerCase().indexOf(q) >= 0 ||
+           (u.email || '').toLowerCase().indexOf(q) >= 0 ||
+           (u.phone || '').indexOf(q) >= 0;
+  });
+
+  document.getElementById('user_count_badge').textContent = 'Tổng số: ' + filtered.length + ' tài khoản';
+
+  if(filtered.length === 0){
+    tbody.innerHTML = '<tr><td colspan="8" style="padding:24px;text-align:center;color:var(--ink-3)">Không tìm thấy tài khoản nào phù hợp</td></tr>';
+    return;
+  }
+
+  var html = '';
+  filtered.forEach(function(u, idx){
+    var isExpired = u.expires_at && new Date(u.expires_at) < new Date();
+    var maxDev = u.max_devices || 1;
+    var usedDev = u.devices_used || 1;
+    var isConcurrentViolation = usedDev > maxDev || u.status === 'warning';
+
+    var statusBadge = u.status === 'concurrent_lock' ? '<span style="color:var(--bad);font-weight:700">⚡ Khóa song song</span>' :
+                      (u.status === 'blocked' ? '<span style="color:var(--bad);font-weight:600">🔴 Tạm khóa</span>' :
+                      (isConcurrentViolation ? '<span style="color:#f97316;font-weight:700">⚠️ Vi phạm song song</span>' :
+                      (isExpired ? '<span style="color:#f59e0b;font-weight:600">⏳ Hết hạn</span>' : '<span style="color:var(--good);font-weight:600">🟢 Hoạt động</span>')));
+
+    var sessionInfo = isConcurrentViolation ?
+      '<span style="color:var(--bad);font-size:11.5px;font-weight:700">⚠️ Phát hiện ' + usedDev + '/' + maxDev + ' Máy</span>' :
+      '<span style="color:var(--good);font-size:11.5px">🟢 Single Session (' + usedDev + '/' + maxDev + ' Máy)</span>';
+
+    var hwidText = u.hwid ? '<span style="font-family:var(--f-mono);font-size:11px;color:var(--ink-2)">HWID: ' + escapeHtml(u.hwid.slice(0,12)) + '...</span>' : '<span style="font-size:11px;color:var(--ink-3)">Chưa gán HWID</span>';
+
+    var planNames = {
+      'free': 'Dùng Thử (3 ngày)',
+      'ngan_1m': 'NGÂN STUDIO 1Th',
+      'ngan_3m': 'NGÂN STUDIO 3Th',
+      'ngan_1y': 'NGÂN STUDIO 1Năm',
+      'ngan_lifetime': 'NGÂN STUDIO Vĩnh Viễn',
+      'thuky_1m': 'THƯ KÝ AI 1Th',
+      'thuky_3m': 'THƯ KÝ AI 3Th',
+      'thuky_1y': 'THƯ KÝ AI 1Năm',
+      'thuky_lifetime': 'THƯ KÝ AI Vĩnh Viễn',
+      'combo_1y': 'Combo 1Năm',
+      'combo_lifetime': 'Combo Vĩnh Viễn'
+    };
+
+    html += '<tr style="border-bottom:1px solid var(--line-soft)">' +
+      '<td style="padding:10px 14px">' + (idx + 1) + '</td>' +
+      '<td style="padding:10px 14px"><b>' + escapeHtml(u.username) + '</b><br>' + hwidText + '</td>' +
+      '<td style="padding:10px 14px"><b>' + escapeHtml(u.fullname || u.display_name || '—') + '</b><br><span style="font-size:11px;color:var(--ink-3)">' + (u.phone || u.email || 'Không có sđt') + '</span></td>' +
+      '<td style="padding:10px 14px"><span style="background:var(--surface-2);padding:3px 8px;border-radius:4px;font-size:12px">' + (planNames[u.plan] || u.plan || 'Free') + '</span><br><span style="font-size:11px;color:var(--ink-2)">Tối đa: ' + maxDev + ' máy</span></td>' +
+      '<td style="padding:10px 14px;font-size:12.5px;color:var(--ink-2)">' + (u.expires_at || 'Vĩnh viễn') + '</td>' +
+      '<td style="padding:10px 14px">' + sessionInfo + '</td>' +
+      '<td style="padding:10px 14px">' + statusBadge + '</td>' +
+      '<td style="padding:10px 14px;text-align:right">' +
+        '<button class="btn-sec" style="padding:4px 8px;font-size:11.5px;margin-right:4px;color:var(--cyan);border-color:rgba(79,209,217,.3)" onclick="kickSession(\'' + u.username + '\')" title="Giải phóng máy cũ / Reset HWID">⚡ Kích phiên</button>' +
+        (u.status === 'blocked' || u.status === 'concurrent_lock' ?
+          '<button class="btn-sec" style="padding:4px 8px;font-size:11.5px;margin-right:4px;color:var(--good);border-color:rgba(34,197,94,.3)" onclick="unlockUser(\'' + u.username + '\')">🔓 Mở khóa</button>' :
+          '<button class="btn-sec" style="padding:4px 8px;font-size:11.5px;margin-right:4px;color:var(--bad);border-color:rgba(239,68,68,.3)" onclick="lockConcurrentViolation(\'' + u.username + '\')" title="Khóa tự động do vi phạm dùng song song">⚡ Khóa vi phạm</button>'
+        ) +
+        '<button class="btn-sec" style="padding:4px 8px;font-size:11.5px;margin-right:4px" onclick="editUser(\'' + u.username + '\')">✏️ Sửa</button>' +
+        '<button class="btn-sec" style="padding:4px 8px;font-size:11.5px;margin-right:4px" onclick="extendUser(\'' + u.username + '\')">⏰ +1Năm</button>' +
+        '<button class="btn-sec" style="padding:4px 8px;font-size:11.5px;color:var(--bad);border-color:rgba(239,68,68,.3)" onclick="deleteUser(\'' + u.username + '\')">🗑️ Xóa</button>' +
+      '</td>' +
+    '</tr>';
+  });
+
+  tbody.innerHTML = html;
+}
+
+function kickSession(username){
+  var u = usersList.find(function(item){ return item.username === username; });
+  if(!u) return;
+
+  fetch('/api/account/release-seat', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ username: username })
+  }).then(function(r){ return r.json(); })
+  .then(function(res){
+    toast('✓ ' + (res.message || ('Đã kích phiên và giải phóng máy cho ' + username)), true);
+  }).catch(function(){
+    u.devices_used = 1;
+    u.hwid = '';
+    saveOfflineUsers();
+    toast('✓ Đã kích toàn bộ phiên song song & reset HWID cho ' + username + ' (Cục bộ)', true);
+    renderUserTable();
+  });
+}
+
+function lockConcurrentViolation(username){
+  if(!confirm('⚡ Khóa bảo vệ tài khoản "' + username + '" do phát hiện vi phạm sử dụng cùng lúc song song trên nhiều máy?')) return;
+  var u = usersList.find(function(item){ return item.username === username; });
+  if(!u) return;
+
+  u.status = 'concurrent_lock';
+  saveOfflineUsers();
+  toast('🔒 Đã tự động khóa tài khoản ' + username + ' do vi phạm dùng song song', false);
+  renderUserTable();
+}
+
+function unlockUser(username){
+  var u = usersList.find(function(item){ return item.username === username; });
+  if(!u) return;
+
+  u.status = 'active';
+  u.devices_used = 1;
+  saveOfflineUsers();
+  toast('🔓 Đã mở khóa và khôi phục trạng thái cho ' + username, true);
+  renderUserTable();
+}
+
+function escapeHtml(str){
+  if(!str) return '';
+  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function submitUserForm(){
+  var username = document.getElementById('user_name').value.trim();
+  var pass = document.getElementById('user_pass').value;
+  var fullname = document.getElementById('user_fullname').value.trim();
+  var plan = document.getElementById('user_plan').value;
+  var expires = document.getElementById('user_expires').value;
+  var email = document.getElementById('user_email').value.trim();
+  var phone = document.getElementById('user_phone').value.trim();
+  var status = document.getElementById('user_status').value;
+  var mode = document.getElementById('user_edit_mode').value;
+
+  if(!username){
+    toast('⚠️ Vui lòng nhập Tên đăng nhập!', false);
+    return;
+  }
+  if(mode === 'create' && !pass){
+    toast('⚠️ Vui lòng nhập Mật khẩu cho tài khoản mới!', false);
+    return;
+  }
+
+  var idx = usersList.findIndex(function(u){ return u.username.toLowerCase() === username.toLowerCase(); });
+
+  if(mode === 'create' && idx >= 0){
+    toast('⚠️ Tên đăng nhập "' + username + '" đã tồn tại!', false);
+    return;
+  }
+
+  var maxDevices = parseInt(document.getElementById('user_max_devices').value || 1);
+
+  var userObj = {
+    username: username,
+    fullname: fullname,
+    plan: plan,
+    expires_at: expires || '2027-08-18',
+    max_devices: maxDevices,
+    email: email,
+    phone: phone,
+    status: status,
+    updated_at: new Date().toISOString().slice(0,10)
+  };
+  if(pass) userObj.password = pass;
+  if(mode === 'create'){
+    userObj.created_at = new Date().toISOString().slice(0,10);
+    userObj.devices_used = 1;
+  } else if(idx >= 0) {
+    userObj.created_at = usersList[idx].created_at || new Date().toISOString().slice(0,10);
+    userObj.devices_used = usersList[idx].devices_used || 1;
+  }
+
+  // API Call to Flask backend if available
+  fetch('/api/accounts/save', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(userObj)
+  }).then(function(r){ return r.json(); })
+  .then(function(res){
+    if(res.ok){
+      toast('✓ Đã lưu tài khoản ' + username + ' thành công!', true);
+    }
+  }).catch(function(){
+    // Fallback to local state
+    if(idx >= 0){
+      usersList[idx] = Object.assign(usersList[idx], userObj);
+    } else {
+      usersList.push(userObj);
+    }
+    saveOfflineUsers();
+    toast('✓ Đã ' + (mode === 'create' ? 'tạo mới' : 'cập nhật') + ' tài khoản ' + username + ' (Cục bộ)', true);
+  });
+
+  resetUserForm();
+  renderUserTable();
+}
+
+function editUser(username){
+  var u = usersList.find(function(item){ return item.username === username; });
+  if(!u) return;
+
+  document.getElementById('userFormTitle').textContent = '✏️ Chỉnh Sửa Tài Khoản: ' + u.username;
+  document.getElementById('user_edit_mode').value = 'edit';
+  document.getElementById('user_name').value = u.username;
+  document.getElementById('user_name').readOnly = true;
+  document.getElementById('user_pass').value = '';
+  document.getElementById('user_fullname').value = u.fullname || u.display_name || '';
+  document.getElementById('user_plan').value = u.plan || 'free';
+  document.getElementById('user_expires').value = u.expires_at || '';
+  if(document.getElementById('user_max_devices')) document.getElementById('user_max_devices').value = u.max_devices || 1;
+  document.getElementById('user_email').value = u.email || '';
+  document.getElementById('user_phone').value = u.phone || '';
+  document.getElementById('user_status').value = u.status || 'active';
+
+  window.scrollTo({ top: document.getElementById('sec_taikhoan').offsetTop - 20, behavior: 'smooth' });
+}
+
+function deleteUser(username){
+  if(!confirm('⚠️ Bạn có chắc chắn muốn XÓA tài khoản "' + username + '" khỏi hệ thống?')) return;
+
+  fetch('/api/accounts/delete', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({ username: username })
+  }).then(function(r){ return r.json(); })
+  .then(function(res){
+    if(res.ok) toast('✓ Đã xóa tài khoản ' + username, true);
+  }).catch(function(){
+    usersList = usersList.filter(function(u){ return u.username !== username; });
+    saveOfflineUsers();
+    toast('✓ Đã xóa tài khoản ' + username + ' (Cục bộ)', true);
+    renderUserTable();
+  });
+}
+
+function extendUser(username){
+  var u = usersList.find(function(item){ return item.username === username; });
+  if(!u) return;
+
+  var curr = u.expires_at ? new Date(u.expires_at) : new Date();
+  if(isNaN(curr.getTime())) curr = new Date();
+  curr.setFullYear(curr.getFullYear() + 1);
+
+  var newExp = curr.toISOString().slice(0,10);
+  u.expires_at = newExp;
+
+  toast('⏰ Đã gia hạn tài khoản ' + username + ' đến ngày ' + newExp, true);
+  saveOfflineUsers();
+  renderUserTable();
+}
+
+function resetUserForm(){
+  document.getElementById('userFormTitle').textContent = '➕ Tạo Mới / Chỉnh Sửa Tài Khoản';
+  document.getElementById('user_edit_mode').value = 'create';
+  document.getElementById('user_name').value = '';
+  document.getElementById('user_name').readOnly = false;
+  document.getElementById('user_pass').value = '';
+  document.getElementById('user_fullname').value = '';
+  document.getElementById('user_plan').value = 'free';
+  document.getElementById('user_expires').value = '';
+  if(document.getElementById('user_max_devices')) document.getElementById('user_max_devices').value = '1';
+  document.getElementById('user_email').value = '';
+  document.getElementById('user_phone').value = '';
+  document.getElementById('user_status').value = 'active';
+}
+
+// Initial load
+loadUsers();
+</script>
+</body>
+</html>

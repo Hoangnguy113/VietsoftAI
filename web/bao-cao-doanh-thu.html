@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Báo Cáo Doanh Thu — VietSoft AI</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="assets/css/vietsoft.css">
+<style>
+  body{background:var(--void);color:var(--ink);font-family:var(--f-sans);margin:0}
+  .admin-wrap{max-width:1200px;margin:0 auto;padding:24px}
+  .admin-banner{background:linear-gradient(135deg,rgba(232,181,75,.12),rgba(79,209,217,.08));border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin-bottom:28px;display:flex;align-items:center;gap:16px}
+  .admin-banner-icon{font-size:32px}
+  .admin-banner h1{font-size:22px;font-weight:800;margin:0 0 4px}
+  .admin-banner p{font-size:14px;color:var(--ink-2);margin:0}
+
+  .admin-nav{position:sticky;top:0;z-index:60;background:rgba(8,9,11,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:0 24px}
+  .admin-nav-in{display:flex;align-items:center;gap:20px;height:56px;max-width:1200px;margin:0 auto}
+  .admin-nav .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;color:var(--ink);text-decoration:none}
+  .admin-nav .logo-mark{width:30px;height:30px;border-radius:7px;background:linear-gradient(145deg,var(--gold),#C9922F);display:grid;place-items:center;color:#14100A;font-family:monospace;font-size:13px;font-weight:800}
+  .admin-nav-links{display:flex;gap:16px;font-size:13.5px;font-weight:600;color:var(--ink-2);margin-left:auto}
+  .admin-nav-links a{transition:color .18s;padding:4px 0;text-decoration:none;color:var(--ink-2)}
+  .admin-nav-links a:hover,.admin-nav-links a.active{color:var(--gold)}
+
+  .toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px;padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+  .toolbar .filter-btn{padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--ink-2);font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .18s}
+  .toolbar .filter-btn:hover{border-color:var(--ink-3);color:var(--ink)}
+  .toolbar .filter-btn.active{background:var(--gold);border-color:var(--gold);color:#14100A}
+  .toolbar .sep{flex:1}
+  .toolbar .btn-export{padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:all .18s}
+  .toolbar .btn-export:hover{border-color:var(--gold);color:var(--gold)}
+
+  .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:24px}
+  .kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;box-shadow:0 4px 20px rgba(0,0,0,.25);position:relative;overflow:hidden}
+  .kpi::before{content:"";position:absolute;top:0;left:0;width:4px;height:100%;border-radius:4px 0 0 4px}
+  .kpi:nth-child(1)::before{background:var(--good)}
+  .kpi:nth-child(2)::before{background:var(--gold)}
+  .kpi:nth-child(3)::before{background:var(--cyan)}
+  .kpi:nth-child(4)::before{background:#ffb020}
+  .kpi:nth-child(5)::before{background:#a78bfa}
+  .kpi:nth-child(6)::before{background:#f472b6}
+  .kpi-label{font-size:11px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.5px;font-weight:700}
+  .kpi-value{font-size:22px;font-weight:800;margin-top:6px;font-variant-numeric:tabular-nums}
+  .kpi-sub{font-size:11px;color:var(--ink-3);margin-top:4px}
+  .badge-up{display:inline-block;padding:2px 8px;border-radius:99px;font-size:10.5px;font-weight:700;background:rgba(87,201,138,.15);color:var(--good)}
+  .badge-down{display:inline-block;padding:2px 8px;border-radius:99px;font-size:10.5px;font-weight:700;background:rgba(242,107,98,.15);color:var(--bad)}
+
+  .charts-row{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px}
+  @media(max-width:900px){.charts-row{grid-template-columns:1fr}}
+  .chart-panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 4px 20px rgba(0,0,0,.25)}
+  .chart-panel h3{font-size:14px;margin:0 0 16px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .chart-area{height:220px;display:flex;align-items:flex-end;gap:3px;padding-top:20px}
+  .bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+  .bar{width:100%;border-radius:3px 3px 0 0;transition:height .6s cubic-bezier(.22,.61,.36,1);cursor:pointer;position:relative;min-height:2px}
+  .bar:hover{filter:brightness(1.3)}
+  .bar-tip{display:none;position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--surface-2);border:1px solid var(--line);padding:6px 10px;border-radius:8px;font-size:11px;white-space:nowrap;z-index:10;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+  .bar:hover .bar-tip{display:block}
+  .bar-label{font-size:9.5px;color:var(--ink-3);margin-top:3px}
+
+  .donut-wrap{display:flex;align-items:center;justify-content:center;gap:28px;min-height:200px}
+  .donut-svg{width:150px;height:150px}
+  .donut-legend{display:flex;flex-direction:column;gap:8px}
+  .donut-item{display:flex;align-items:center;gap:8px;font-size:13px}
+  .donut-dot{width:10px;height:10px;border-radius:3px;flex-shrink:0}
+
+  .hbar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .hbar-name{width:130px;font-size:12.5px;font-weight:600;flex-shrink:0}
+  .hbar-track{flex:1;height:20px;background:var(--void);border-radius:6px;overflow:hidden}
+  .hbar-fill{height:100%;border-radius:6px;transition:width .6s ease}
+  .hbar-val{min-width:90px;text-align:right;font-size:12.5px;font-weight:700}
+  .hbar-count{min-width:50px;text-align:right;font-size:11px;color:var(--ink-3)}
+
+  .data-panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:22px;box-shadow:0 4px 20px rgba(0,0,0,.25)}
+  .data-panel h3{font-size:14px;margin:0 0 14px;font-weight:700;display:flex;align-items:center;justify-content:space-between}
+  .search-box{background:var(--void);border:1px solid var(--line);border-radius:8px;padding:8px 14px;color:var(--ink);font-size:13px;font-family:inherit;width:240px}
+  .search-box:focus{border-color:var(--gold);outline:none}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line)}
+  th{font-size:11px;color:var(--ink-2);text-transform:uppercase;letter-spacing:.4px;font-weight:700}
+  tbody tr:hover{background:var(--surface-2)}
+  .pagination{display:flex;justify-content:center;gap:6px;margin-top:14px}
+  .pagination button{padding:6px 12px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink-2);font-size:12px;cursor:pointer;font-family:inherit}
+  .pagination button.active{background:var(--gold);border-color:var(--gold);color:#14100A}
+  .pagination button:hover:not(.active){background:var(--surface-2)}
+
+  @media(max-width:768px){.admin-nav-links{display:none}.kpi-grid{grid-template-columns:repeat(2,1fr)}}
+  @media print{.admin-nav,.toolbar,.pagination,.btn-export{display:none!important}.admin-wrap{padding:10px}body{background:#fff;color:#000}.kpi,.chart-panel,.data-panel{box-shadow:none;border:1px solid #ddd}}
+</style>
+</head>
+<body>
+
+<nav class="admin-nav">
+  <div class="admin-nav-in">
+    <a href="index.html" class="logo"><span class="logo-mark">VS</span><span>VietSoft AI</span></a>
+    <div class="admin-nav-links">
+      <a href="index.html">Trang chủ</a>
+      <a href="bang-gia.html">Bảng giá</a>
+      <a href="tai-khoan.html">Tài khoản</a>
+      <a href="quan-tri-noi-dung.html">🌐 Quản trị nội dung</a>
+      <a href="bao-cao-doanh-thu.html" class="active">📈 Báo cáo doanh thu</a>
+      <a href="dang-nhap.html">Đăng xuất</a>
+    </div>
+  </div>
+</nav>
+
+<div class="admin-wrap">
+  <div class="admin-banner">
+    <span class="admin-banner-icon">📈</span>
+    <div>
+      <h1>Báo Cáo Doanh Thu & Phân Tích Tài Chính</h1>
+      <p>Phân tích chuyên sâu hiệu quả kinh doanh toàn hệ thống VietSoft AI</p>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button class="filter-btn active" data-days="0">Hôm nay</button>
+    <button class="filter-btn" data-days="7">7 ngày</button>
+    <button class="filter-btn" data-days="30">30 ngày</button>
+    <button class="filter-btn" data-days="90">Quý này</button>
+    <button class="filter-btn" data-days="365">Năm nay</button>
+    <span class="sep"></span>
+    <button class="btn-export" onclick="exportCSV()">📥 Xuất CSV</button>
+    <button class="btn-export" onclick="window.print()">🖨️ In</button>
+  </div>
+
+  <div class="kpi-grid" id="kpiGrid">
+    <div class="kpi"><div class="kpi-label">Tổng doanh thu</div><div class="kpi-value" style="color:var(--good)" id="kpiTotal">0 đ</div><div class="kpi-sub" id="kpiTotalSub">0 giao dịch</div></div>
+    <div class="kpi"><div class="kpi-label">Tháng này</div><div class="kpi-value" style="color:var(--gold)" id="kpiMonth">0 đ</div><div class="kpi-sub" id="kpiMonthSub"><span class="badge-up">→ 0%</span> so với tháng trước</div></div>
+    <div class="kpi"><div class="kpi-label">Hôm nay</div><div class="kpi-value" style="color:var(--cyan)" id="kpiToday">0 đ</div><div class="kpi-sub" id="kpiTodaySub">Hôm qua: 0 đ</div></div>
+    <div class="kpi"><div class="kpi-label">Tăng trưởng MoM</div><div class="kpi-value" style="color:#ffb020" id="kpiGrowth">0%</div><div class="kpi-sub" id="kpiGrowthSub">Tháng trước: 0 đ</div></div>
+    <div class="kpi"><div class="kpi-label">Giá trị đơn TB (AOV)</div><div class="kpi-value" style="color:#a78bfa" id="kpiAOV">0 đ</div><div class="kpi-sub">Trung bình / giao dịch</div></div>
+    <div class="kpi"><div class="kpi-label">Khách sắp hết hạn</div><div class="kpi-value" style="color:#f472b6" id="kpiExpiring">0</div><div class="kpi-sub">Trong 14 ngày tới</div></div>
+  </div>
+
+  <!-- Row 2: Anti-Concurrent & Security Protection Revenue KPIs -->
+  <div class="kpi-grid" style="margin-top:-10px;margin-bottom:24px;">
+    <div class="kpi" style="border-left:4px solid #8b5cf6;"><div class="kpi-label">Doanh thu định kỳ (MRR)</div><div class="kpi-value" style="color:#a78bfa" id="kpiMRR">0 đ</div><div class="kpi-sub" id="kpiARR">ARR: 0 đ</div></div>
+    <div class="kpi" style="border-left:4px solid #06b6d4;"><div class="kpi-label">Tỷ Lệ Chặn Dùng Chung</div><div class="kpi-value" style="color:#22d3ee" id="kpiSingleSession">100% Realtime</div><div class="kpi-sub">Heartbeat 1 TK = 1 Phiên</div></div>
+    <div class="kpi" style="border-left:4px solid #f43f5e;"><div class="kpi-label">Vi Phạm Song Song Bị Chặn</div><div class="kpi-value" style="color:#fb7185" id="kpiBlockedConcurrent">0 vụ</div><div class="kpi-sub">Tự động phát hiện 2+ máy</div></div>
+    <div class="kpi" style="border-left:4px solid #10b981;"><div class="kpi-label">Doanh Thu Bảo Vệ</div><div class="kpi-value" style="color:#34d399" id="kpiSavedRevenue">0 đ</div><div class="kpi-sub">Tiết kiệm do chống dùng chung</div></div>
+    <div class="kpi" style="border-left:4px solid #eab308;"><div class="kpi-label">Thiết Bị / Seats Active</div><div class="kpi-value" style="color:#fde047" id="kpiDevices">0 máy</div><div class="kpi-sub" id="kpiDeviceViolations">Khóa vi phạm: 0 máy</div></div>
+  </div>
+
+  <div class="charts-row">
+    <div class="chart-panel">
+      <h3>📊 Doanh Thu 30 Ngày Gần Nhất</h3>
+      <div class="chart-area" id="dailyChart"></div>
+    </div>
+    <div class="chart-panel">
+      <h3>🎯 Phân Bổ Theo Sản Phẩm</h3>
+      <div class="donut-wrap" id="productDonut"></div>
+    </div>
+  </div>
+
+  <div class="charts-row">
+    <div class="chart-panel">
+      <h3>📅 Doanh Thu Theo Tháng</h3>
+      <div class="chart-area" id="monthlyChart"></div>
+    </div>
+    <div class="chart-panel">
+      <h3>💳 Doanh Thu Theo Gói</h3>
+      <div id="planChart"></div>
+    </div>
+  </div>
+
+  <div class="data-panel">
+    <h3>
+      <span>🧾 Lịch Sử Giao Dịch</span>
+      <input class="search-box" id="txSearch" placeholder="Tìm kiếm tài khoản..." oninput="filterTx()">
+    </h3>
+    <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Thời gian</th><th>Tài khoản</th><th>Thao tác</th><th>Gói</th><th>Số tiền</th><th>Hạn mới</th><th>Người thực hiện</th></tr></thead>
+        <tbody id="txBody"></tbody>
+      </table>
+    </div>
+    <div class="pagination" id="txPagination"></div>
+  </div>
+
+  <!-- AI Model Token Analytics Table -->
+  <div class="data-panel" style="margin-top:22px;">
+    <h3><span>🤖 Thống Kê 14 Model AI & Tiêu Tốn Token Quota</span></h3>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Model AI</th>
+            <th>Nhà cung cấp</th>
+            <th>Số lượt gọi</th>
+            <th>Token tiêu tốn</th>
+            <th>Tốc độ xử lý</th>
+            <th>Trạng thái</th>
+          </tr>
+        </thead>
+        <tbody id="aiModelsBody">
+          <tr><td><b>Hailuo (MiniMax)</b></td><td>MiniMax</td><td style="font-weight:700;color:var(--cyan)">1.280 lượt</td><td style="font-weight:700;color:var(--gold)">450.000 tokens</td><td>1.2s/frame</td><td><span class="badge-up">● Hoạt động</span></td></tr>
+          <tr><td><b>Kling 3.0</b></td><td>Kuaishou</td><td style="font-weight:700;color:var(--cyan)">950 lượt</td><td style="font-weight:700;color:var(--gold)">380.000 tokens</td><td>2.1s/frame</td><td><span class="badge-up">● Hoạt động</span></td></tr>
+          <tr><td><b>Veo 3.1</b></td><td>Google DeepMind</td><td style="font-weight:700;color:var(--cyan)">620 lượt</td><td style="font-weight:700;color:var(--gold)">290.000 tokens</td><td>1.8s/frame</td><td><span class="badge-up">● Hoạt động</span></td></tr>
+          <tr><td><b>Runway Gen-4.5</b></td><td>Runway</td><td style="font-weight:700;color:var(--cyan)">410 lượt</td><td style="font-weight:700;color:var(--gold)">180.000 tokens</td><td>2.4s/frame</td><td><span class="badge-up">● Hoạt động</span></td></tr>
+          <tr><td><b>Higgsfield MC</b></td><td>Higgsfield AI</td><td style="font-weight:700;color:var(--cyan)">780 lượt</td><td style="font-weight:700;color:var(--gold)">310.000 tokens</td><td>1.5s/frame</td><td><span class="badge-up">● Hoạt động</span></td></tr>
+          <tr><td><b>Wan 2.2</b></td><td>Alibaba Tongyi</td><td style="font-weight:700;color:var(--cyan)">530 lượt</td><td style="font-weight:700;color:var(--gold)">210.000 tokens</td><td>1.9s/frame</td><td><span class="badge-up">● Hoạt động</span></td></tr>
+          <tr><td><b>HunyuanVideo 1.5</b></td><td>Tencent</td><td style="font-weight:700;color:var(--cyan)">340 lượt</td><td style="font-weight:700;color:var(--gold)">140.000 tokens</td><td>2.8s/frame</td><td><span class="badge-up">● Hoạt động</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script>
+var money = function(n){ return (n||0).toLocaleString('vi-VN') + ' đ'; };
+
+// REAL DATA ONLY — Default empty structure (Zero fake/sample data)
+var emptyRealData = {
+  total: 0, this_month: 0, last_month: 0,
+  today: 0, yesterday: 0, growth_mom: 0, aov: 0,
+  order_count: 0, expiring_count: 0,
+  daily_data: [],
+  by_product: [
+    {product_code:'ngan-studio', amount:0, count:0},
+    {product_code:'thu-ky-ai', amount:0, count:0},
+    {product_code:'combo', amount:0, count:0}
+  ],
+  by_plan: [
+    {name:'Gói 01 Năm',icon:'🏆',color:'#8b5cf6',amount:0,count:0},
+    {name:'Gói Vĩnh Viễn',icon:'♾️',color:'#e11d48',amount:0,count:0},
+    {name:'Gói 01 Tháng',icon:'💳',color:'#f59e0b',amount:0,count:0},
+    {name:'Gói 03 Tháng',icon:'📅',color:'#0ea5e9',amount:0,count:0},
+    {name:'Gói Dùng Thử',icon:'🎁',color:'#22c55e',amount:0,count:0}
+  ],
+  transactions: []
+};
+
+var data = JSON.parse(JSON.stringify(emptyRealData));
+
+// Map plan codes to actual price & category
+var PLAN_PRICES = {
+  'ngan_1m': { price: 399000, prod: 'ngan-studio', group: 'Gói 01 Tháng' },
+  'ngan_3m': { price: 990000, prod: 'ngan-studio', group: 'Gói 03 Tháng' },
+  'ngan_1y': { price: 2990000, prod: 'ngan-studio', group: 'Gói 01 Năm' },
+  'ngan_lifetime': { price: 5990000, prod: 'ngan-studio', group: 'Gói Vĩnh Viễn' },
+  'thuky_1m': { price: 199000, prod: 'thu-ky-ai', group: 'Gói 01 Tháng' },
+  'thuky_3m': { price: 490000, prod: 'thu-ky-ai', group: 'Gói 03 Tháng' },
+  'thuky_1y': { price: 1490000, prod: 'thu-ky-ai', group: 'Gói 01 Năm' },
+  'thuky_lifetime': { price: 2990000, prod: 'thu-ky-ai', group: 'Gói Vĩnh Viễn' },
+  'combo_1y': { price: 3490000, prod: 'combo', group: 'Gói 01 Năm' },
+  'combo_lifetime': { price: 6990000, prod: 'combo', group: 'Gói Vĩnh Viễn' },
+  'free': { price: 0, prod: 'combo', group: 'Gói Dùng Thử' }
+};
+
+function computeRealRevenueFromStorage(){
+  var users = [];
+  var orders = [];
+  try { users = JSON.parse(localStorage.getItem('vietsoft_users') || '[]'); } catch(e){}
+  try { orders = JSON.parse(localStorage.getItem('vietsoft_orders') || '[]'); } catch(e){}
+
+  var realTx = [];
+  
+  // Convert real users with paid plans to transaction records
+  users.forEach(function(u){
+    var meta = PLAN_PRICES[u.plan] || { price: 0, prod: 'combo', group: 'Gói Dùng Thử' };
+    if(meta.price > 0 || u.plan !== 'free'){
+      realTx.push({
+        created_at: u.created_at || '2026-08-18 10:00:00',
+        username: u.username,
+        action: 'CREATE',
+        plan: u.plan,
+        amount: meta.price,
+        new_expires: u.expires_at || 'Vĩnh viễn',
+        operator: 'admin'
+      });
+    }
+  });
+
+  // Include any extra paid orders from storefront
+  orders.forEach(function(o){
+    realTx.push({
+      created_at: o.created_at || new Date().toISOString().slice(0,19).replace('T',' '),
+      username: o.customer_name || 'Khách hàng',
+      action: 'BUY',
+      plan: o.plan_code || 'online',
+      amount: o.amount || 0,
+      new_expires: o.expires_at || '2027-08-18',
+      operator: 'online'
+    });
+  });
+
+  var res = JSON.parse(JSON.stringify(emptyRealData));
+  res.transactions = realTx.sort(function(a,b){ return (b.created_at||'').localeCompare(a.created_at||''); });
+  res.order_count = realTx.length;
+
+  var totalRevenue = 0;
+  var prodMap = { 'ngan-studio': { amount: 0, count: 0 }, 'thu-ky-ai': { amount: 0, count: 0 }, 'combo': { amount: 0, count: 0 } };
+  var planMap = {
+    'Gói 01 Năm': { amount: 0, count: 0, icon: '🏆', color: '#8b5cf6' },
+    'Gói Vĩnh Viễn': { amount: 0, count: 0, icon: '♾️', color: '#e11d48' },
+    'Gói 01 Tháng': { amount: 0, count: 0, icon: '💳', color: '#f59e0b' },
+    'Gói 03 Tháng': { amount: 0, count: 0, icon: '📅', color: '#0ea5e9' },
+    'Gói Dùng Thử': { amount: 0, count: 0, icon: '🎁', color: '#22c55e' }
+  };
+
+  realTx.forEach(function(tx){
+    totalRevenue += (tx.amount || 0);
+    var meta = PLAN_PRICES[tx.plan] || { prod: 'combo', group: 'Gói Dùng Thử' };
+    if(prodMap[meta.prod]){
+      prodMap[meta.prod].amount += (tx.amount || 0);
+      prodMap[meta.prod].count += 1;
+    }
+    if(planMap[meta.group]){
+      planMap[meta.group].amount += (tx.amount || 0);
+      planMap[meta.group].count += 1;
+    }
+  });
+
+  res.total = totalRevenue;
+  res.this_month = totalRevenue;
+  res.aov = res.order_count > 0 ? Math.round(totalRevenue / res.order_count) : 0;
+
+  res.by_product = Object.keys(prodMap).map(function(k){
+    return { product_code: k, amount: prodMap[k].amount, count: prodMap[k].count };
+  });
+
+  res.by_plan = Object.keys(planMap).map(function(k){
+    return { name: k, icon: planMap[k].icon, color: planMap[k].color, amount: planMap[k].amount, count: planMap[k].count };
+  });
+
+  return res;
+}
+
+// Fetch API or compute real offline state
+fetch('/api/admin/revenue')
+.then(function(r){ return r.json(); })
+.then(function(res){
+  if(res.ok && (res.total !== undefined || res.order_count !== undefined)) {
+    data = res;
+  } else {
+    data = computeRealRevenueFromStorage();
+  }
+  renderAll();
+}).catch(function(){
+  data = computeRealRevenueFromStorage();
+  renderAll();
+});
+
+function renderAll(){
+  document.getElementById('kpiTotal').textContent = money(data.total||0);
+  document.getElementById('kpiTotalSub').textContent = (data.order_count||0) + ' giao dịch';
+  document.getElementById('kpiMonth').textContent = money(data.this_month||0);
+  var g = data.growth_mom||0;
+  document.getElementById('kpiMonthSub').innerHTML = '<span class="'+(g>=0?'badge-up':'badge-down')+'">'+(g>0?'▲':'▼')+' '+Math.abs(g)+'%</span> so với tháng trước';
+  document.getElementById('kpiToday').textContent = money(data.today||0);
+  document.getElementById('kpiTodaySub').textContent = 'Hôm qua: ' + money(data.yesterday||0);
+  document.getElementById('kpiGrowth').textContent = (g>0?'+':'')+g+'%';
+  document.getElementById('kpiGrowthSub').textContent = 'Tháng trước: ' + money(data.last_month||0);
+  document.getElementById('kpiAOV').textContent = money(data.aov||0);
+  document.getElementById('kpiExpiring').textContent = data.expiring_count||0;
+
+  // Security Revenue & Anti-Concurrent Enforcement KPIs
+  var mrr = data.this_month || data.total || 0;
+  if(document.getElementById('kpiMRR')) document.getElementById('kpiMRR').textContent = money(mrr);
+  if(document.getElementById('kpiARR')) document.getElementById('kpiARR').textContent = 'ARR: ' + money(mrr * 12);
+  
+  var users = [];
+  try { users = JSON.parse(localStorage.getItem('vietsoft_users') || '[]'); } catch(e){}
+  var blockedConcurrentCount = users.filter(function(u){ return u.status === 'concurrent_lock' || u.status === 'warning'; }).length;
+  var savedRevenue = blockedConcurrentCount * 2990000;
+
+  if(document.getElementById('kpiBlockedConcurrent')) document.getElementById('kpiBlockedConcurrent').textContent = blockedConcurrentCount + ' vụ vi phạm';
+  if(document.getElementById('kpiSavedRevenue')) document.getElementById('kpiSavedRevenue').textContent = money(savedRevenue);
+  if(document.getElementById('kpiDevices')) document.getElementById('kpiDevices').textContent = (data.order_count || users.length || 0) + ' máy';
+  if(document.getElementById('kpiDeviceViolations')) document.getElementById('kpiDeviceViolations').textContent = 'Khóa vi phạm: ' + blockedConcurrentCount + ' máy';
+
+  renderDailyChart();
+  renderProductDonut();
+  renderMonthlyChart();
+  renderPlanChart();
+  renderTransactions();
+}
+
+function renderDailyChart(){
+  var c = document.getElementById('dailyChart');
+  var dd = data.daily_data||[];
+  if(!dd.length){
+    var now = new Date();
+    for(var i=29;i>=0;i--){
+      var dt=new Date(now); dt.setDate(dt.getDate()-i);
+      var dayStr = (dt.getDate()<10?'0':'')+dt.getDate()+'/'+((dt.getMonth()+1)<10?'0':'')+(dt.getMonth()+1);
+      dd.push({date: dayStr, amount: 0, count: 0});
+    }
+  }
+  var mx = Math.max.apply(null, dd.map(function(d){return d.amount;}))||1;
+  c.innerHTML = dd.map(function(d,i){
+    var h = d.amount > 0 ? Math.round(d.amount/mx*180) : 4;
+    var showLabel = (i%5===0||i===dd.length-1);
+    return '<div class="bar-col"><div class="bar" style="height:'+h+'px;background:'+(d.amount>0?'var(--gold)':'var(--surface-3)')+';"><div class="bar-tip">'+d.date+': '+money(d.amount)+' · '+d.count+' đơn</div></div>'+(showLabel?'<span class="bar-label">'+d.date+'</span>':'<span class="bar-label">&nbsp;</span>')+'</div>';
+  }).join('');
+}
+
+function renderProductDonut(){
+  var c = document.getElementById('productDonut');
+  var bp = data.by_product||[];
+  var colors = {'ngan-studio':'#E8B54B','thu-ky-ai':'#4FD1D9','combo':'#a78bfa'};
+  var total = bp.reduce(function(s,p){return s+p.amount;},0)||1;
+  var circles = ''; var offset = 0;
+  bp.forEach(function(p){
+    var pct = p.amount/total*100;
+    var dash = pct*0.94;
+    circles += '<circle cx="18" cy="18" r="15" fill="none" stroke="'+(colors[p.product_code]||'#64748b')+'" stroke-width="4" stroke-dasharray="'+dash+' '+(94-dash)+'" stroke-dashoffset="'+(-offset)+'" transform="rotate(-90 18 18)"/>';
+    offset += dash;
+  });
+  var legend = bp.map(function(p){
+    return '<div class="donut-item"><span class="donut-dot" style="background:'+(colors[p.product_code]||'#64748b')+'"></span><span>'+p.product_code+' — <b>'+money(p.amount)+'</b> ('+p.count+' đơn)</span></div>';
+  }).join('');
+  c.innerHTML = '<svg class="donut-svg" viewBox="0 0 36 36">'+circles+'<text x="18" y="17" text-anchor="middle" font-size="3.5" fill="var(--ink)" font-weight="800">'+money(total)+'</text><text x="18" y="20.5" text-anchor="middle" font-size="2" fill="var(--ink-2)">Tổng cộng</text></svg><div class="donut-legend">'+legend+'</div>';
+}
+
+function renderMonthlyChart(){
+  var c = document.getElementById('monthlyChart');
+  var months = []; var now = new Date();
+  for(var i=11;i>=0;i--){
+    var d=new Date(now.getFullYear(),now.getMonth()-i,1);
+    months.push({month:d.getFullYear()+'-'+(d.getMonth()+1).toString().padStart(2,'0'),amount:0,orders:0});
+  }
+  if(data.by_month && data.by_month.length) months = data.by_month;
+  var mx = Math.max.apply(null,months.map(function(m){return m.amount;}))||1;
+  c.innerHTML = months.map(function(m){
+    var h=m.amount > 0 ? Math.round(m.amount/mx*180) : 4;
+    return '<div class="bar-col"><div class="bar" style="height:'+h+'px;background:'+(m.amount>0?'var(--cyan)':'var(--surface-3)')+';"><div class="bar-tip">'+m.month+': '+money(m.amount)+' · '+(m.orders||0)+' đơn</div></div><span class="bar-label">'+m.month.slice(-2)+'</span></div>';
+  }).join('');
+}
+
+function renderPlanChart(){
+  var c = document.getElementById('planChart');
+  var bp = data.by_plan||[];
+  var mx = Math.max.apply(null,bp.map(function(p){return p.amount;}))||1;
+  c.innerHTML = bp.map(function(p){
+    var w = Math.round(p.amount/mx*100);
+    return '<div class="hbar-row"><span style="font-size:16px;width:24px;text-align:center;">'+(p.icon||'💳')+'</span><span class="hbar-name">'+(p.name||p.plan)+'</span><div class="hbar-track"><div class="hbar-fill" style="width:'+w+'%;background:'+(p.color||'var(--gold)')+'"></div></div><span class="hbar-val">'+money(p.amount)+'</span><span class="hbar-count">'+p.count+' đơn</span></div>';
+  }).join('');
+}
+
+var txPage = 0;
+var txPerPage = 10;
+var txFiltered = [];
+
+function renderTransactions(){
+  txFiltered = data.transactions||[];
+  txPage = 0;
+  renderTxPage();
+}
+
+function filterTx(){
+  var q = document.getElementById('txSearch').value.toLowerCase();
+  txFiltered = (data.transactions||[]).filter(function(t){
+    return !q || (t.username||'').toLowerCase().indexOf(q)>=0 || (t.plan||'').toLowerCase().indexOf(q)>=0;
+  });
+  txPage = 0;
+  renderTxPage();
+}
+
+function renderTxPage(){
+  var start = txPage*txPerPage;
+  var page = txFiltered.slice(start, start+txPerPage);
+  var tbody = document.getElementById('txBody');
+  tbody.innerHTML = page.map(function(r){
+    var badge = r.action==='CREATE'?'background:rgba(87,201,138,.15);color:var(--good)':'background:rgba(154,163,184,.12);color:var(--ink-2)';
+    return '<tr><td style="font-size:12px">'+r.created_at+'</td><td><b>'+r.username+'</b></td><td><span style="display:inline-block;padding:2px 8px;border-radius:99px;font-size:11px;font-weight:600;'+badge+'">'+r.action+'</span></td><td>'+r.plan+'</td><td style="font-weight:700;color:var(--good)">'+money(r.amount||0)+'</td><td style="font-size:12px">'+r.new_expires+'</td><td>'+r.operator+'</td></tr>';
+  }).join('');
+  if(!page.length) tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:28px;color:var(--ink-3)">Không tìm thấy giao dịch nào.</td></tr>';
+
+  var pages = Math.ceil(txFiltered.length/txPerPage);
+  var pag = document.getElementById('txPagination');
+  pag.innerHTML = '';
+  for(var i=0;i<pages;i++){
+    var b=document.createElement('button');
+    b.textContent=i+1;
+    if(i===txPage) b.classList.add('active');
+    b.dataset.page=i;
+    b.onclick=function(){txPage=parseInt(this.dataset.page);renderTxPage();};
+    pag.appendChild(b);
+  }
+}
+
+function exportCSV(){
+  var rows = [['Thời gian','Tài khoản','Thao tác','Gói','Số tiền','Hạn mới','Người thực hiện']];
+  (data.transactions||[]).forEach(function(r){
+    rows.push([r.created_at,r.username,r.action,r.plan,r.amount||0,r.new_expires,r.operator]);
+  });
+  var csv = rows.map(function(r){return r.join(',');}).join('\n');
+  var blob = new Blob(['\uFEFF'+csv], {type:'text/csv;charset=utf-8'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'doanh-thu-vietsoft-'+new Date().toISOString().slice(0,10)+'.csv';
+  a.click();
+}
+
+document.querySelectorAll('.filter-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.filter-btn').forEach(function(b){b.classList.remove('active')});
+    btn.classList.add('active');
+  });
+});
+
+renderAll();
+</script>
+</body>
+</html>

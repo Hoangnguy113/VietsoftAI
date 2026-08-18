@@ -1,0 +1,158 @@
+{% extends "public_base.html" %}
+{% block title %}Giới thiệu · Cài đặt · Bảng giá{% endblock %}
+{% block body %}
+
+<section id="gioithieu">
+  <div class="wrap">
+    <span class="eyebrow">{{ b.publisher_line }}</span>
+    <h1 class="hero">{{ b.intro_title }}</h1>
+    <p class="lead">{{ b.intro_short }}</p>
+    <div style="margin-top:22px;display:flex;gap:11px;flex-wrap:wrap">
+      <a class="btn" href="#banhang"
+         style="padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:800;
+                color:#fff;background:linear-gradient(90deg,#7c3aed,#06b6d4)">
+        🛒 Mua bản quyền
+      </a>
+      <a href="#caidat"
+         style="padding:12px 22px;border-radius:10px;text-decoration:none;font-weight:800;
+                color:#e9d5ff;border:1px solid #3b2d6e;background:#150e33">
+        💿 Hướng dẫn cài đặt
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="tinhnang">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>⭐ Tính năng nổi bật</h2>
+      <p>Toàn bộ dây chuyền sản xuất video trong một phần mềm.</p>
+    </div>
+    <div class="grid g2">
+      {% for f in b.features %}
+        <div class="feat">{{ f }}</div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="caidat">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>💿 {{ b.install_title }}</h2>
+      <p>Làm đúng thứ tự dưới đây là chạy được ngay trong 5 phút.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h3 style="margin-top:0">Các bước cài đặt</h3>
+        <ol class="steps">
+          {% for line in b.install_guide.split('\n') %}
+            {% if line.strip() %}<li>{{ line.strip().lstrip('①②③④⑤⑥⑦⑧⑨ ') }}</li>{% endif %}
+          {% endfor %}
+        </ol>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Yêu cầu cấu hình máy</h3>
+        <p class="pre">{{ b.sys_requirements }}</p>
+        <hr style="border:0;border-top:1px dashed #2c2154;margin:16px 0">
+        <p class="pre" style="color:#9a8fc4">{{ b.update_note }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="banggia">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>💳 Bảng giá các phiên bản</h2>
+      <p>Giá niêm yết trên trang này cũng chính là giá hiện trong phần mềm.</p>
+    </div>
+    <div class="plans">
+      {% for p in plans %}
+        <div class="plan" style="border-color:{{ p.color }}">
+          <div class="ic">{{ p.icon }}</div>
+          <div class="nm" style="color:{{ p.color }}">{{ p.name }}</div>
+          <div class="du">
+            {% if p.days >= 3650 %}Vĩnh viễn
+            {% elif p.days >= 365 %}{{ p.days // 365 }} năm
+            {% elif p.days >= 30 %}{{ p.days // 30 }} tháng
+            {% else %}{{ p.days }} ngày{% endif %}
+          </div>
+          <div class="pr">{% if p.price %}{{ money(p.price) }}{% else %}MIỄN PHÍ{% endif %}</div>
+          <div class="ds">{{ p.desc }}</div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="banhang">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>🛒 {{ b.sales_title }}</h2>
+      <p>Nhận tài khoản trong vòng 5 phút sau khi chuyển khoản.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h3 style="margin-top:0">Cách mua tài khoản</h3>
+        <p class="pre">{{ b.buy_guide }}</p>
+        <hr style="border:0;border-top:1px dashed #2c2154;margin:16px 0">
+        <h3 style="margin:0 0 6px">Thông tin chuyển khoản</h3>
+        <p class="pre" style="color:#fde68a">{{ b.bank_info }}</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Chính sách bán hàng</h3>
+        <p class="pre">{{ b.sales_info }}</p>
+        <hr style="border:0;border-top:1px dashed #2c2154;margin:16px 0">
+        <p class="pre" style="color:#9a8fc4">{{ b.warranty_note }}</p>
+        <div class="kv"><b>☎ Bán hàng</b><span>{{ b.sales_hotline }}</span></div>
+        <div class="kv"><b>✉ Email</b><span>{{ b.sales_email }}</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="hotro">
+  <div class="wrap">
+    <div class="sechead">
+      <h2>🛠️ {{ b.support_title }}</h2>
+      <p>{{ b.support_note }}</p>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <div class="kv"><b>Giờ làm việc</b><span>{{ b.support_hours }}</span></div>
+        <div class="kv"><b>Tổng đài</b><span>{{ b.support_hotline }}</span></div>
+        <div class="kv"><b>Zalo</b><span>{{ b.support_zalo }}</span></div>
+        <div class="kv"><b>Email kỹ thuật</b><span>{{ b.support_email }}</span></div>
+        <div class="kv"><b>Trang chủ</b><span>{{ b.company_web }}</span></div>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Các kênh hỗ trợ</h3>
+        <p class="pre">{{ b.support_channels }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="phaply">
+  <div class="wrap">
+    <div class="card legal">
+      <h2>⚖️ {{ b.legal_title }}</h2>
+      <div class="warnbar" style="margin:14px 0 16px">
+        Khi cài đặt và sử dụng phần mềm, người dùng <b>TỰ CHỊU HOÀN TOÀN TRÁCH NHIỆM
+        TRƯỚC PHÁP LUẬT VIỆT NAM</b> và pháp luật quốc tế đối với mọi nội dung, hình
+        ảnh, âm thanh và video do mình tạo ra, chỉnh sửa và phát hành bằng phần mềm.
+        Ở màn hình đăng nhập của phần mềm có ô cam kết <b>bắt buộc</b> — không tích
+        thì không sử dụng được.
+      </div>
+      <p class="pre" style="color:#fde68a;font-weight:600">{{ b.legal_summary }}</p>
+      <hr style="border:0;border-top:1px dashed #6b4a12;margin:18px 0">
+      <p class="pre" style="max-height:420px;overflow:auto;padding-right:8px">{{ b.legal_terms }}</p>
+      <p style="margin:16px 0 0">
+        <a href="{{ url_for('page_public_legal') }}">→ Xem toàn văn điều khoản ở trang riêng</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

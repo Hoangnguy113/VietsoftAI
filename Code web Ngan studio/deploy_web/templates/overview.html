@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Tổng quan{% endblock %}
+{% block h1 %}📊 Tổng Quan{% endblock %}
+{% block sub %}Cập nhật lúc {{ now.strftime('%H:%M:%S · %d/%m/%Y') }}{% endblock %}
+{% block body %}
+
+<div class="cards">
+  <div class="card"><div class="lbl">Tổng tài khoản</div><div class="val">{{ total }}</div></div>
+  <div class="card c-ok"><div class="lbl">Đang hoạt động</div><div class="val">{{ actives }}</div></div>
+  <div class="card c-danger"><div class="lbl">Đã hết hạn</div><div class="val">{{ expired }}</div></div>
+  <div class="card c-warn"><div class="lbl">Bị khoá</div><div class="val">{{ locked }}</div></div>
+  <div class="card c-accent"><div class="lbl">Đang online</div><div class="val">{{ online|length }}</div></div>
+</div>
+
+<div class="cards">
+  <div class="card c-ok"><div class="lbl">Doanh thu tổng</div>
+    <div class="val sm">{{ money(revenue.total or 0) }}</div></div>
+  <div class="card"><div class="lbl">Tháng này</div>
+    <div class="val sm">{{ money(revenue.this_month or 0) }}</div></div>
+  <div class="card"><div class="lbl">Hôm nay</div>
+    <div class="val sm">{{ money(revenue.today or 0) }}</div></div>
+</div>
+
+<div class="panel">
+  <h2>🔴 Đang dùng phần mềm ({{ online|length }})</h2>
+  {% if online %}
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Tài khoản</th><th>Máy</th><th>IP</th><th>Bắt đầu</th><th>Điểm danh</th></tr></thead>
+    <tbody>{% for s in online %}
+      <tr>
+        <td><span class="dot on"></span><b>{{ s.username }}</b></td>
+        <td>{{ s.machine_label or '—' }}</td>
+        <td class="mono">{{ s.ip or '—' }}</td>
+        <td>{{ s.created_at }}</td>
+        <td>{{ s.idle_sec }} giây trước</td>
+      </tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% else %}<div class="empty">Chưa có ai đang dùng phần mềm.</div>{% endif %}
+</div>
+
+<div class="panel">
+  <h2>⏰ Sắp hết hạn trong 7 ngày ({{ expiring|length }})</h2>
+  {% if expiring %}
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Tài khoản</th><th>Tên</th><th>Gói</th><th>Còn lại</th><th>Hết hạn</th><th>Liên hệ</th></tr></thead>
+    <tbody>{% for u in expiring %}
+      <tr>
+        <td><b>{{ u.username }}</b></td>
+        <td>{{ u.display_name or '—' }}</td>
+        <td><span class="tag t-accent">{{ u.plan_name or u.plan }}</span></td>
+        <td><span class="tag {{ 't-danger' if u.days_left <= 2 else 't-warn' }}">{{ u.days_left }} ngày</span></td>
+        <td>{{ u.expires_at }}</td>
+        <td>{{ u.phone or u.email or '—' }}</td>
+      </tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% else %}<div class="empty">Không có tài khoản nào sắp hết hạn.</div>{% endif %}
+</div>
+
+<div class="panel">
+  <h2>💰 Doanh thu theo gói</h2>
+  {% if by_plan %}
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Gói</th><th>Lượt bán</th><th>Doanh thu</th></tr></thead>
+    <tbody>{% for p in by_plan %}
+      <tr><td>{{ p.plan_name or p.plan }}</td><td>{{ p.count }}</td>
+          <td><b>{{ money(p.amount or 0) }}</b></td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% else %}<div class="empty">Chưa có dữ liệu doanh thu.</div>{% endif %}
+</div>
+
+{% endblock %}

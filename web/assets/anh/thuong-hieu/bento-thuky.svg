@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgBt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E1926"/>
+      <stop offset="100%" stop-color="#070C12"/>
+    </linearGradient>
+    <linearGradient id="cyanBt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7EE787"/>
+      <stop offset="50%" stop-color="#4FD1D9"/>
+      <stop offset="100%" stop-color="#3B82F6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="340" rx="12" fill="url(#bgBt)" stroke="#1F3348" stroke-width="1.5"/>
+
+  <!-- Left: Audio Diarization Preview -->
+  <g transform="translate(18, 18)">
+    <rect width="320" height="304" rx="8" fill="#091018" stroke="#1D2E42"/>
+    
+    <!-- Audio Waveform -->
+    <g transform="translate(14, 14)">
+      <rect width="292" height="60" rx="6" fill="#101C2A"/>
+      <g fill="url(#cyanBt)">
+        <rect x="10" y="24" width="4" height="16" rx="2"/>
+        <rect x="20" y="14" width="4" height="36" rx="2"/>
+        <rect x="30" y="6" width="4" height="50" rx="2"/>
+        <rect x="40" y="18" width="4" height="28" rx="2"/>
+        <rect x="50" y="10" width="4" height="42" rx="2"/>
+        <rect x="60" y="22" width="4" height="18" rx="2"/>
+        <rect x="70" y="8" width="4" height="46" rx="2"/>
+        <rect x="80" y="16" width="4" height="30" rx="2"/>
+        <rect x="90" y="12" width="4" height="38" rx="2"/>
+        <rect x="100" y="6" width="4" height="50" rx="2"/>
+        <rect x="110" y="16" width="4" height="30" rx="2"/>
+        <rect x="120" y="22" width="4" height="18" rx="2"/>
+        <rect x="130" y="10" width="4" height="42" rx="2"/>
+        <rect x="140" y="8" width="4" height="46" rx="2"/>
+        <rect x="150" y="18" width="4" height="26" rx="2"/>
+        <rect x="160" y="14" width="4" height="34" rx="2"/>
+        <rect x="170" y="6" width="4" height="50" rx="2"/>
+        <rect x="180" y="16" width="4" height="30" rx="2"/>
+        <rect x="190" y="20" width="4" height="22" rx="2"/>
+        <rect x="200" y="12" width="4" height="38" rx="2"/>
+        <rect x="210" y="24" width="4" height="14" rx="2"/>
+        <rect x="220" y="10" width="4" height="42" rx="2"/>
+        <rect x="230" y="16" width="4" height="30" rx="2"/>
+        <rect x="240" y="8" width="4" height="46" rx="2"/>
+        <rect x="250" y="22" width="4" height="18" rx="2"/>
+        <rect x="260" y="14" width="4" height="34" rx="2"/>
+        <rect x="270" y="18" width="4" height="26" rx="2"/>
+      </g>
+    </g>
+
+    <!-- Diarization Bubble -->
+    <g transform="translate(14, 86)">
+      <rect width="292" height="66" rx="6" fill="#132334" stroke="#233E5C"/>
+      <circle cx="20" cy="20" r="10" fill="#4FD1D9"/>
+      <text x="16" y="24" fill="#061822" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="800">S1</text>
+      <text x="38" y="22" fill="#4FD1D9" font-family="sans-serif" font-size="11" font-weight="700">ThS. Hoàng Chí Ngụy (Chủ tọa)</text>
+      <text x="38" y="44" fill="#FFFFFF" font-family="sans-serif" font-size="10">"Kết luận cuộc họp và phân công nhiệm vụ..."</text>
+    </g>
+
+    <g transform="translate(14, 162)">
+      <rect width="292" height="66" rx="6" fill="#132334" stroke="#233E5C"/>
+      <circle cx="20" cy="20" r="10" fill="#E8B54B"/>
+      <text x="16" y="24" fill="#14100A" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="800">S2</text>
+      <text x="38" y="22" fill="#E8B54B" font-family="sans-serif" font-size="11" font-weight="700">Nguyễn Thu Trang (Thư ký)</text>
+      <text x="38" y="44" fill="#FFFFFF" font-family="sans-serif" font-size="10">"Biên bản Word đã được tạo tự động chuẩn Nghị định..."</text>
+    </g>
+
+    <g transform="translate(14, 238)">
+      <rect width="292" height="50" rx="6" fill="#162E44" stroke="#4FD1D9"/>
+      <text x="14" y="30" fill="#4FD1D9" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">📄 XUẤT .DOCX CHUẨN NGHỊ ĐỊNH 30</text>
+    </g>
+  </g>
+
+  <!-- Right: Details -->
+  <g transform="translate(354, 18)">
+    <rect width="228" height="304" rx="8" fill="#0C1520" stroke="#1D2E42"/>
+    
+    <text x="16" y="28" fill="#4FD1D9" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700">THƯ KÝ AI v2.0</text>
+    
+    <g transform="translate(16, 42)">
+      <rect width="196" height="52" rx="6" fill="#142130" stroke="#233B56"/>
+      <text x="10" y="20" fill="#FFFFFF" font-family="sans-serif" font-size="10" font-weight="700">Tách người nói 98%</text>
+      <text x="10" y="38" fill="#94A3B8" font-family="sans-serif" font-size="9">Nhận diện giọng &amp; đổi tên 1-click</text>
+    </g>
+
+    <g transform="translate(16, 104)">
+      <rect width="196" height="52" rx="6" fill="#142130" stroke="#233B56"/>
+      <text x="10" y="20" fill="#FFFFFF" font-family="sans-serif" font-size="10" font-weight="700">Bảo mật Local First</text>
+      <text x="10" y="38" fill="#94A3B8" font-family="sans-serif" font-size="9">100% Offline với Whisper.cpp</text>
+    </g>
+
+    <g transform="translate(16, 166)">
+      <rect width="196" height="52" rx="6" fill="#142130" stroke="#233B56"/>
+      <text x="10" y="20" fill="#FFFFFF" font-family="sans-serif" font-size="10" font-weight="700">Soạn thảo Ribbon Word</text>
+      <text x="10" y="38" fill="#94A3B8" font-family="sans-serif" font-size="9">4 Mẫu biên bản cơ quan chuẩn</text>
+    </g>
+
+    <g transform="translate(16, 230)">
+      <rect width="196" height="54" rx="6" fill="#122B38" stroke="#4FD1D9"/>
+      <text x="10" y="24" fill="#57C98A" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="800">GIÁ TỪ: 199.000đ/tháng</text>
+      <text x="10" y="42" fill="#4FD1D9" font-family="sans-serif" font-size="9.5">Hoặc 2.990.000đ mua trọn đời →</text>
+    </g>
+  </g>
+</svg>

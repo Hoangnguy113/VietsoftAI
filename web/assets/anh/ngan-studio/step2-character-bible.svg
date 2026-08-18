@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgCb" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14110B"/>
+      <stop offset="100%" stop-color="#090805"/>
+    </linearGradient>
+    <linearGradient id="goldCb" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#E8B54B"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="400" rx="14" fill="url(#bgCb)" stroke="#382C17" stroke-width="1.5"/>
+
+  <!-- Top Bar -->
+  <path d="M 0,14 Q 0,0 14,0 L 586,0 Q 600,0 600,14 L 600,38 L 0,38 Z" fill="#20190D"/>
+  <circle cx="20" cy="19" r="5" fill="#EF4444"/>
+  <circle cx="36" cy="19" r="5" fill="#F59E0B"/>
+  <circle cx="52" cy="19" r="5" fill="#10B981"/>
+  <text x="75" y="24" fill="#E8B54B" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">CHARACTER BIBLE — 14 REFERENCE NODES & FACE LOCK</text>
+  <rect x="475" y="10" width="110" height="18" rx="9" fill="#3B2A10" stroke="#E8B54B" stroke-width="1"/>
+  <text x="487" y="23" fill="#E8B54B" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700">ĐỒNG NHẤT 97.4%</text>
+
+  <!-- Left Side: 14 Reference Photos Grid -->
+  <g transform="translate(20, 50)">
+    <rect width="270" height="330" rx="8" fill="#17130C" stroke="#2B210F"/>
+    <text x="14" y="26" fill="#FDE68A" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">14 GÓC ẢNH REFERENCE KHÓA NHÂN VẬT</text>
+    
+    <!-- 8 Sample Nodes -->
+    <g transform="translate(14, 38)">
+      <!-- Node 1 (Front) -->
+      <rect width="54" height="60" rx="6" fill="#241B0D" stroke="#E8B54B" stroke-width="1.5"/>
+      <circle cx="27" cy="24" r="14" fill="#E8B54B"/>
+      <text x="14" y="52" fill="#FFFFFF" font-family="sans-serif" font-size="8.5">Chính diện</text>
+
+      <!-- Node 2 (Left 45) -->
+      <g transform="translate(62, 0)">
+        <rect width="54" height="60" rx="6" fill="#1C160C" stroke="#3D2D14"/>
+        <circle cx="27" cy="24" r="14" fill="#A88234"/>
+        <text x="13" y="52" fill="#D1C4AC" font-family="sans-serif" font-size="8.5">Nghiêng 45°</text>
+      </g>
+
+      <!-- Node 3 (Right 45) -->
+      <g transform="translate(124, 0)">
+        <rect width="54" height="60" rx="6" fill="#1C160C" stroke="#3D2D14"/>
+        <circle cx="27" cy="24" r="14" fill="#A88234"/>
+        <text x="12" y="52" fill="#D1C4AC" font-family="sans-serif" font-size="8.5">Nghiêng phải</text>
+      </g>
+
+      <!-- Node 4 (Profile) -->
+      <g transform="translate(186, 0)">
+        <rect width="54" height="60" rx="6" fill="#1C160C" stroke="#3D2D14"/>
+        <circle cx="27" cy="24" r="14" fill="#A88234"/>
+        <text x="18" y="52" fill="#D1C4AC" font-family="sans-serif" font-size="8.5">Góc 90°</text>
+      </g>
+
+      <!-- Row 2 -->
+      <g transform="translate(0, 68)">
+        <rect width="54" height="60" rx="6" fill="#1C160C" stroke="#3D2D14"/>
+        <circle cx="27" cy="24" r="14" fill="#A88234"/>
+        <text x="15" y="52" fill="#D1C4AC" font-family="sans-serif" font-size="8.5">Cười tươi</text>
+      </g>
+      <g transform="translate(62, 68)">
+        <rect width="54" height="60" rx="6" fill="#1C160C" stroke="#3D2D14"/>
+        <circle cx="27" cy="24" r="14" fill="#A88234"/>
+        <text x="14" y="52" fill="#D1C4AC" font-family="sans-serif" font-size="8.5">Nghiêm túc</text>
+      </g>
+      <g transform="translate(124, 68)">
+        <rect width="54" height="60" rx="6" fill="#1C160C" stroke="#3D2D14"/>
+        <circle cx="27" cy="24" r="14" fill="#A88234"/>
+        <text x="16" y="52" fill="#D1C4AC" font-family="sans-serif" font-size="8.5">Toàn thân</text>
+      </g>
+      <g transform="translate(186, 68)">
+        <rect width="54" height="60" rx="6" fill="#1C160C" stroke="#3D2D14"/>
+        <circle cx="27" cy="24" r="14" fill="#A88234"/>
+        <text x="15" y="52" fill="#D1C4AC" font-family="sans-serif" font-size="8.5">+6 ảnh khác</text>
+      </g>
+    </g>
+
+    <!-- Continuity Parameters -->
+    <g transform="translate(14, 180)">
+      <rect width="240" height="135" rx="6" fill="#221B0F" stroke="#3D2D14"/>
+      <text x="12" y="22" fill="#FDE68A" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">THÔNG SỐ KHÓA LIÊN TỤC:</text>
+      <text x="12" y="44" fill="#FFFFFF" font-family="sans-serif" font-size="9.5">• Khuôn mặt (Face ID Mesh): <b style="color:#57C98A;">100% Khóa</b></text>
+      <text x="12" y="64" fill="#FFFFFF" font-family="sans-serif" font-size="9.5">• Trang phục (Outfit Consistency): <b style="color:#57C98A;">Áo vest đen</b></text>
+      <text x="12" y="84" fill="#FFFFFF" font-family="sans-serif" font-size="9.5">• Kiểu tóc &amp; Màu da: <b style="color:#57C98A;">Đồng nhất xuyên suốt</b></text>
+      <text x="12" y="104" fill="#FFFFFF" font-family="sans-serif" font-size="9.5">• Seed cố định: <b style="color:#E8B54B;font-family:monospace;">#98214472</b></text>
+      <text x="12" y="122" fill="#E8B54B" font-family="'JetBrains Mono', monospace" font-size="9">✓ Áp dụng tự động cho 100+ cảnh</text>
+    </g>
+  </g>
+
+  <!-- Right Side: Mesh Comparison Output -->
+  <g transform="translate(305, 50)">
+    <rect width="275" height="330" rx="8" fill="#17130C" stroke="#2B210F"/>
+    <text x="14" y="26" fill="#FDE68A" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">KẾT QUẢ RENDER ĐỒNG NHẤT 97.4%</text>
+
+    <!-- Character Big Portrait with Mesh -->
+    <rect x="14" y="38" width="247" height="190" rx="8" fill="#0C0A06" stroke="#3D2D14"/>
+    <circle cx="137" cy="115" r="50" fill="url(#goldCb)" opacity="0.85"/>
+    <path d="M 87,215 Q 137,160 187,215 Z" fill="url(#goldCb)"/>
+    <!-- Face Landmarks / Mesh Lines -->
+    <circle cx="122" cy="105" r="3" fill="#FFFFFF"/>
+    <circle cx="152" cy="105" r="3" fill="#FFFFFF"/>
+    <circle cx="137" cy="120" r="2.5" fill="#FFFFFF"/>
+    <path d="M 125,135 Q 137,145 149,135" stroke="#FFFFFF" stroke-width="1.5" fill="none"/>
+    <line x1="122" y1="105" x2="152" y2="105" stroke="#FFFFFF" stroke-width="0.8" opacity="0.7"/>
+    <line x1="137" y1="90" x2="137" y2="135" stroke="#FFFFFF" stroke-width="0.8" opacity="0.7"/>
+    
+    <rect x="24" y="48" width="130" height="20" rx="4" fill="#000000" opacity="0.8"/>
+    <text x="32" y="62" fill="#57C98A" font-family="'JetBrains Mono', monospace" font-size="9.5">● FACE MATCH: 97.4%</text>
+
+    <!-- Video Series continuity badge -->
+    <g transform="translate(14, 240)">
+      <rect width="247" height="80" rx="6" fill="#241B0D" stroke="#E8B54B"/>
+      <text x="14" y="24" fill="#E8B54B" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700">DỰNG PHIM SERIES DÀI TẬP</text>
+      <text x="14" y="44" fill="#FFFFFF" font-family="sans-serif" font-size="10">Một nhân vật xuất hiện ở tập 1 đến tập 100</text>
+      <text x="14" y="60" fill="#D1C4AC" font-family="sans-serif" font-size="9.5">vẫn giữ nguyên 100% thần thái và nhận diện thương hiệu.</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Lịch sử · Doanh thu{% endblock %}
+{% block h1 %}🧾 Lịch Sử · Doanh Thu{% endblock %}
+{% block sub %}{{ rows|length }} bản ghi{% endblock %}
+{% block body %}
+
+<div class="cards">
+  <div class="card c-ok"><div class="lbl">Tổng doanh thu</div><div class="val sm">{{ money(revenue.total or 0) }}</div></div>
+  <div class="card"><div class="lbl">Tháng này</div><div class="val sm">{{ money(revenue.this_month or 0) }}</div></div>
+  <div class="card"><div class="lbl">Hôm nay</div><div class="val sm">{{ money(revenue.today or 0) }}</div></div>
+</div>
+
+<div class="panel">
+  <form method="get" class="row">
+    <input name="username" value="{{ who }}" placeholder="Lọc theo tài khoản…" style="flex:1">
+    <button class="btn btn-p">Lọc</button>
+    {% if who %}<a class="btn" href="{{ url_for('page_history') }}">Bỏ lọc</a>{% endif %}
+  </form>
+</div>
+
+<div class="panel">
+  <h2>Doanh thu 12 tháng gần nhất</h2>
+  {% if by_month %}
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Tháng</th><th>Lượt</th><th>Doanh thu</th><th style="width:40%"></th></tr></thead>
+    <tbody>
+      {% set mx = (by_month | map(attribute='amount') | max) or 1 %}
+      {% for m in by_month %}
+      <tr><td>{{ m.month }}</td><td>{{ m.count }}</td><td><b>{{ money(m.amount or 0) }}</b></td>
+        <td><div class="bar"><i style="width:{{ (m.amount / mx * 100) | round(1) }}%"></i></div></td></tr>
+      {% endfor %}
+    </tbody>
+  </table></div>
+  {% else %}<div class="empty">Chưa có dữ liệu.</div>{% endif %}
+</div>
+
+<div class="panel">
+  <h2>Nhật ký thao tác</h2>
+  {% if rows %}
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>Thời gian</th><th>Tài khoản</th><th>Thao tác</th><th>Gói</th>
+      <th>Ngày</th><th>Số tiền</th><th>Hạn mới</th><th>Người thực hiện</th></tr></thead>
+    <tbody>{% for r in rows %}
+      <tr>
+        <td style="font-size:13px">{{ r.created_at }}</td>
+        <td><b>{{ r.username }}</b></td>
+        <td><span class="tag {{ 't-ok' if r.action in ('CREATE','EXTEND') else 't-dim' }}">{{ r.action }}</span></td>
+        <td>{{ r.plan or '—' }}</td>
+        <td>{{ r.days or 0 }}</td>
+        <td>{{ money(r.amount or 0) }}</td>
+        <td style="font-size:13px">{{ r.new_expires or '—' }}</td>
+        <td>{{ r.operator or '—' }}</td>
+      </tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% else %}<div class="empty">Chưa có bản ghi nào.</div>{% endif %}
+</div>
+{% endblock %}

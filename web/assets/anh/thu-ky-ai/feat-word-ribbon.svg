@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgTk3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B131E"/>
+      <stop offset="100%" stop-color="#06090E"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="400" rx="14" fill="url(#bgTk3)" stroke="#1F2D3D" stroke-width="1.5"/>
+
+  <!-- Top Bar -->
+  <path d="M 0,14 Q 0,0 14,0 L 586,0 Q 600,0 600,14 L 600,38 L 0,38 Z" fill="#111B29"/>
+  <circle cx="20" cy="19" r="5" fill="#EF4444"/>
+  <circle cx="36" cy="19" r="5" fill="#F59E0B"/>
+  <circle cx="52" cy="19" r="5" fill="#10B981"/>
+  <text x="75" y="24" fill="#60A5FA" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">WORD RIBBON EDITOR &amp; 4 DECREE-30 TEMPLATES (.DOCX)</text>
+  <rect x="500" y="10" width="85" height="18" rx="9" fill="#1E3A8A" stroke="#60A5FA" stroke-width="1"/>
+  <text x="512" y="23" fill="#93C5FD" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700">WORD READY</text>
+
+  <!-- Container -->
+  <g transform="translate(20, 50)">
+    <rect width="560" height="330" rx="8" fill="#0D1622" stroke="#1C2B3C"/>
+
+    <!-- Ribbon Toolbar -->
+    <g transform="translate(14, 12)">
+      <rect width="532" height="34" rx="4" fill="#1E293B" stroke="#334155"/>
+      <text x="14" y="22" fill="#93C5FD" font-family="sans-serif" font-size="11" font-weight="700">Tệp</text>
+      <text x="50" y="22" fill="#FFFFFF" font-family="sans-serif" font-size="11" font-weight="700">Trang đầu</text>
+      <text x="115" y="22" fill="#94A3B8" font-family="sans-serif" font-size="11">Chèn</text>
+      <text x="160" y="22" fill="#94A3B8" font-family="sans-serif" font-size="11">Bố trí</text>
+      <text x="210" y="22" fill="#94A3B8" font-family="sans-serif" font-size="11">Biểu mẫu</text>
+      <text x="280" y="22" fill="#94A3B8" font-family="sans-serif" font-size="11">Xem lại</text>
+
+      <rect x="420" y="6" width="102" height="22" rx="4" fill="#2563EB"/>
+      <text x="430" y="21" fill="#FFFFFF" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700">📥 XUẤT .DOCX</text>
+    </g>
+
+    <!-- Document Preview Sheet -->
+    <g transform="translate(14, 54)">
+      <rect width="532" height="262" rx="6" fill="#F8FAFC" stroke="#CBD5E1"/>
+      
+      <!-- Document Header (Decree 30) -->
+      <g transform="translate(20, 20)">
+        <text x="0" y="16" fill="#0F172A" font-family="sans-serif" font-size="11" font-weight="800">CƠ QUAN CHỦ QUẢN</text>
+        <text x="0" y="32" fill="#0F172A" font-family="sans-serif" font-size="11" font-weight="800">CÔNG TY VIETSOFT AI</text>
+        <text x="0" y="46" fill="#475569" font-family="sans-serif" font-size="9">Số: 18/BB-VSAI</text>
+
+        <!-- Right Header -->
+        <g transform="translate(270, 0)">
+          <text x="0" y="16" fill="#0F172A" font-family="sans-serif" font-size="11" font-weight="800">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</text>
+          <text x="44" y="32" fill="#334155" font-family="sans-serif" font-size="10" font-weight="700">Độc lập - Tự do - Hạnh phúc</text>
+          <line x1="50" y1="38" x2="190" y2="38" stroke="#64748B" stroke-width="1"/>
+          <text x="24" y="52" fill="#64748B" font-family="sans-serif" font-size="9">Hà Nội, ngày 18 tháng 08 năm 2026</text>
+        </g>
+      </g>
+
+      <!-- Document Title -->
+      <text x="180" y="98" fill="#0F172A" font-family="sans-serif" font-size="13" font-weight="800">BIÊN BẢN CUỘC HỌP GIAO BAN</text>
+      <text x="150" y="114" fill="#475569" font-family="sans-serif" font-size="10">Về việc triển khai giải pháp Trí Tuệ Nhân Tạo quý 3</text>
+
+      <!-- Summary Table -->
+      <g transform="translate(20, 126)">
+        <rect width="492" height="70" fill="#F1F5F9" stroke="#CBD5E1"/>
+        <line x1="0" y1="22" x2="492" y2="22" stroke="#CBD5E1"/>
+        <line x1="200" y1="0" x2="200" y2="70" stroke="#CBD5E1"/>
+        <line x1="360" y1="0" x2="360" y2="70" stroke="#CBD5E1"/>
+
+        <text x="10" y="16" fill="#0F172A" font-family="sans-serif" font-size="9.5" font-weight="700">Nội dung kết luận</text>
+        <text x="210" y="16" fill="#0F172A" font-family="sans-serif" font-size="9.5" font-weight="700">Đơn vị chủ trì</text>
+        <text x="370" y="16" fill="#0F172A" font-family="sans-serif" font-size="9.5" font-weight="700">Thời hạn hoàn thành</text>
+
+        <text x="10" y="40" fill="#334155" font-family="sans-serif" font-size="9">1. Duyệt kiến trúc Đa sản phẩm</text>
+        <text x="210" y="40" fill="#334155" font-family="sans-serif" font-size="9">Ban Kiến Trúc AI</text>
+        <text x="370" y="40" fill="#059669" font-family="sans-serif" font-size="9" font-weight="700">20/08/2026</text>
+
+        <text x="10" y="58" fill="#334155" font-family="sans-serif" font-size="9">2. Tích hợp thanh toán VietQR &amp; Cổng</text>
+        <text x="210" y="58" fill="#334155" font-family="sans-serif" font-size="9">Phòng Kỹ Thuật</text>
+        <text x="370" y="58" fill="#059669" font-family="sans-serif" font-size="9" font-weight="700">22/08/2026</text>
+      </g>
+
+      <!-- Signature Section -->
+      <g transform="translate(40, 210)">
+        <text x="20" y="18" fill="#475569" font-family="sans-serif" font-size="9.5" font-weight="700">THƯ KÝ CUỘC HỌP</text>
+        <text x="330" y="18" fill="#475569" font-family="sans-serif" font-size="9.5" font-weight="700">CHỦ TỌA CUỘC HỌP</text>
+        <text x="38" y="38" fill="#0F172A" font-family="sans-serif" font-size="10" font-weight="800">Nguyễn Thu Trang</text>
+        <text x="332" y="38" fill="#0F172A" font-family="sans-serif" font-size="10" font-weight="800">ThS. Hoàng Chí Ngụy</text>
+      </g>
+    </g>
+  </g>
+</svg>

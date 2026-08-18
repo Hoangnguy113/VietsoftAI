@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trung Tâm Quản Trị | NGÂN STUDIO</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0722; --panel:#150e33; --panel2:#1d1440; --line:#3b2d6e;
+  --vio:#7c3aed; --vio2:#a855f7; --pink:#f0abfc;
+  --txt:#f4f1ff; --muted:#8b80b5;
+  --ok:#22c55e; --warn:#f59e0b; --err:#ef4444; --info:#0ea5e9;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:Inter,'Segoe UI',system-ui,sans-serif;
+  background:var(--bg); color:var(--txt); font-size:14px; line-height:1.55;
+}
+button,input,select,textarea{font-family:inherit;font-size:14px}
+
+/* ── Thanh tiêu đề ───────────────────────────────────────────── */
+.topbar{
+  height:58px; display:flex; align-items:center; gap:14px; padding:0 20px;
+  background:linear-gradient(90deg,#4a044e 0%,#581c87 50%,#123255 100%);
+  border-bottom:2px solid var(--vio2); position:sticky; top:0; z-index:50;
+}
+.topbar h1{font-size:16px;font-weight:900;color:var(--pink);letter-spacing:.4px}
+.topbar .spacer{flex:1}
+.chip{
+  background:rgba(168,85,247,.18); border:1px solid var(--vio);
+  padding:5px 12px; border-radius:20px; font-size:12px; color:#e9d5ff;
+}
+
+/* ── Thẻ (tab) ───────────────────────────────────────────────── */
+.tabbar{
+  display:flex; gap:4px; padding:10px 16px 0; background:var(--panel);
+  border-bottom:1px solid var(--line); overflow-x:auto; position:sticky; top:58px; z-index:40;
+}
+.tab{
+  padding:10px 16px; border:1px solid transparent; border-bottom:none;
+  border-radius:9px 9px 0 0; background:transparent; color:var(--muted);
+  cursor:pointer; white-space:nowrap; font-weight:600; font-size:13.5px;
+}
+.tab:hover{color:var(--txt);background:rgba(124,58,237,.12)}
+.tab.active{background:var(--bg);color:var(--pink);border-color:var(--line);font-weight:800}
+.page{display:none;padding:20px}
+.page.active{display:block}
+
+/* ── Thành phần chung ────────────────────────────────────────── */
+.card{
+  background:var(--panel); border:1px solid var(--line);
+  border-radius:12px; padding:16px; margin-bottom:16px;
+}
+.card h3{font-size:14px;color:var(--pink);margin-bottom:12px;font-weight:800}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.stat{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px}
+.stat .ico{font-size:22px}
+.stat .lbl{color:var(--muted);font-size:12px;margin-top:6px}
+.stat .val{font-size:24px;font-weight:900;margin-top:2px}
+.stat .sub{color:var(--muted);font-size:11.5px;margin-top:2px}
+
+button{
+  background:var(--panel2); color:var(--txt); border:1px solid var(--line);
+  padding:8px 14px; border-radius:8px; cursor:pointer; font-weight:600;
+}
+button:hover{border-color:var(--vio2);background:#241a52}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.accent{background:linear-gradient(90deg,var(--vio),var(--vio2));border:none;color:#fff}
+button.accent:hover{filter:brightness(1.15)}
+button.danger{background:#7f1d1d;border-color:#b91c1c}
+button.danger:hover{background:#991b1b}
+button.sm{padding:5px 10px;font-size:12.5px}
+
+input,select,textarea{
+  background:#120c2e; color:var(--txt); border:1px solid var(--line);
+  padding:9px 11px; border-radius:8px; width:100%;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--vio2)}
+textarea{min-height:90px;resize:vertical;font-family:inherit}
+label{display:block;color:var(--muted);font-size:12.5px;margin-bottom:5px;margin-top:10px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:0 0 auto}
+.row .grow{flex:1 1 200px}
+
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--pink);font-weight:700;background:var(--panel2);position:sticky;top:0}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:rgba(124,58,237,.12)}
+tbody tr.sel{background:rgba(168,85,247,.22)}
+.scroll{overflow:auto;max-height:60vh;border:1px solid var(--line);border-radius:10px}
+
+.badge{padding:3px 9px;border-radius:20px;font-size:11.5px;font-weight:700;display:inline-block}
+.b-ok{background:rgba(34,197,94,.18);color:#4ade80}
+.b-warn{background:rgba(245,158,11,.18);color:#fbbf24}
+.b-err{background:rgba(239,68,68,.18);color:#f87171}
+.b-info{background:rgba(14,165,233,.18);color:#38bdf8}
+
+#toast{
+  position:fixed;right:20px;bottom:20px;z-index:999;display:flex;
+  flex-direction:column;gap:8px;max-width:420px;
+}
+.toast{
+  padding:13px 16px;border-radius:10px;border-left:4px solid;
+  background:var(--panel2);box-shadow:0 8px 28px rgba(0,0,0,.5);
+  animation:sl .25s ease; white-space:pre-line; font-size:13px;
+}
+@keyframes sl{from{transform:translateX(30px);opacity:0}}
+.t-ok{border-color:var(--ok)} .t-err{border-color:var(--err)} .t-info{border-color:var(--info)}
+
+.bars{display:flex;align-items:flex-end;gap:6px;height:170px;padding-top:10px}
+.bar{flex:1;background:linear-gradient(180deg,var(--vio2),var(--vio));border-radius:5px 5px 0 0;
+     min-height:3px;position:relative}
+.bar span{position:absolute;bottom:-20px;left:0;right:0;text-align:center;
+          font-size:10px;color:var(--muted)}
+.bar b{position:absolute;top:-19px;left:0;right:0;text-align:center;
+       font-size:10px;color:var(--pink);font-weight:700}
+
+.gate{max-width:420px;margin:14vh auto;text-align:center}
+.mono{font-family:ui-monospace,Consolas,monospace}
+.hint{color:var(--muted);font-size:12px;margin-top:6px}
+.split{display:grid;grid-template-columns:1fr 320px;gap:14px}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- CỔNG ĐĂNG NHẬP -->
+<div id="gate" class="gate">
+  <div class="card">
+    <h3>🔐 ĐĂNG NHẬP QUẢN TRỊ</h3>
+    <label>Tài khoản</label><input id="g-user" autocomplete="username">
+    <label>Mật khẩu</label><input id="g-pass" type="password" autocomplete="current-password">
+    <div style="margin-top:14px"><button class="accent" style="width:100%" onclick="doLogin()">Đăng nhập</button></div>
+    <div id="g-err" class="hint" style="color:#f87171"></div>
+  </div>
+</div>
+
+<!-- GIAO DIỆN CHÍNH -->
+<div id="app" style="display:none">
+  <div class="topbar">
+    <h1>👥 TRUNG TÂM QUẢN LÝ TÀI KHOẢN &amp; DOANH THU</h1>
+    <span class="spacer"></span>
+    <span class="chip" id="who"></span>
+    <button class="sm" onclick="loadAll()">🔄 Làm mới</button>
+    <button class="sm" onclick="logout()">Thoát</button>
+  </div>
+
+  <div class="tabbar" id="tabbar"></div>
+
+  <!-- 1. TỔNG QUAN -->
+  <div class="page" id="p-overview">
+    <div class="grid g4" id="stats"></div>
+    <div class="card"><h3>📈 Doanh thu 12 tháng gần nhất</h3><div class="bars" id="chart"></div></div>
+    <div class="grid g2">
+      <div class="card"><h3>💳 Doanh thu theo gói</h3><div id="byplan"></div></div>
+      <div class="card"><h3>⏰ Khách sắp hết hạn (7 ngày) — nên gọi gia hạn</h3><div id="expiring"></div></div>
+    </div>
+  </div>
+
+  <!-- 2. TÀI KHOẢN -->
+  <div class="page" id="p-accounts">
+    <div class="split">
+      <div class="card">
+        <div class="row" style="margin-bottom:10px">
+          <input class="grow" id="q" placeholder="🔍 Tìm theo tài khoản, họ tên, điện thoại…" oninput="renderAccounts()">
+          <select id="f-status" style="width:170px" onchange="renderAccounts()">
+            <option value="">Tất cả trạng thái</option>
+            <option value="valid">Còn hạn</option>
+            <option value="expired">Hết hạn</option>
+            <option value="off">Đang khoá</option>
+          </select>
+          <button class="sm" onclick="exportCsv('accounts')">⬇ CSV</button>
+        </div>
+        <div class="scroll"><table>
+          <thead><tr id="acc-head"></tr></thead>
+          <tbody id="acc-body"></tbody>
+        </table></div>
+        <div class="hint" id="acc-count"></div>
+      </div>
+
+      <div class="card">
+        <h3>⚙️ Thao tác với tài khoản</h3>
+        <div id="sel-info" class="hint">Chọn một dòng ở bảng bên trái.</div>
+        <div id="sel-actions" style="display:none">
+          <label>Gia hạn theo gói</label>
+          <div class="row" id="ext-btns"></div>
+          <label>Hoặc gia hạn số ngày tuỳ ý</label>
+          <div class="row">
+            <input id="ext-days" type="number" value="30" class="grow">
+            <button class="sm" onclick="extendDays()">Cộng ngày</button>
+          </div>
+          <label>Đổi mật khẩu</label>
+          <div class="row">
+            <input id="new-pass" class="grow" placeholder="Mật khẩu mới">
+            <button class="sm" onclick="genPass()">🎲</button>
+            <button class="sm" onclick="setPass()">Lưu</button>
+          </div>
+          <label>Số máy tối đa</label>
+          <div class="row">
+            <input id="max-dev" type="number" min="1" value="1" class="grow">
+            <button class="sm" onclick="setDevices()">Lưu</button>
+          </div>
+          <label>Vai trò</label>
+          <div class="row">
+            <button class="sm" onclick="setRole('user')">👤 Người dùng</button>
+            <button class="sm" onclick="setRole('admin')">🛡️ Quản trị</button>
+          </div>
+          <label>Trạng thái</label>
+          <div class="row">
+            <button class="sm" onclick="toggleAcc(true)">🟢 Bật</button>
+            <button class="sm" onclick="toggleAcc(false)">🔴 Khoá</button>
+            <button class="sm danger" onclick="delAcc()">🗑 Xoá</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. TẠO TÀI KHOẢN -->
+  <div class="page" id="p-create">
+    <div class="split">
+      <div class="card">
+        <h3>➕ Tạo tài khoản mới</h3>
+        <div class="grid g2">
+          <div>
+            <label>Tên đăng nhập *</label><input id="c-user">
+            <label>Mật khẩu *</label>
+            <div class="row"><input id="c-pass" class="grow"><button class="sm" onclick="genPass2()">🎲</button></div>
+            <label>Tên hiển thị</label><input id="c-name">
+          </div>
+          <div>
+            <label>Gói cước</label><select id="c-plan"></select>
+            <label>Số máy tối đa</label><input id="c-dev" type="number" value="1" min="1">
+            <label>Điện thoại</label><input id="c-phone">
+          </div>
+        </div>
+        <label>Ghi chú</label><input id="c-note">
+        <div class="row" style="margin-top:14px">
+          <button class="accent" onclick="createAcc()">✅ Tạo tài khoản</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>📋 Phiếu bàn giao cho khách</h3>
+        <textarea id="handover" style="min-height:330px" class="mono" readonly></textarea>
+        <div class="row" style="margin-top:10px">
+          <button class="sm" onclick="copyHandover()">📄 Sao chép</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. LỊCH SỬ -->
+  <div class="page" id="p-history">
+    <div class="card">
+      <div class="row" style="margin-bottom:10px">
+        <input class="grow" id="h-q" placeholder="🔍 Lọc theo tài khoản…" oninput="renderHistory()">
+        <button class="sm" onclick="exportCsv('history')">⬇ CSV</button>
+      </div>
+      <div class="scroll"><table>
+        <thead><tr><th>Thời gian</th><th>Tài khoản</th><th>Thao tác</th><th>Gói</th>
+        <th>Số ngày</th><th>Số tiền</th><th>Hết hạn mới</th><th>Người làm</th><th>Ghi chú</th></tr></thead>
+        <tbody id="h-body"></tbody>
+      </table></div>
+      <div class="hint" id="h-sum"></div>
+    </div>
+  </div>
+
+  <!-- 5. BẢNG GIÁ -->
+  <div class="page" id="p-plans">
+    <div class="card">
+      <h3>💳 Bảng giá — sửa số ngày &amp; giá tiền</h3>
+      <div class="hint" style="margin-bottom:10px">
+        Sửa trực tiếp trong ô rồi bấm <b>Lưu</b> ở cuối dòng. Bỏ tick <b>Đang bán</b> để ẩn gói khỏi màn đăng nhập.
+      </div>
+      <div class="scroll"><table>
+        <thead><tr><th>Mã</th><th>Tên gói</th><th>Số ngày</th><th>Giá (đ)</th>
+        <th>Biểu tượng</th><th>Đang bán</th><th>Thứ tự</th><th></th></tr></thead>
+        <tbody id="plan-body"></tbody>
+      </table></div>
+      <div class="row" style="margin-top:12px">
+        <button class="sm" onclick="addPlan()">➕ Thêm gói</button>
+        <button class="sm danger" onclick="resetPlans()">♻️ Khôi phục 5 gói mặc định</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. GIỚI THIỆU -->
+  <div class="page" id="p-branding">
+    <div class="split">
+      <div class="card">
+        <h3>📢 Nội dung hiển thị ở màn đăng nhập</h3>
+        <div class="grid g2">
+          <div>
+            <label>Tên phần mềm</label><input id="b-app_name">
+            <label>Khẩu hiệu</label><input id="b-app_slogan">
+            <label>Người phát triển</label><input id="b-dev_name">
+          </div>
+          <div>
+            <label>Email</label><input id="b-dev_email">
+            <label>Điện thoại</label><input id="b-dev_phone">
+            <label>Zalo</label><input id="b-dev_zalo">
+          </div>
+        </div>
+        <label>Tiêu đề giới thiệu</label><input id="b-intro_title">
+        <label>Giới thiệu ngắn</label><textarea id="b-intro_short"></textarea>
+        <label>Tính năng nổi bật (mỗi dòng một mục)</label><textarea id="b-features" style="min-height:150px"></textarea>
+        <label>Hướng dẫn mua hàng</label><textarea id="b-buy_guide"></textarea>
+        <label>Thông tin chuyển khoản</label><textarea id="b-bank_info"></textarea>
+        <label>Ghi chú hỗ trợ</label><textarea id="b-support_note"></textarea>
+        <div class="row" style="margin-top:14px">
+          <button class="accent" onclick="saveBranding()">💾 Lưu nội dung</button>
+          <button class="sm danger" onclick="resetBranding()">♻️ Khôi phục mặc định</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>👁 Xem trước</h3>
+        <textarea id="b-preview" style="min-height:520px;font-size:12px" class="mono" readonly></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. BẢO MẬT -->
+  <div class="page" id="p-security">
+    <div class="card">
+      <h3>🔑 Sinh mã kích hoạt offline</h3>
+      <div class="hint" style="margin-bottom:10px">
+        Khách gửi <b>mã máy</b> qua Zalo → dán vào đây → sinh mã → gửi lại cho khách.
+        Mã chỉ dùng được đúng trên máy đó.
+      </div>
+      <div class="grid g2">
+        <div>
+          <label>Tài khoản của khách *</label><input id="a-user">
+          <label>Mã máy (HWID) *</label><input id="a-hwid" class="mono" placeholder="NGAN-XXXX-XXXX-XXXX">
+        </div>
+        <div>
+          <label>Gói cước</label><select id="a-plan"></select>
+          <label>Hoặc số ngày tuỳ ý (để trống nếu dùng gói)</label><input id="a-days" type="number" placeholder="vd: 30">
+        </div>
+      </div>
+      <div class="row" style="margin-top:12px"><button class="accent" onclick="genActivation()">🔑 Sinh mã kích hoạt</button></div>
+      <label>Mã kích hoạt</label>
+      <textarea id="a-code" class="mono" readonly style="min-height:100px"></textarea>
+      <div class="row" style="margin-top:8px"><button class="sm" onclick="copyCode()">📄 Sao chép mã</button></div>
+    </div>
+
+    <div class="card">
+      <h3>💻 Thiết bị đã kích hoạt</h3>
+      <div class="row" style="margin-bottom:10px">
+        <input class="grow" id="d-q" placeholder="🔍 Lọc theo tài khoản…" oninput="renderDevices()">
+      </div>
+      <div class="scroll"><table>
+        <thead><tr><th>ID</th><th>Tài khoản</th><th>Tên máy</th><th>Mã máy</th>
+        <th>Lần đầu</th><th>Gần nhất</th><th>Lượt</th><th>Trạng thái</th><th></th></tr></thead>
+        <tbody id="d-body"></tbody>
+      </table></div>
+    </div>
+  </div>
+</div>
+
+<div id="toast"></div>
+<script src="/static/js/admin.js"></script>
+</body>
+</html>

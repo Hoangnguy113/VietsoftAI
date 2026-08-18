@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block title %}Nội dung · Giới thiệu · Pháp lý{% endblock %}
+{% block h1 %}📢 Nội Dung Hiển Thị Trong Phần Mềm{% endblock %}
+{% block sub %}Mọi mục dưới đây hiện ngay trên màn hình đăng nhập của khách hàng.
+Sửa rồi bấm Lưu — phần mềm tự tải nội dung mới ở lần khởi động kế tiếp, không cần
+gửi lại bản cài đặt.{% endblock %}
+{% block body %}
+
+<style>
+  .bl-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .bl-tabs a{display:flex;align-items:center;gap:7px;padding:9px 15px;border-radius:9px;
+    border:1px solid #3b2d6e;background:#1d1440;color:#e9d5ff;text-decoration:none;
+    font-size:13px;font-weight:700}
+  .bl-tabs a:hover{border-color:#7c3aed;background:#291b57}
+  .bl-sec{scroll-margin-top:18px}
+  .bl-head{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+  .bl-ico{font-size:24px;line-height:1}
+  .bl-note{color:#8b80b5;font-size:12.5px;margin:2px 0 16px;line-height:1.6}
+  .bl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:14px 20px}
+  .bl-grid .wide{grid-column:1/-1}
+  .bl-f label{display:block;font-size:12.5px;font-weight:700;color:#c4b5fd;margin-bottom:5px}
+  .bl-f input,.bl-f textarea{width:100%}
+  .bl-f textarea{font-family:inherit;line-height:1.65;resize:vertical}
+  .bl-hint{color:#6f659a;font-size:11px;margin-top:4px}
+  .bl-key{color:#4f4778;font-size:10.5px;font-family:Consolas,monospace;float:right}
+  .bl-save{display:flex;align-items:center;gap:14px;margin-top:18px}
+  .bl-legal{border-color:#f59e0b !important}
+  .bl-warn{background:rgba(120,53,15,.35);border:1px solid #f59e0b;border-radius:9px;
+    padding:12px 14px;color:#fde68a;font-size:12.5px;line-height:1.7;margin-bottom:16px}
+</style>
+
+<div class="bl-tabs">
+  {% for g in groups %}
+    <a href="#{{ g.id }}">{{ g.icon }} {{ g.title }}</a>
+  {% endfor %}
+  <a href="{{ url_for('page_plans') }}">💳 Sửa giá từng gói</a>
+</div>
+
+{% for g in groups %}
+<div class="panel bl-sec {% if g.id == 'phaply' %}bl-legal{% endif %}" id="{{ g.id }}">
+  <div class="bl-head">
+    <span class="bl-ico">{{ g.icon }}</span>
+    <h2 style="margin:0">{{ g.title }}</h2>
+  </div>
+  <div class="bl-note">{{ g.note }}</div>
+
+  {% if g.id == 'phaply' %}
+  <div class="bl-warn">
+    ⚠️ Phần này hiện ở <b>cuối mục giới thiệu</b> và gắn với <b>ô cam kết bắt buộc</b>
+    tại màn hình đăng nhập. Khách hàng không tích ô cam kết thì <b>không đăng nhập
+    được</b>. Chỉ nên sửa sau khi tham vấn ý kiến pháp lý.
+  </div>
+  {% endif %}
+
+  <form method="post">
+    <input type="hidden" name="nhom" value="{{ g.id }}">
+    <div class="bl-grid">
+      {% for f in g.fields %}
+        <div class="bl-f {% if f.kind != 'text' %}wide{% endif %}">
+          <label for="fld_{{ f.key }}">
+            {{ f.label }}<span class="bl-key">{{ f.key }}</span>
+          </label>
+          {% if f.kind == 'text' %}
+            <input id="fld_{{ f.key }}" name="{{ f.key }}"
+                   value="{{ f.value }}" placeholder="{{ f.hint }}">
+          {% elif f.kind == 'list' %}
+            <textarea id="fld_{{ f.key }}" name="{{ f.key }}"
+                      rows="10">{{ f.value }}</textarea>
+            <div class="bl-hint">Mỗi dòng là một mục. Dòng trống sẽ bị bỏ qua.</div>
+          {% else %}
+            <textarea id="fld_{{ f.key }}" name="{{ f.key }}"
+                      rows="{{ 22 if f.key == 'legal_terms' else 7 }}">{{ f.value }}</textarea>
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+    <div class="bl-save">
+      <button class="btn btn-p">💾 Lưu mục “{{ g.title }}”</button>
+      <span class="bl-hint">Chỉ lưu các ô trong mục này.</span>
+    </div>
+  </form>
+</div>
+{% endfor %}
+
+<div class="panel">
+  <h2>Khôi phục mặc định</h2>
+  <div class="bl-note">Đưa toàn bộ nội dung giới thiệu, hướng dẫn cài đặt, thông tin
+    hỗ trợ · bán hàng và điều khoản pháp lý về bản gốc của nhà phát hành.</div>
+  <form method="post"
+        onsubmit="return confirm('Khôi phục TOÀN BỘ nội dung về mặc định? Các chỉnh sửa hiện tại sẽ mất.')">
+    <input type="hidden" name="act" value="reset">
+    <button class="btn">↺ Khôi phục toàn bộ nội dung mặc định</button>
+  </form>
+</div>
+{% endblock %}

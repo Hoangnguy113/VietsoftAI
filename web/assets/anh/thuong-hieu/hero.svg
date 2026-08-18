@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0d1017"/>
+      <stop offset="100%" stop-color="#05070a"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCE588"/>
+      <stop offset="50%" stop-color="#E8B54B"/>
+      <stop offset="100%" stop-color="#C9922F"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7EE787"/>
+      <stop offset="50%" stop-color="#4FD1D9"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <linearGradient id="glassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.02"/>
+    </linearGradient>
+    <filter id="glowGold" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+    <filter id="glowCyan" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Background Base -->
+  <rect width="800" height="600" rx="20" fill="url(#bgGrad)" stroke="#242A34" stroke-width="1.5"/>
+  
+  <!-- Subtle Grid Lines -->
+  <path d="M 0,100 L 800,100 M 0,200 L 800,200 M 0,300 L 800,300 M 0,400 L 800,400 M 0,500 L 800,500" stroke="#171B23" stroke-width="1"/>
+  <path d="M 100,0 L 100,600 M 200,0 L 200,600 M 300,0 L 300,600 M 400,0 L 400,600 M 500,0 L 500,600 M 600,0 L 600,600 M 700,0 L 700,600" stroke="#171B23" stroke-width="1"/>
+
+  <!-- Left Monitor Mockup (NGÂN STUDIO - AI Video Studio) -->
+  <g transform="translate(40, 50)">
+    <!-- Shadow & Glow -->
+    <rect x="0" y="0" width="370" height="380" rx="14" fill="#000000" opacity="0.5" transform="translate(8, 12)"/>
+    <!-- Window Body -->
+    <rect x="0" y="0" width="370" height="380" rx="14" fill="#121620" stroke="#2B3240" stroke-width="1.5"/>
+    
+    <!-- Titlebar -->
+    <path d="M 0,14 Q 0,0 14,0 L 356,0 Q 370,0 370,14 L 370,38 L 0,38 Z" fill="#181D2A"/>
+    <circle cx="20" cy="19" r="5" fill="#EF4444"/>
+    <circle cx="36" cy="19" r="5" fill="#F59E0B"/>
+    <circle cx="52" cy="19" r="5" fill="#10B981"/>
+    <text x="80" y="24" fill="#98A2B2" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600">NGAN STUDIO v3.5 — 5 STREAMS</text>
+    <rect x="300" y="10" width="56" height="18" rx="9" fill="#2A2213" stroke="#E8B54B" stroke-width="1"/>
+    <text x="314" y="23" fill="#E8B54B" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700">RUNNING</text>
+
+    <!-- Video Preview Area -->
+    <rect x="16" y="52" width="220" height="135" rx="8" fill="#090C12" stroke="#242A34"/>
+    <!-- Simulated Video Subject -->
+    <circle cx="126" cy="105" r="32" fill="#1A2234"/>
+    <circle cx="126" cy="95" r="16" fill="url(#goldGrad)" opacity="0.85"/>
+    <path d="M 104,132 Q 126,115 148,132 Z" fill="url(#goldGrad)"/>
+    <!-- Timeline Badge -->
+    <rect x="24" y="156" width="68" height="20" rx="4" fill="#000000" opacity="0.75"/>
+    <text x="32" y="170" fill="#E8B54B" font-family="'JetBrains Mono', monospace" font-size="10">02:45 / 4K</text>
+
+    <!-- Right Side Settings / Face Bible -->
+    <rect x="246" y="52" width="108" height="135" rx="8" fill="#171C28" stroke="#242A34"/>
+    <text x="256" y="72" fill="#E8B54B" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">CHARACTER BIBLE</text>
+    <rect x="256" y="82" width="40" height="40" rx="6" fill="#252D3F" stroke="#E8B54B" stroke-width="1.5"/>
+    <rect x="304" y="82" width="40" height="40" rx="6" fill="#1E2433"/>
+    <rect x="256" y="130" width="88" height="12" rx="3" fill="#2B3448"/>
+    <rect x="256" y="148" width="60" height="10" rx="3" fill="#E8B54B" opacity="0.7"/>
+
+    <!-- 5 Render Lanes Timeline -->
+    <rect x="16" y="200" width="338" height="164" rx="8" fill="#0E121B" stroke="#242A34"/>
+    <text x="28" y="222" fill="#98A2B2" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700">PARALLEL RENDER QUEUE (5 THREADS)</text>
+
+    <!-- Track 1 -->
+    <rect x="28" y="234" width="314" height="20" rx="4" fill="#171C28"/>
+    <rect x="28" y="234" width="260" height="20" rx="4" fill="url(#goldGrad)" opacity="0.8"/>
+    <text x="36" y="248" fill="#14100A" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700">#01 TikTok Reel · 100% DONE</text>
+
+    <!-- Track 2 -->
+    <rect x="28" y="260" width="314" height="20" rx="4" fill="#171C28"/>
+    <rect x="28" y="260" width="200" height="20" rx="4" fill="url(#goldGrad)" opacity="0.8"/>
+    <text x="36" y="274" fill="#14100A" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700">#02 YouTube Shorts · 78%</text>
+
+    <!-- Track 3 -->
+    <rect x="28" y="286" width="314" height="20" rx="4" fill="#171C28"/>
+    <rect x="28" y="286" width="130" height="20" rx="4" fill="url(#goldGrad)" opacity="0.8"/>
+    <text x="36" y="300" fill="#14100A" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700">#03 Facebook Reels · 45%</text>
+
+    <!-- Track 4 -->
+    <rect x="28" y="312" width="314" height="20" rx="4" fill="#171C28"/>
+    <rect x="28" y="312" width="70" height="20" rx="4" fill="url(#goldGrad)" opacity="0.8"/>
+    <text x="36" y="326" fill="#14100A" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700">#04 AI Lipsync · 22%</text>
+
+    <!-- Track 5 -->
+    <rect x="28" y="338" width="314" height="18" rx="4" fill="#171C28"/>
+    <text x="36" y="351" fill="#6B7686" font-family="'JetBrains Mono', monospace" font-size="9">#05 Video Recap · QUEUED</text>
+  </g>
+
+  <!-- Right Monitor Mockup (THƯ KÝ AI - Executive Meeting Assistant) -->
+  <g transform="translate(390, 160)">
+    <!-- Shadow & Glow -->
+    <rect x="0" y="0" width="370" height="380" rx="14" fill="#000000" opacity="0.6" transform="translate(10, 14)"/>
+    <!-- Window Body -->
+    <rect x="0" y="0" width="370" height="380" rx="14" fill="#101722" stroke="#253549" stroke-width="1.5"/>
+    
+    <!-- Titlebar -->
+    <path d="M 0,14 Q 0,0 14,0 L 356,0 Q 370,0 370,14 L 370,38 L 0,38 Z" fill="#14202F"/>
+    <circle cx="20" cy="19" r="5" fill="#EF4444"/>
+    <circle cx="36" cy="19" r="5" fill="#F59E0B"/>
+    <circle cx="52" cy="19" r="5" fill="#10B981"/>
+    <text x="80" y="24" fill="#98A2B2" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600">THU KY AI v2.0 — LOCAL ASR</text>
+    <rect x="285" y="10" width="72" height="18" rx="9" fill="#12262A" stroke="#4FD1D9" stroke-width="1"/>
+    <text x="296" y="23" fill="#4FD1D9" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700">DIARIZING</text>
+
+    <!-- Audio Waveform Live Visualizer -->
+    <rect x="16" y="52" width="338" height="68" rx="8" fill="#081019" stroke="#1D2B3D"/>
+    <!-- Wave bars -->
+    <g fill="url(#cyanGrad)">
+      <rect x="30" y="74" width="4" height="24" rx="2"/>
+      <rect x="40" y="66" width="4" height="40" rx="2"/>
+      <rect x="50" y="80" width="4" height="12" rx="2"/>
+      <rect x="60" y="60" width="4" height="52" rx="2"/>
+      <rect x="70" y="70" width="4" height="32" rx="2"/>
+      <rect x="80" y="62" width="4" height="48" rx="2"/>
+      <rect x="90" y="76" width="4" height="20" rx="2"/>
+      <rect x="100" y="58" width="4" height="56" rx="2"/>
+      <rect x="110" y="68" width="4" height="36" rx="2"/>
+      <rect x="120" y="72" width="4" height="28" rx="2"/>
+      <rect x="130" y="64" width="4" height="44" rx="2"/>
+      <rect x="140" y="78" width="4" height="16" rx="2"/>
+      <rect x="150" y="62" width="4" height="48" rx="2"/>
+      <rect x="160" y="70" width="4" height="32" rx="2"/>
+      <rect x="170" y="58" width="4" height="56" rx="2"/>
+      <rect x="180" y="66" width="4" height="40" rx="2"/>
+      <rect x="190" y="74" width="4" height="24" rx="2"/>
+      <rect x="200" y="60" width="4" height="52" rx="2"/>
+      <rect x="210" y="76" width="4" height="20" rx="2"/>
+      <rect x="220" y="68" width="4" height="36" rx="2"/>
+      <rect x="230" y="62" width="4" height="48" rx="2"/>
+      <rect x="240" y="78" width="4" height="16" rx="2"/>
+      <rect x="250" y="70" width="4" height="32" rx="2"/>
+      <rect x="260" y="60" width="4" height="52" rx="2"/>
+      <rect x="270" y="66" width="4" height="40" rx="2"/>
+      <rect x="280" y="72" width="4" height="28" rx="2"/>
+      <rect x="290" y="64" width="4" height="44" rx="2"/>
+      <rect x="300" y="80" width="4" height="12" rx="2"/>
+      <rect x="310" y="74" width="4" height="24" rx="2"/>
+      <rect x="320" y="68" width="4" height="36" rx="2"/>
+      <rect x="330" y="78" width="4" height="16" rx="2"/>
+    </g>
+
+    <!-- Speaker Diarization Breakdown -->
+    <rect x="16" y="132" width="338" height="232" rx="8" fill="#0C1420" stroke="#1D2B3D"/>
+    
+    <!-- Speaker 1 bubble -->
+    <rect x="26" y="144" width="318" height="62" rx="6" fill="#142030" stroke="#253549"/>
+    <circle cx="44" cy="162" r="10" fill="#4FD1D9"/>
+    <text x="40" y="166" fill="#05151A" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="800">S1</text>
+    <text x="62" y="161" fill="#4FD1D9" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">Ông Hoàng Chí Ngụy (Chủ tịch HĐQT)</text>
+    <text x="285" y="161" fill="#6B7686" font-family="'JetBrains Mono', monospace" font-size="9">00:14 - 03:22</text>
+    <text x="62" y="180" fill="#CBD5E1" font-family="sans-serif" font-size="11">"Thông qua kế hoạch mở rộng các dòng sản phẩm AI trong quý 3..."</text>
+    <rect x="62" y="190" width="130" height="10" rx="3" fill="#1F2E44"/>
+
+    <!-- Speaker 2 bubble -->
+    <rect x="26" y="214" width="318" height="62" rx="6" fill="#142030" stroke="#253549"/>
+    <circle cx="44" cy="232" r="10" fill="#E8B54B"/>
+    <text x="40" y="236" fill="#14100A" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="800">S2</text>
+    <text x="62" y="231" fill="#E8B54B" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">Bà Nguyễn Thu Trang (Thư ký HĐQT)</text>
+    <text x="285" y="231" fill="#6B7686" font-family="'JetBrains Mono', monospace" font-size="9">03:24 - 05:10</text>
+    <text x="62" y="250" fill="#CBD5E1" font-family="sans-serif" font-size="11">"Đã ghi nhận đủ 100% ý kiến và tự động kết xuất ra biên bản .docx..."</text>
+    <rect x="62" y="260" width="180" height="10" rx="3" fill="#1F2E44"/>
+
+    <!-- Action Bar: Export Word -->
+    <rect x="26" y="286" width="318" height="66" rx="6" fill="#122432" stroke="#21455E"/>
+    <text x="40" y="306" fill="#4FD1D9" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">📄 BIÊN BẢN HỌP CHUẨN NGHỊ ĐỊNH (.DOCX)</text>
+    <text x="40" y="324" fill="#98A2B2" font-family="sans-serif" font-size="10.5">Tự động tổng hợp kết luận, phân công nhiệm vụ và thời hạn.</text>
+    <rect x="40" y="334" width="100" height="14" rx="4" fill="#4FD1D9"/>
+    <text x="48" y="344" fill="#03161C" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="800">✓ XUẤT FILE WORD</text>
+  </g>
+
+  <!-- Floating Glass Highlights -->
+  <g transform="translate(260, 470)" filter="url(#glowGold)">
+    <rect x="0" y="0" width="280" height="70" rx="12" fill="#101319" stroke="#E8B54B" stroke-width="1.5"/>
+    <circle cx="34" cy="35" r="16" fill="url(#goldGrad)"/>
+    <text x="28" y="41" fill="#14100A" font-family="'JetBrains Mono', monospace" font-size="16" font-weight="800">⚡</text>
+    <text x="60" y="28" fill="#F1F3F7" font-family="sans-serif" font-size="13" font-weight="700">VIETSOFT AI ECOSYSTEM</text>
+    <text x="60" y="46" fill="#E8B54B" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="600">1 TÀI KHOẢN · ĐA PHẦN MỀM AI</text>
+  </g>
+</svg>

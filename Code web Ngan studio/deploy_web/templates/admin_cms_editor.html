@@ -1,0 +1,315 @@
+{% extends "base.html" %}
+{% block title %}Quản Trị Nội Dung & Media — VietSoft AI{% endblock %}
+{% block h1 %}🌐 Quản Trị Nội Dung & Hình Ảnh Website{% endblock %}
+{% block sub %}Thay đổi tiêu đề, mô tả, số liệu, hình ảnh và chính sách. Cập nhật tức thì vào CSDL và đồng bộ toàn bộ API.{% endblock %}
+
+{% block body %}
+<style>
+  .cms-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px;padding:4px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+  .cms-tab{display:flex;align-items:center;gap:7px;padding:9px 16px;border-radius:9px;border:none;background:transparent;color:var(--dim);font-size:13px;font-weight:700;cursor:pointer;transition:all .18s ease;font-family:inherit}
+  .cms-tab:hover{background:#1e2230;color:var(--txt)}
+  .cms-tab.active{background:var(--accent);color:#fff}
+  .cms-section{display:none}
+  .cms-section.active{display:block}
+
+  .cms-card{background:#15162c;border:1px solid #282a4a;border-radius:14px;padding:24px;margin-bottom:20px}
+  .cms-card-head{display:flex;align-items:center;gap:12px;margin-bottom:16px;border-bottom:1px solid #232542;padding-bottom:12px}
+  .cms-card-head h2{margin:0;font-size:17px;color:#f8fafc}
+  .cms-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px 18px}
+  .cms-grid .wide{grid-column:1/-1}
+  .cms-field label{display:flex;justify-content:space-between;font-size:12px;font-weight:700;color:#94a3b8;margin-bottom:5px}
+  .cms-field label code{color:#64748b;font-size:11px}
+  .cms-field input,.cms-field textarea{width:100%;box-sizing:border-box;background:#0d0e1d;border:1px solid #2e3052;border-radius:8px;padding:9px 13px;color:#f1f5f9;font-size:13px;font-family:inherit}
+  .cms-field input:focus,.cms-field textarea:focus{border-color:#7c5cff;outline:none}
+  .cms-hint{font-size:11px;color:#64748b;margin-top:3px}
+  .cms-btn-row{display:flex;align-items:center;justify-content:space-between;margin-top:18px;padding-top:14px;border-top:1px solid #232542}
+
+  /* Media Hub */
+  .media-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px}
+  .media-item{background:#0d0e1d;border:1px solid #2e3052;border-radius:12px;overflow:hidden;transition:border-color .2s}
+  .media-item:hover{border-color:var(--accent)}
+  .media-preview{width:100%;aspect-ratio:16/10;object-fit:cover;background:#080912;display:flex;align-items:center;justify-content:center;color:var(--dim);font-size:13px;overflow:hidden}
+  .media-preview img{width:100%;height:100%;object-fit:cover}
+  .media-info{padding:12px}
+  .media-info .media-label{font-size:12px;font-weight:700;color:var(--dim);text-transform:uppercase;letter-spacing:.4px;margin-bottom:6px}
+  .media-info input{width:100%;box-sizing:border-box;background:#15162c;border:1px solid #2e3052;border-radius:6px;padding:7px 10px;color:#f1f5f9;font-size:12px;font-family:inherit}
+  .media-info input:focus{border-color:#7c5cff;outline:none}
+  .media-info .media-hint{font-size:10.5px;color:#4a5568;margin-top:4px}
+
+  /* Export panel */
+  .export-panel{background:#15162c;border:1px solid #282a4a;border-radius:14px;padding:18px 20px;margin-top:20px}
+  .export-panel h3{font-size:15px;margin:0 0 12px;color:var(--txt)}
+  .export-btns{display:flex;gap:10px;flex-wrap:wrap}
+</style>
+
+<!-- Tab Navigation -->
+<div class="cms-tabs" id="cmsTabs">
+  {% for g in groups %}
+    <button type="button" class="cms-tab{% if loop.first %} active{% endif %}" data-tab="{{ g.id }}">
+      <span>{{ g.icon }}</span> {{ g.title }}
+    </button>
+  {% endfor %}
+  <button type="button" class="cms-tab" data-tab="media_hub">
+    <span>🖼️</span> Media Hub
+  </button>
+  <button type="button" class="cms-tab" data-tab="export_tools">
+    <span>💾</span> Xuất / Nhập
+  </button>
+</div>
+
+<!-- Content Sections -->
+{% for g in groups %}
+<div class="cms-section{% if loop.first %} active{% endif %}" id="section_{{ g.id }}">
+  <div class="cms-card">
+    <div class="cms-card-head">
+      <span style="font-size:24px;">{{ g.icon }}</span>
+      <div>
+        <h2>{{ g.title }}</h2>
+        <div style="font-size:12px;color:#94a3b8;margin-top:2px;">{{ g.note }}</div>
+      </div>
+    </div>
+
+    <form method="post" action="{{ url_for('page_admin_cms') }}">
+      <input type="hidden" name="nhom" value="{{ g.id }}">
+      <div class="cms-grid">
+        {% for f in g.fields %}
+          <div class="cms-field {% if f.kind != 'text' %}wide{% endif %}">
+            <label for="cms_{{ f.key }}">
+              <span>{{ f.label }}</span>
+              <code>{{ f.key }}</code>
+            </label>
+            {% if f.kind == 'text' %}
+              <input id="cms_{{ f.key }}" name="{{ f.key }}" value="{{ f.value }}" placeholder="{{ f.hint }}">
+            {% elif f.kind == 'list' %}
+              <textarea id="cms_{{ f.key }}" name="{{ f.key }}" rows="8">{{ f.value }}</textarea>
+              <div class="cms-hint">Mỗi dòng là một mục tính năng.</div>
+            {% else %}
+              <textarea id="cms_{{ f.key }}" name="{{ f.key }}" rows="{{ 14 if f.key == 'legal_terms' else 5 }}">{{ f.value }}</textarea>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="cms-btn-row">
+        <div style="font-size:11.5px;color:#64748b;">
+          Mục ID: <code>#{{ g.id }}</code> · Cập nhật sẽ có hiệu lực ngay lập tức.
+        </div>
+        <button type="submit" class="btn btn-p" style="padding:9px 22px;">
+          💾 Lưu "{{ g.title }}"
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endfor %}
+
+<!-- Media Hub Section -->
+<div class="cms-section" id="section_media_hub">
+  <div class="cms-card">
+    <div class="cms-card-head">
+      <span style="font-size:24px;">🖼️</span>
+      <div>
+        <h2>Quản Lý Hình Ảnh & Media Assets</h2>
+        <div style="font-size:12px;color:#94a3b8;margin-top:2px;">Thay thế logo, ảnh bìa bento, ảnh tác giả, mã QR ngân hàng. Nhập URL hoặc đường dẫn ảnh, nhấn lưu để cập nhật.</div>
+      </div>
+    </div>
+
+    <form method="post" action="{{ url_for('page_admin_cms') }}">
+      <input type="hidden" name="nhom" value="media_hub">
+      <div class="media-grid">
+        <!-- Logo -->
+        <div class="media-item">
+          <div class="media-preview">
+            <img id="preview_media_logo" src="{{ b.get('media_logo_url', '') or 'data:image/svg+xml,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 100 100&quot;><rect fill=&quot;%23E8B54B&quot; width=&quot;100&quot; height=&quot;100&quot; rx=&quot;16&quot;/><text x=&quot;50&quot; y=&quot;62&quot; font-size=&quot;42&quot; font-weight=&quot;800&quot; text-anchor=&quot;middle&quot; fill=&quot;%2314100A&quot; font-family=&quot;monospace&quot;>VS</text></svg>' }}" alt="Logo" onerror="this.style.display='none'">
+          </div>
+          <div class="media-info">
+            <div class="media-label">Logo thương hiệu</div>
+            <input name="media_logo_url" value="{{ b.get('media_logo_url', '') }}" placeholder="URL ảnh logo (PNG/SVG)" oninput="document.getElementById('preview_media_logo').src=this.value">
+            <div class="media-hint">Kích thước khuyến nghị: 200×200px, nền trong suốt</div>
+          </div>
+        </div>
+
+        <!-- Author Avatar -->
+        <div class="media-item">
+          <div class="media-preview">
+            <img id="preview_media_author" src="{{ b.get('media_author_avatar', '') }}" alt="Tác giả" onerror="this.style.display='none'">
+          </div>
+          <div class="media-info">
+            <div class="media-label">Ảnh chân dung tác giả</div>
+            <input name="media_author_avatar" value="{{ b.get('media_author_avatar', '') }}" placeholder="URL ảnh tác giả" oninput="document.getElementById('preview_media_author').src=this.value">
+            <div class="media-hint">Ảnh vuông tối thiểu 300×300px</div>
+          </div>
+        </div>
+
+        <!-- NGAN STUDIO Bento -->
+        <div class="media-item">
+          <div class="media-preview">
+            <img id="preview_media_ngan_bento" src="{{ b.get('media_ngan_bento', '') }}" alt="NGÂN STUDIO bento" onerror="this.style.display='none'">
+          </div>
+          <div class="media-info">
+            <div class="media-label">Ảnh bìa Bento — NGÂN STUDIO</div>
+            <input name="media_ngan_bento" value="{{ b.get('media_ngan_bento', '') }}" placeholder="URL ảnh bìa (600×340px khuyến nghị)" oninput="document.getElementById('preview_media_ngan_bento').src=this.value">
+            <div class="media-hint">Hiển thị ở trang chủ cửa hàng sản phẩm</div>
+          </div>
+        </div>
+
+        <!-- THU KY AI Bento -->
+        <div class="media-item">
+          <div class="media-preview">
+            <img id="preview_media_thuky_bento" src="{{ b.get('media_thuky_bento', '') }}" alt="THƯ KÝ AI bento" onerror="this.style.display='none'">
+          </div>
+          <div class="media-info">
+            <div class="media-label">Ảnh bìa Bento — THƯ KÝ AI</div>
+            <input name="media_thuky_bento" value="{{ b.get('media_thuky_bento', '') }}" placeholder="URL ảnh bìa (600×340px khuyến nghị)" oninput="document.getElementById('preview_media_thuky_bento').src=this.value">
+            <div class="media-hint">Hiển thị ở trang chủ cửa hàng sản phẩm</div>
+          </div>
+        </div>
+
+        <!-- Bank QR -->
+        <div class="media-item">
+          <div class="media-preview">
+            <img id="preview_media_bank_qr" src="{{ b.get('media_bank_qr', '') or 'https://img.vietqr.io/image/MB-' ~ (b.get('bank_account','0866129355')) ~ '-compact.png' }}" alt="QR Ngân hàng" onerror="this.style.display='none'">
+          </div>
+          <div class="media-info">
+            <div class="media-label">Mã QR chuyển khoản (VietQR)</div>
+            <input name="media_bank_qr" value="{{ b.get('media_bank_qr', '') }}" placeholder="Tự tạo từ thông tin ngân hàng hoặc nhập URL" oninput="document.getElementById('preview_media_bank_qr').src=this.value">
+            <div class="media-hint">Để trống để tự sinh VietQR từ thông tin ngân hàng ở tab 🏦</div>
+          </div>
+        </div>
+
+        <!-- 5 App Screenshots -->
+        <div class="media-item">
+          <div class="media-preview"><img id="preview_img_app_dao_dien" src="{{ b.get('img_app_dao_dien', '/static/img/app-dao-dien-character.png') }}" alt="NGÂN STUDIO Đạo Diễn" onerror="this.style.display='none'"></div>
+          <div class="media-info">
+            <div class="media-label">1. NGÂN STUDIO — Đạo Diễn & Character Bible</div>
+            <input name="img_app_dao_dien" value="{{ b.get('img_app_dao_dien', '/static/img/app-dao-dien-character.png') }}" oninput="document.getElementById('preview_img_app_dao_dien').src=this.value">
+            <div class="media-hint">Khoá khuôn mặt, lock trang phục & bối cảnh</div>
+          </div>
+        </div>
+
+        <div class="media-item">
+          <div class="media-preview"><img id="preview_img_app_tom_tat" src="{{ b.get('img_app_tom_tat', '/static/img/app-tom-tat-video.png') }}" alt="NGÂN STUDIO Tóm Tắt" onerror="this.style.display='none'"></div>
+          <div class="media-info">
+            <div class="media-label">2. NGÂN STUDIO — Dựng Video Tóm Tắt</div>
+            <input name="img_app_tom_tat" value="{{ b.get('img_app_tom_tat', '/static/img/app-tom-tat-video.png') }}" oninput="document.getElementById('preview_img_app_tom_tat').src=this.value">
+            <div class="media-hint">Cắt ghép, lồng tiếng, add sub tự động</div>
+          </div>
+        </div>
+
+        <div class="media-item">
+          <div class="media-preview"><img id="preview_img_app_model_chain" src="{{ b.get('img_app_model_chain', '/static/img/app-model-ai-chain.png') }}" alt="NGÂN STUDIO Models AI" onerror="this.style.display='none'"></div>
+          <div class="media-info">
+            <div class="media-label">3. NGÂN STUDIO — Chuỗi 14 Model AI Dựng Video</div>
+            <input name="img_app_model_chain" value="{{ b.get('img_app_model_chain', '/static/img/app-model-ai-chain.png') }}" oninput="document.getElementById('preview_img_app_model_chain').src=this.value">
+            <div class="media-hint">MiniMax, Kling 3.0, Veo 3.1, Runway Gen-4.5</div>
+          </div>
+        </div>
+
+        <div class="media-item">
+          <div class="media-preview"><img id="preview_img_app_thuky_bienban" src="{{ b.get('img_app_thuky_bienban', '/static/img/app-thuky-bien-ban.png') }}" alt="THƯ KÝ AI Biên Bản" onerror="this.style.display='none'"></div>
+          <div class="media-info">
+            <div class="media-label">4. THƯ KÝ AI — Giao Diện Biên Bản Họp</div>
+            <input name="img_app_thuky_bienban" value="{{ b.get('img_app_thuky_bienban', '/static/img/app-thuky-bien-ban.png') }}" oninput="document.getElementById('preview_img_app_thuky_bienban').src=this.value">
+            <div class="media-hint">Biên bản Word Nghị định 30 tự động</div>
+          </div>
+        </div>
+
+        <div class="media-item">
+          <div class="media-preview"><img id="preview_img_app_platform_video" src="{{ b.get('img_app_platform_video', '/static/img/app-platform-video.png') }}" alt="NGÂN Platform Video" onerror="this.style.display='none'"></div>
+          <div class="media-info">
+            <div class="media-label">5. NGÂN STUDIO — Platform Stock Video Search</div>
+            <input name="img_app_platform_video" value="{{ b.get('img_app_platform_video', '/static/img/app-platform-video.png') }}" oninput="document.getElementById('preview_img_app_platform_video').src=this.value">
+            <div class="media-hint">Tìm kiếm video Douyin, Bilibili, Pexels, Pixabay</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cms-btn-row">
+        <div style="font-size:11.5px;color:#64748b;">
+          Nhập URL ảnh và nhấn Lưu. Ảnh sẽ được hiển thị trực tiếp trên website.
+        </div>
+        <button type="submit" class="btn btn-p" style="padding:9px 22px;">
+          💾 Lưu Tất Cả Hình Ảnh
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Export / Import Tools -->
+<div class="cms-section" id="section_export_tools">
+  <div class="cms-card">
+    <div class="cms-card-head">
+      <span style="font-size:24px;">💾</span>
+      <div>
+        <h2>Công Cụ Xuất / Nhập Cấu Hình</h2>
+        <div style="font-size:12px;color:#94a3b8;margin-top:2px;">Tải xuống toàn bộ cấu hình nội dung dưới dạng JSON để backup hoặc chuyển sang hệ thống khác.</div>
+      </div>
+    </div>
+
+    <div class="export-btns" style="margin-bottom:20px;">
+      <button type="button" class="btn btn-p" onclick="exportConfigJSON()">
+        📥 Xuất Cấu Hình JSON
+      </button>
+      <button type="button" class="btn" onclick="exportProductJS()">
+        📄 Xuất san-pham.js
+      </button>
+    </div>
+
+    <div style="background:#0d0e1d;border:1px solid #2e3052;border-radius:10px;padding:14px;">
+      <div style="font-size:12px;color:#94a3b8;font-weight:700;margin-bottom:8px;">Xem trước cấu hình hiện tại (JSON)</div>
+      <pre id="configPreview" style="color:#a5b4fc;font-size:12px;line-height:1.6;max-height:300px;overflow:auto;margin:0;white-space:pre-wrap;"></pre>
+    </div>
+  </div>
+
+  <!-- Reset Section -->
+  <div class="cms-card" style="border-color:#ef4444;">
+    <div class="cms-card-head">
+      <span style="font-size:24px;">↺</span>
+      <div>
+        <h2 style="color:#ef4444;">Khôi Phục Mặc Định Toàn Bộ</h2>
+        <div style="font-size:12px;color:#94a3b8;margin-top:2px;">Đưa tất cả tiêu đề, mô tả và cấu hình về thiết lập ban đầu của nhà phát hành.</div>
+      </div>
+    </div>
+    <form method="post" action="{{ url_for('page_admin_cms') }}" onsubmit="return confirm('Bạn có chắc chắn muốn khôi phục TOÀN BỘ nội dung về mặc định không? Các nội dung đã sửa sẽ bị ghi đè.')">
+      <input type="hidden" name="act" value="reset">
+      <button type="submit" class="btn btn-d">↺ Khôi phục toàn bộ nội dung mặc định</button>
+    </form>
+  </div>
+</div>
+
+<script>
+// Tab switching
+document.querySelectorAll('.cms-tab').forEach(function(tab) {
+  tab.addEventListener('click', function() {
+    document.querySelectorAll('.cms-tab').forEach(function(t) { t.classList.remove('active'); });
+    document.querySelectorAll('.cms-section').forEach(function(s) { s.classList.remove('active'); });
+    tab.classList.add('active');
+    var target = document.getElementById('section_' + tab.dataset.tab);
+    if (target) target.classList.add('active');
+  });
+});
+
+// Config preview
+var brandingData = {};
+{% for g in groups %}
+  {% for f in g.fields %}
+    brandingData["{{ f.key }}"] = {{ f.value | tojson }};
+  {% endfor %}
+{% endfor %}
+var previewEl = document.getElementById('configPreview');
+if (previewEl) previewEl.textContent = JSON.stringify(brandingData, null, 2);
+
+function exportConfigJSON() {
+  var blob = new Blob([JSON.stringify(brandingData, null, 2)], {type: 'application/json'});
+  var a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'vietsoft-config-' + new Date().toISOString().slice(0,10) + '.json';
+  a.click();
+}
+
+function exportProductJS() {
+  alert('Tính năng xuất san-pham.js sẽ đọc dữ liệu từ bảng products và plans trong CSDL.\nLiên hệ quản trị viên hệ thống để cấu hình.');
+}
+</script>
+{% endblock %}

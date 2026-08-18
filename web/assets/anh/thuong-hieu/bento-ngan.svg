@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgBn" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1A140B"/>
+      <stop offset="100%" stop-color="#0E0B06"/>
+    </linearGradient>
+    <linearGradient id="goldBn" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#E8B54B"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="340" rx="12" fill="url(#bgBn)" stroke="#3D2D14" stroke-width="1.5"/>
+
+  <!-- Left: Video Canvas -->
+  <g transform="translate(18, 18)">
+    <rect width="320" height="304" rx="8" fill="#0C0A06" stroke="#2B210F"/>
+    
+    <!-- Video Scene -->
+    <circle cx="160" cy="120" r="44" fill="url(#goldBn)" opacity="0.85"/>
+    <path d="M 116,210 Q 160,165 204,210 Z" fill="url(#goldBn)"/>
+    
+    <!-- Overlay Track -->
+    <rect x="14" y="248" width="292" height="42" rx="6" fill="#1C160C" stroke="#E8B54B"/>
+    <text x="24" y="272" fill="#E8B54B" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">⚡ 5 LUỒNG RENDER: 30+ VIDEO/NGÀY</text>
+  </g>
+
+  <!-- Right: Feature Badges -->
+  <g transform="translate(354, 18)">
+    <rect width="228" height="304" rx="8" fill="#15110A" stroke="#2B210F"/>
+    
+    <text x="16" y="28" fill="#E8B54B" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700">NGÂN STUDIO v3.5</text>
+    
+    <g transform="translate(16, 42)">
+      <rect width="196" height="52" rx="6" fill="#221B0F" stroke="#3D2D14"/>
+      <text x="10" y="20" fill="#FFFFFF" font-family="sans-serif" font-size="10" font-weight="700">Character Bible 97%</text>
+      <text x="10" y="38" fill="#A8987C" font-family="sans-serif" font-size="9">14 ảnh reference khóa khuôn mặt</text>
+    </g>
+
+    <g transform="translate(16, 104)">
+      <rect width="196" height="52" rx="6" fill="#221B0F" stroke="#3D2D14"/>
+      <text x="10" y="20" fill="#FFFFFF" font-family="sans-serif" font-size="10" font-weight="700">Lồng tiếng 15 ngôn ngữ</text>
+      <text x="10" y="38" fill="#A8987C" font-family="sans-serif" font-size="9">Giọng Neural 3 miền tự nhiên</text>
+    </g>
+
+    <g transform="translate(16, 166)">
+      <rect width="196" height="52" rx="6" fill="#221B0F" stroke="#3D2D14"/>
+      <text x="10" y="20" fill="#FFFFFF" font-family="sans-serif" font-size="10" font-weight="700">Khử quét bản quyền</text>
+      <text x="10" y="38" fill="#A8987C" font-family="sans-serif" font-size="9">Xóa logo, biến đổi quang học</text>
+    </g>
+
+    <g transform="translate(16, 230)">
+      <rect width="196" height="54" rx="6" fill="#241B0D" stroke="#E8B54B"/>
+      <text x="10" y="24" fill="#57C98A" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="800">GIÁ TỪ: 399.000đ/tháng</text>
+      <text x="10" y="42" fill="#E8B54B" font-family="sans-serif" font-size="9.5">Hoặc 5.990.000đ mua trọn đời →</text>
+    </g>
+  </g>
+</svg>

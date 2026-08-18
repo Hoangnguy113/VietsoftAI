@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}Tài khoản{% endblock %}
+{% block h1 %}👥 Tài Khoản{% endblock %}
+{% block sub %}{{ users|length }} tài khoản{% endblock %}
+{% block body %}
+
+<div class="panel">
+  <form method="get" class="row">
+    <input name="q" value="{{ q }}" placeholder="Tìm theo tên, số điện thoại, email…" style="flex:1;min-width:200px">
+    <select name="only" style="width:auto">
+      <option value="">Tất cả</option>
+      <option value="active" {% if only=='active' %}selected{% endif %}>Đang hoạt động</option>
+      <option value="expired" {% if only=='expired' %}selected{% endif %}>Đã hết hạn</option>
+      <option value="locked" {% if only=='locked' %}selected{% endif %}>Bị khoá</option>
+    </select>
+    <button class="btn btn-p">Tìm</button>
+    {% if co_quyen('acc_create') %}
+      <a class="btn" href="{{ url_for('page_create') }}">➕ Tạo mới</a>
+    {% endif %}
+  </form>
+</div>
+
+<div class="panel">
+  {% if users %}
+  <div class="tbl-wrap"><table>
+    <thead><tr>
+      <th>Tài khoản</th><th>Tên · Liên hệ</th><th>Gói</th><th>Còn lại</th>
+      <th>Hết hạn</th><th>Trạng thái</th><th>Thao tác</th>
+    </tr></thead>
+    <tbody>{% for u in users %}
+      <tr>
+        <td>
+          <span class="dot {{ 'on' if u.username in online else 'off' }}"></span>
+          <b>{{ u.username }}</b>
+          {% if u.is_admin %}<span class="tag t-accent">quản trị</span>
+          {% elif u.is_manager %}<span class="tag t-accent">quản lý</span>{% endif %}
+          {% if nguoi_dung and nguoi_dung.is_admin and u.created_by %}
+            <br><span style="color:var(--dim);font-size:12px">phụ trách: {{ u.created_by }}</span>
+          {% endif %}
+        </td>
+        <td>{{ u.display_name or '—' }}<br>
+            <span style="color:var(--dim);font-size:12.5px">{{ u.phone or '' }} {{ u.email or '' }}</span></td>
+        <td><span class="tag t-dim">{{ u.plan_name or u.plan or '—' }}</span></td>
+        <td>
+          {% if u.is_admin %}<span class="tag t-accent">∞</span>
+          {% elif u.is_expired %}<span class="tag t-danger">Hết hạn</span>
+          {% else %}<span class="tag {{ 't-warn' if u.days_left <= 7 else 't-ok' }}">{{ u.days_left }} ngày</span>
+          {% endif %}
+        </td>
+        <td style="font-size:13px">{{ u.expires_at or '—' }}</td>
+        <td>
+          {% if not u.is_active %}<span class="tag t-danger">Khoá</span>
+          {% else %}<span class="tag t-ok">Mở</span>{% endif %}
+        </td>
+        <td style="min-width:210px">
+          <details class="act"><summary>⚙ Sửa</summary><div class="box">
+
+            {% if co_quyen('acc_extend') %}
+            <form method="post" action="{{ url_for('accounts_action') }}" class="row">
+              <input type="hidden" name="username" value="{{ u.username }}">
+              <input type="hidden" name="act" value="extend_plan">
+              <select name="plan" style="flex:1">
+                {% for p in plans %}<option value="{{ p.code }}">{{ p.name }}</option>{% endfor %}
+              </select>
+              <button class="btn btn-s btn-p">Gia hạn</button>
+            </form>
+
+            <form method="post" action="{{ url_for('accounts_action') }}" class="row" style="margin-top:8px">
+              <input type="hidden" name="username" value="{{ u.username }}">
+              <input type="hidden" name="act" value="extend_days">
+              <input name="days" type="number" placeholder="Số ngày" style="flex:1">
+              <button class="btn btn-s">Cộng ngày</button>
+            </form>
+            {% endif %}
+
+            {% if co_quyen('acc_password') %}
+            <form method="post" action="{{ url_for('accounts_action') }}" class="row" style="margin-top:8px">
+              <input type="hidden" name="username" value="{{ u.username }}">
+              <input type="hidden" name="act" value="password">
+              <input name="new_password" type="text" placeholder="Mật khẩu mới" style="flex:1">
+              <button class="btn btn-s">Đổi</button>
+            </form>
+            {% endif %}
+
+            <div class="row" style="margin-top:10px">
+              {% if co_quyen('acc_lock') %}
+              <form method="post" action="{{ url_for('accounts_action') }}" class="inline">
+                <input type="hidden" name="username" value="{{ u.username }}">
+                <input type="hidden" name="act" value="toggle">
+                <input type="hidden" name="active" value="{{ '0' if u.is_active else '1' }}">
+                <button class="btn btn-s">{{ 'Khoá' if u.is_active else 'Mở khoá' }}</button>
+              </form>
+              {% endif %}
+              {% if co_quyen('session_kick') %}
+              <form method="post" action="{{ url_for('accounts_action') }}" class="inline">
+                <input type="hidden" name="username" value="{{ u.username }}">
+                <input type="hidden" name="act" value="kick">
+                <button class="btn btn-s">Đá khỏi máy</button>
+              </form>
+              {% endif %}
+              {% if co_quyen('acc_delete') %}
+              <form method="post" action="{{ url_for('accounts_action') }}" class="inline"
+                    onsubmit="return confirm('Xoá vĩnh viễn tài khoản {{ u.username }}?')">
+                <input type="hidden" name="username" value="{{ u.username }}">
+                <input type="hidden" name="act" value="delete">
+                <button class="btn btn-s btn-d">Xoá</button>
+              </form>
+              {% endif %}
+            </div>
+
+          </div></details>
+        </td>
+      </tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% else %}<div class="empty">Không tìm thấy tài khoản nào.</div>{% endif %}
+</div>
+{% endblock %}

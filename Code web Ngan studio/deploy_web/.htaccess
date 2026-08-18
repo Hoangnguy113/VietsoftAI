@@ -1,0 +1,34 @@
+# ══════════════════════════════════════════════════════════════════════
+#  .htaccess — CHI DUNG KHI THU MUC UNG DUNG NAM TRONG public_html
+#
+#  KHUYEN NGHI: dat thu muc ung dung NGOAI public_html (cPanel ->
+#  Setup Python App -> "Application root" = nganweb, "Application URL"
+#  = ten mien). Khi do ma nguon khong the tai truc tiep qua trinh duyet
+#  va file nay gan nhu khong can thiet.
+#
+#  CO Y KHONG chan *.py o day: Passenger nap ung dung qua passenger_wsgi.py,
+#  mot quy tac chan sai cho co the lam ca trang bao loi 403.
+# ══════════════════════════════════════════════════════════════════════
+
+# ── Ep dung HTTPS (bat SAU khi cPanel da cap chung chi AutoSSL) ──
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https
+  RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+</IfModule>
+
+# ── Chan tai file du lieu / cau hinh ──
+<FilesMatch "\.(db|db-wal|db-shm|dat|log|sqlite3?)$">
+  Require all denied
+</FilesMatch>
+
+# ── Bao mat co ban ──
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# ── Khong cho liet ke thu muc ──
+Options -Indexes

@@ -1,0 +1,42 @@
+{% extends "public_base.html" %}
+{% block title %}Điều khoản sử dụng &amp; trách nhiệm pháp lý{% endblock %}
+{% block body %}
+
+<section>
+  <div class="wrap">
+    <span class="eyebrow">{{ b.company_name }}</span>
+    <h1 class="hero">⚖️ {{ b.legal_title }}</h1>
+    <div class="warnbar" style="margin:18px 0 22px">
+      Người dùng <b>TỰ CHỊU HOÀN TOÀN TRÁCH NHIỆM TRƯỚC PHÁP LUẬT VIỆT NAM</b> và
+      pháp luật quốc tế đối với mọi nội dung, hình ảnh, âm thanh, video do mình tạo
+      ra, chỉnh sửa, lưu trữ và phát hành bằng phần mềm này.
+    </div>
+
+    <div class="card legal">
+      <h2 style="margin-top:0">Tóm tắt</h2>
+      <p class="pre" style="color:#fde68a;font-weight:600">{{ b.legal_summary }}</p>
+      <hr style="border:0;border-top:1px dashed #6b4a12;margin:20px 0">
+      <h2>Toàn văn</h2>
+      <p class="pre">{{ b.legal_terms }}</p>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h2>✍️ Nội dung ô cam kết bắt buộc tại màn hình đăng nhập</h2>
+      <p class="pre" style="color:#fde68a">{{ b.consent_text }}</p>
+      <p style="color:#9a8fc4;font-size:13.5px;margin-bottom:0">{{ b.consent_short }}</p>
+    </div>
+
+    <div class="card" style="margin-top:18px">
+      <h2>📇 Đơn vị phát hành</h2>
+      <div class="kv"><b>Công ty</b><span>{{ b.company_name }}</span></div>
+      <div class="kv"><b>Sản phẩm</b><span>{{ b.app_name }} — {{ b.app_slogan }}</span></div>
+      <div class="kv"><b>Địa chỉ</b><span>{{ b.company_addr }}</span></div>
+      <div class="kv"><b>Mã số thuế</b><span>{{ b.company_tax }}</span></div>
+      <div class="kv"><b>Điện thoại</b><span>{{ b.dev_phone }}</span></div>
+      <div class="kv"><b>Email</b><span>{{ b.dev_email }}</span></div>
+      <div class="kv"><b>Trang chủ</b><span>{{ b.company_web }}</span></div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

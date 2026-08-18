@@ -1,0 +1,8 @@
+# CHAN TRUY CAP TU TRINH DUYET
+# Thu muc nay chua CSDL (ngan_video.db) va khoa bi mat. Neu de lo, nguoi khac
+# tai duoc toan bo tai khoan va mat khau bam cua khach hang.
+Require all denied
+<IfModule !mod_authz_core.c>
+  Order allow,deny
+  Deny from all
+</IfModule>

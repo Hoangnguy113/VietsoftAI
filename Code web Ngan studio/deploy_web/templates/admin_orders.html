@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Quản lý Đơn hàng VietSoft AI{% endblock %}
+{% block h1 %}🛒 Quản Lý Đơn Hàng & Giao Dịch{% endblock %}
+{% block sub %}Xem, tìm kiếm và duyệt kích hoạt bản quyền tự động cho đơn hàng của khách.{% endblock %}
+
+{% block body %}
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
+  <div style="display:flex;gap:8px;">
+    <a href="{{ url_for('page_admin_orders') }}" class="btn btn-sm {% if not current_status %}btn-primary{% endif %}">Tất cả</a>
+    <a href="{{ url_for('page_admin_orders') }}?status=cho_duyet" class="btn btn-sm {% if current_status == 'cho_duyet' %}btn-primary{% endif %}">Chờ duyệt ({{ pending_count }})</a>
+    <a href="{{ url_for('page_admin_orders') }}?status=da_duyet" class="btn btn-sm {% if current_status == 'da_duyet' %}btn-primary{% endif %}">Đã duyệt</a>
+    <a href="{{ url_for('page_admin_orders') }}?status=huy" class="btn btn-sm {% if current_status == 'huy' %}btn-primary{% endif %}">Đã huỷ</a>
+  </div>
+</div>
+
+<div class="card" style="padding:0;overflow:hidden;">
+  <table class="table" style="margin:0;width:100%;">
+    <thead>
+      <tr>
+        <th>Mã đơn</th>
+        <th>Sản phẩm</th>
+        <th>Gói</th>
+        <th>Số tiền</th>
+        <th>Khách hàng</th>
+        <th>Liên hệ (SĐT / Email)</th>
+        <th>Phương thức</th>
+        <th>Trạng thái</th>
+        <th>Thời gian</th>
+        <th>Thao tác</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for o in orders %}
+      <tr>
+        <td><b><code>{{ o.ma_don }}</code></b></td>
+        <td><b>{{ o.product_name or o.product_code }}</b></td>
+        <td><code>{{ o.ma_goi }}</code></td>
+        <td style="color:#10b981;font-weight:700;">{{ money(o.so_tien) }}</td>
+        <td>{{ o.customer_name or o.username or 'Khách vãng lai' }}</td>
+        <td>
+          <div style="font-size:12.5px;">
+            {% if o.customer_phone %}<div>📞 {{ o.customer_phone }}</div>{% endif %}
+            {% if o.customer_email %}<div>✉️ {{ o.customer_email }}</div>{% endif %}
+          </div>
+        </td>
+        <td><span class="badge">{{ o.phuong_thuc }}</span></td>
+        <td>
+          {% if o.trang_thai == 'cho_duyet' %}
+            <span class="badge" style="background:#f59e0b;color:#000;font-weight:700;">⏳ Chờ duyệt</span>
+          {% elif o.trang_thai in ('da_duyet', 'tu_dong_thanh_cong') %}
+            <span class="badge" style="background:#059669;color:#fff;">✓ Đã kích hoạt</span>
+          {% else %}
+            <span class="badge" style="background:#ef4444;color:#fff;">Đã huỷ</span>
+          {% endif %}
+        </td>
+        <td style="font-size:12px;color:#94a3b8;">{{ o.tao_luc }}</td>
+        <td>
+          {% if o.trang_thai == 'cho_duyet' %}
+            <form method="post" action="{{ url_for('page_admin_orders_action') }}" style="display:inline-block;margin-right:4px;">
+              <input type="hidden" name="ma_don" value="{{ o.ma_don }}">
+              <input type="hidden" name="action" value="approve">
+              <button type="submit" class="btn btn-sm btn-primary" onclick="return confirm('Xác nhận đã nhận tiền và kích hoạt bản quyền cho đơn {{ o.ma_don }}?')">
+                ✓ Duyệt cấp license
+              </button>
+            </form>
+            <form method="post" action="{{ url_for('page_admin_orders_action') }}" style="display:inline-block;">
+              <input type="hidden" name="ma_don" value="{{ o.ma_don }}">
+              <input type="hidden" name="action" value="cancel">
+              <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Bạn có chắc muốn huỷ đơn {{ o.ma_don }}?')">
+                ✕ Huỷ
+              </button>
+            </form>
+          {% else %}
+            <span style="font-size:12px;color:#64748b;">{{ o.duyet_boi or 'Hệ thống' }}</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="10" style="text-align:center;padding:28px;color:#64748b;">
+          Không có đơn hàng nào trong danh sách này.
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

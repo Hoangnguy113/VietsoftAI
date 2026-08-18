@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="100%" height="100%">
+  <defs>
+    <linearGradient id="bgRt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14110B"/>
+      <stop offset="100%" stop-color="#090805"/>
+    </linearGradient>
+    <linearGradient id="goldRt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="100%" stop-color="#E8B54B"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="400" rx="14" fill="url(#bgRt)" stroke="#382C17" stroke-width="1.5"/>
+
+  <!-- Top Bar -->
+  <path d="M 0,14 Q 0,0 14,0 L 586,0 Q 600,0 600,14 L 600,38 L 0,38 Z" fill="#20190D"/>
+  <circle cx="20" cy="19" r="5" fill="#EF4444"/>
+  <circle cx="36" cy="19" r="5" fill="#F59E0B"/>
+  <circle cx="52" cy="19" r="5" fill="#10B981"/>
+  <text x="75" y="24" fill="#E8B54B" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">5 PARALLEL RENDER QUEUE (MULTI-THREAD GPU ACCELERATION)</text>
+  <rect x="500" y="10" width="85" height="18" rx="9" fill="#3B2A10" stroke="#E8B54B" stroke-width="1"/>
+  <text x="512" y="23" fill="#E8B54B" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700">GPU 98.6%</text>
+
+  <!-- Content Container -->
+  <g transform="translate(20, 50)">
+    <rect width="560" height="330" rx="8" fill="#17130C" stroke="#2B210F"/>
+
+    <!-- Metrics header -->
+    <g transform="translate(16, 16)">
+      <rect width="168" height="42" rx="6" fill="#241B0D" stroke="#3D2D14"/>
+      <text x="12" y="20" fill="#A8987C" font-family="sans-serif" font-size="9.5">Tốc độ xuất video</text>
+      <text x="12" y="36" fill="#57C98A" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700">30+ Video / Ngày</text>
+
+      <g transform="translate(178, 0)">
+        <rect width="168" height="42" rx="6" fill="#241B0D" stroke="#3D2D14"/>
+        <text x="12" y="20" fill="#A8987C" font-family="sans-serif" font-size="9.5">Thời gian trung bình</text>
+        <text x="12" y="36" fill="#E8B54B" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700">8 - 12 Phút / 4K Video</text>
+      </g>
+
+      <g transform="translate(356, 0)">
+        <rect width="170" height="42" rx="6" fill="#241B0D" stroke="#3D2D14"/>
+        <text x="12" y="20" fill="#A8987C" font-family="sans-serif" font-size="9.5">Hiệu năng máy chủ</text>
+        <text x="12" y="36" fill="#4FD1D9" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700">Nhanh gấp 20 lần</text>
+      </g>
+    </g>
+
+    <!-- 5 Render Bars -->
+    <g transform="translate(16, 74)">
+      <!-- Stream 1 -->
+      <g transform="translate(0, 0)">
+        <rect width="528" height="38" rx="6" fill="#1C160C" stroke="#2B210F"/>
+        <rect width="528" height="38" rx="6" fill="url(#goldRt)" opacity="0.95"/>
+        <text x="14" y="24" fill="#14100A" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800">#01 TikTok Review Mỹ Phẩm · 4K 60FPS</text>
+        <text x="440" y="24" fill="#14100A" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800">✓ HOÀN THÀNH</text>
+      </g>
+
+      <!-- Stream 2 -->
+      <g transform="translate(0, 48)">
+        <rect width="528" height="38" rx="6" fill="#1C160C" stroke="#2B210F"/>
+        <rect width="420" height="38" rx="6" fill="url(#goldRt)" opacity="0.95"/>
+        <text x="14" y="24" fill="#14100A" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800">#02 YouTube Shorts Tin Tức AI · 1080x1920</text>
+        <text x="440" y="24" fill="#FFFFFF" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">80% RENDER</text>
+      </g>
+
+      <!-- Stream 3 -->
+      <g transform="translate(0, 96)">
+        <rect width="528" height="38" rx="6" fill="#1C160C" stroke="#2B210F"/>
+        <rect width="310" height="38" rx="6" fill="url(#goldRt)" opacity="0.95"/>
+        <text x="14" y="24" fill="#14100A" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800">#03 Facebook Reels Bán Hàng · Voice Nam HN</text>
+        <text x="440" y="24" fill="#FFFFFF" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">58% HẬU KỲ</text>
+      </g>
+
+      <!-- Stream 4 -->
+      <g transform="translate(0, 144)">
+        <rect width="528" height="38" rx="6" fill="#1C160C" stroke="#2B210F"/>
+        <rect width="180" height="38" rx="6" fill="url(#goldRt)" opacity="0.95"/>
+        <text x="14" y="24" fill="#14100A" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="800">#04 Khóa Học Trực Tuyến · Lip-sync Phụ Đề</text>
+        <text x="440" y="24" fill="#FFFFFF" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">34% LỒNG TIẾNG</text>
+      </g>
+
+      <!-- Stream 5 -->
+      <g transform="translate(0, 192)">
+        <rect width="528" height="38" rx="6" fill="#1C160C" stroke="#2B210F"/>
+        <rect width="60" height="38" rx="6" fill="url(#goldRt)" opacity="0.95"/>
+        <text x="14" y="24" fill="#FFFFFF" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700">#05 Tóm Tắt Sách Dài 5 Phút · Tự Động Phân Cảnh</text>
+        <text x="440" y="24" fill="#A8987C" font-family="'JetBrains Mono', monospace" font-size="11">ĐANG TẠO ẢNH</text>
+      </g>
+    </g>
+  </g>
+</svg>

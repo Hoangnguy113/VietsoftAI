@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Tạo tài khoản{% endblock %}
+{% block h1 %}➕ Tạo Tài Khoản{% endblock %}
+{% block sub %}Tài khoản mới sẽ được kích hoạt gói ngay khi tạo{% endblock %}
+{% block body %}
+<div class="panel" style="max-width:680px">
+  <form method="post">
+    <div class="grid2">
+      <div><label>Tên đăng nhập *</label><input name="username" required></div>
+      <div><label>Mật khẩu *</label><input name="password" required></div>
+    </div>
+    <label>Tên hiển thị</label><input name="display_name">
+    <div class="grid2">
+      <div><label>Số điện thoại</label><input name="phone"></div>
+      <div><label>Email</label><input name="email" type="email"></div>
+    </div>
+    <div class="grid2">
+      <div><label>Gói bản quyền</label>
+        <select name="plan">
+          {% for p in plans %}<option value="{{ p.code }}">{{ p.icon }} {{ p.name }} — {{ p.days }} ngày · {{ money(p.price) }}</option>{% endfor %}
+        </select>
+      </div>
+      <div><label>Vai trò</label>
+        <select name="role"><option value="user">Người dùng</option><option value="admin">Quản trị</option></select>
+      </div>
+    </div>
+    <label>Ghi chú</label><textarea name="note" rows="2"></textarea>
+    <button class="btn btn-p" style="margin-top:18px">Tạo tài khoản</button>
+  </form>
+</div>
+{% endblock %}
